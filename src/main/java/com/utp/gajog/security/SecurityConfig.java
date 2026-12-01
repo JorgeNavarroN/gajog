@@ -13,6 +13,7 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.header.writers.ReferrerPolicyHeaderWriter;
+import org.springframework.security.web.header.writers.StaticHeadersWriter;
 
 /**
  * Configuración de seguridad del sistema GAJOG TKD.
@@ -52,6 +53,11 @@ public class SecurityConfig {
             // ---------------- A01: permisos por rol (Jorge) ----------------
             .authorizeHttpRequests(acceso -> acceso
                 .requestMatchers("/login", "/error", "/error/**", "/favicon.ico").permitAll()
+                // Archivos estáticos (CSS y JS) para que la pantalla de login se vea bien
+                .requestMatchers("/css/**", "/js/**", "/img/**").permitAll()
+                // ---------- Monitoreo: salud pública, métricas solo para el administrador ----------
+                .requestMatchers("/actuator/health", "/actuator/health/**", "/actuator/info").permitAll()
+                .requestMatchers("/actuator/**", "/monitoreo/**").hasRole(ADMIN)
                 .requestMatchers("/matriculas/**", "/mensualidades/**", "/horarios/**")
                     .hasAnyRole(ADMIN, RECEPCION)
                 .requestMatchers("/asistencias/**")
@@ -97,7 +103,13 @@ public class SecurityConfig {
                         + "form-action 'self'; frame-ancestors 'none'"))
                 .frameOptions(marco -> marco.deny())
                 .referrerPolicy(ref -> ref.policy(
-                        ReferrerPolicyHeaderWriter.ReferrerPolicy.SAME_ORIGIN)));
+                        ReferrerPolicyHeaderWriter.ReferrerPolicy.SAME_ORIGIN))
+                // Cabeceras adicionales recomendadas por OWASP ZAP
+                .addHeaderWriter(new StaticHeadersWriter("Permissions-Policy",
+                        "camera=(), microphone=(), geolocation=(), payment=(), usb=()"))
+                .addHeaderWriter(new StaticHeadersWriter("Cross-Origin-Opener-Policy", "same-origin"))
+                .addHeaderWriter(new StaticHeadersWriter("Cross-Origin-Resource-Policy", "same-origin"))
+                .addHeaderWriter(new StaticHeadersWriter("Cross-Origin-Embedder-Policy", "require-corp")));
 
         // CSRF queda activo por defecto: Thymeleaf agrega el token a cada
         // formulario con th:action y layout.html lo agrega a las llamadas fetch.

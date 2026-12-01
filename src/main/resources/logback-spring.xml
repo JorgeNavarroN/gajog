@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  MONITOREO - Configuración de logs de GAJOG TKD (Logback + SLF4J)
+
+  Niveles usados en el sistema:
+    ERROR  algo falló y requiere atención (respaldo fallido, error 500, BD caída)
+    WARN   situación anormal pero controlada (login fallido, petición lenta, 403/404)
+    INFO   eventos normales del negocio (login correcto, respaldo listo, salud OK)
+    DEBUG  detalle para depurar (desactivado por defecto)
+
+  Cada línea lleva: fecha | nivel | idPeticion | usuario | logger | mensaje
+  El idPeticion permite seguir todas las líneas de una misma petición.
+-->
+<configuration>
+
+    <include resource="org/springframework/boot/logging/logback/defaults.xml"/>
+
+    <springProperty scope="context" name="RUTA" source="gajog.logs.ruta" defaultValue="logs"/>
+    <springProperty scope="context" name="APP" source="spring.application.name" defaultValue="gajog"/>
+
+    <property name="PATRON"
+              value="%d{yyyy-MM-dd HH:mm:ss.SSS} | %-5level | %X{idPeticion:--} | %X{usuario:--} | %-12logger{0} | %msg%n"/>
+
+    <!-- Consola (colores) -->
+    <appender name="CONSOLA" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>%d{HH:mm:ss.SSS} %highlight(%-5level) %cyan(%-12logger{0}) %X{idPeticion:--} %msg%n</pattern>
+            <charset>UTF-8</charset>
+        </encoder>
+    </appender>
+
+    <!-- 1. Log general: rota cada día o al llegar a 10 MB, guarda 30 días -->
+    <appender name="GENERAL" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>${RUTA}/gajog.log</file>
+        <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+            <fileNamePattern>${RUTA}/historial/gajog.%d{yyyy-MM-dd}.%i.log.gz</fileNamePattern>
+            <maxFileSize>10MB</maxFileSize>
+            <maxHistory>30</maxHistory>
+            <totalSizeCap>300MB</totalSizeCap>
+        </rollingPolicy>
+        <encoder>
+            <pattern>${PATRON}</pattern>
+            <charset>UTF-8</charset>
+        </encoder>
+    </appender>
+
+    <!-- 2. Log de seguridad (A09): solo el logger SEGURIDAD, se guarda 90 días -->
+    <appender name="SEGURIDAD_ARCHIVO" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>${RUTA}/seguridad.log</file>
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <fileNamePattern>${RUTA}/historial/seguridad.%d{yyyy-MM-dd}.log.gz</fileNamePattern>
+            <maxHistory>90</maxHistory>
+        </rollingPolicy>
+        <encoder>
+            <pattern>${PATRON}</pattern>
+            <charset>UTF-8</charset>
+        </encoder>
+    </appender>
+
+    <!-- 3. Log de errores: solo nivel ERROR de todo el sistema -->
+    <appender name="ERRORES" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>${RUTA}/errores.log</file>
+        <filter class="ch.qos.logback.classic.filter.ThresholdFilter">
+            <level>ERROR</level>
+        </filter>
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <fileNamePattern>${RUTA}/historial/errores.%d{yyyy-MM-dd}.log.gz</fileNamePattern>
+            <maxHistory>60</maxHistory>
+        </rollingPolicy>
+        <encoder>
+            <pattern>${PATRON}%ex</pattern>
+            <charset>UTF-8</charset>
+        </encoder>
+    </appender>
+
+    <!-- 4. Log estructurado en JSON (formato ECS de Elastic): una línea JSON por
+         evento, lista para Elasticsearch, Grafana Loki u otra herramienta -->
+    <appender name="JSON" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>${RUTA}/gajog.json</file>
+        <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+            <fileNamePattern>${RUTA}/historial/gajog.%d{yyyy-MM-dd}.%i.json.gz</fileNamePattern>
+            <maxFileSize>10MB</maxFileSize>
+            <maxHistory>15</maxHistory>
+            <totalSizeCap>150MB</totalSizeCap>
+        </rollingPolicy>
+        <encoder class="org.springframework.boot.logging.logback.StructuredLogEncoder">
+            <format>ecs</format>
+            <charset>UTF-8</charset>
+        </encoder>
+    </appender>
+
+    <logger name="SEGURIDAD" level="INFO">
+        <appender-ref ref="SEGURIDAD_ARCHIVO"/>
+    </logger>
+
+    <!-- Reduce el ruido de librerías -->
+    <logger name="org.hibernate" level="WARN"/>
+    <logger name="com.zaxxer.hikari" level="WARN"/>
+    <logger name="org.apache.catalina" level="WARN"/>
+
+    <root level="INFO">
+        <appender-ref ref="CONSOLA"/>
+        <appender-ref ref="GENERAL"/>
+        <appender-ref ref="ERRORES"/>
+        <appender-ref ref="JSON"/>
+    </root>
+
+</configuration>

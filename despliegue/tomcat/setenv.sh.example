@@ -1,0 +1,10 @@
+#!/bin/sh
+# GAJOG TKD - Variables de producción para Apache Tomcat 11 (Linux)
+# Copiar como: $CATALINA_BASE/bin/setenv.sh  (chmod 750)
+export SPRING_PROFILES_ACTIVE=prod
+export DB_URL='jdbc:mysql://HOST_TIDB:4000/taekwondo_db?sslMode=VERIFY_IDENTITY&connectionTimeZone=America/Lima'
+export DB_USERNAME='USUARIO_TIDB'
+export DB_PASSWORD='CONTRASENA_TIDB'
+export GAJOG_LOGS="$CATALINA_BASE/logs/gajog"
+export GAJOG_RESPALDOS="$CATALINA_BASE/gajog-backups"
+export JAVA_OPTS="$JAVA_OPTS -Xms256m -Xmx768m -Duser.timezone=America/Lima -Dfile.encoding=UTF-8"
