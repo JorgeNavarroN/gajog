@@ -44,3 +44,19 @@ out/
 src/main/resources/application-local.properties
 src/main/resources/application.properties
 logs/
+
+### Mantenimiento y despliegue (archivos generados) ###
+backups/
+dist/
+target/
+setenv.bat
+setenv.sh
+build-salida.txt
+deps.txt
+probar.sh
+diagnostico.txt
+arranque.txt
+arrancar.sh
+data/
+zap.sh
+subir.sh

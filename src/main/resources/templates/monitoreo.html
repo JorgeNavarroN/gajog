@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: pagina(
+      'Monitoreo del sistema', 'monitoreo', ~{::contenido})}">
+
+    <body>
+        <section th:fragment="contenido">
+
+            <style>
+                .mon-grilla { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-bottom: 20px; }
+                .mon-tarjeta { padding: 18px; border: 1px solid #293343; border-radius: 12px; background: #171e27; }
+                .mon-tarjeta h3 { margin: 0 0 12px; color: #91a2b9; font-size: 11px; letter-spacing: 1.2px; text-transform: uppercase; }
+                .mon-valor { font-size: 26px; font-weight: 800; }
+                .mon-detalle { margin-top: 6px; color: #91a2b9; font-size: 12px; line-height: 1.6; }
+                .mon-barra { height: 8px; margin-top: 10px; border-radius: 4px; background: #0e141c; overflow: hidden; }
+                .mon-barra span { display: block; height: 100%; background: #4ce3a1; }
+                .mon-barra span.alto { background: #f6c676; }
+                .mon-barra span.critico { background: #f10c28; }
+                .semaforo { display: inline-block; padding: 8px 14px; border-radius: 8px; font-weight: 800; letter-spacing: 1px; }
+                .semaforo.OK { background: #123b2c; color: #4ce3a1; }
+                .semaforo.ADVERTENCIA { background: #493824; color: #f6c676; }
+                .semaforo.CRITICO { background: #4a1420; color: #ff8095; }
+                .mon-dos { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px; }
+                .mon-log { max-height: 420px; overflow: auto; margin: 0; padding: 14px; border-radius: 8px; background: #0b0f14;
+                           color: #c9d6e8; font: 11px/1.6 Consolas, "Courier New", monospace; white-space: pre-wrap; word-break: break-all; }
+                .mon-log .WARN { color: #f6c676; }
+                .mon-log .ERROR { color: #ff8095; }
+                .mon-enlaces a { display: inline-block; margin: 4px 8px 4px 0; color: #83baf9; }
+                .mon-aviso { margin-bottom: 18px; padding: 12px 15px; border-radius: 8px; }
+                .mon-aviso.ok { background: #123b2c; color: #4ce3a1; }
+                .mon-aviso.mal { background: #351923; color: #ffabb9; }
+                @media (max-width: 1100px) { .mon-grilla { grid-template-columns: repeat(2, 1fr); } .mon-dos { grid-template-columns: 1fr; } }
+            </style>
+
+            <div class="encabezado-pagina">
+                <div>
+                    <div class="etiqueta">MONITOREO Y MANTENIMIENTO</div>
+                    <h1 class="titulo">Estado del sistema</h1>
+                    <p class="descripcion">
+                        Salud, rendimiento y seguridad de GAJOG TKD en tiempo real.
+                        Actualizado: <strong th:text="${#temporals.format(estado.fecha(), 'dd/MM/yyyy HH:mm:ss')}">-</strong>
+                    </p>
+                </div>
+                <div>
+                    <span class="semaforo" th:classappend="${estado.estadoGeneral()}" th:text="${estado.estadoGeneral()}">OK</span>
+                    <a class="boton" th:href="@{/monitoreo}">Actualizar</a>
+                </div>
+            </div>
+
+            <div class="mon-aviso ok" th:if="${mensaje}" th:text="${mensaje}"></div>
+            <div class="mon-aviso mal" th:if="${error}" th:text="${error}"></div>
+
+            <!-- SALUD Y RECURSOS -->
+            <div class="mon-grilla">
+                <div class="mon-tarjeta">
+                    <h3>Base de datos</h3>
+                    <div class="mon-valor" th:text="${estado.baseDatosActiva()} ? 'Activa' : 'Sin respuesta'">Activa</div>
+                    <div class="mon-detalle">
+                        Latencia: <span th:text="${estado.latenciaBdMs()}">0</span> ms<br>
+                        Conexiones: <span th:text="${estado.conexionesActivas()}">0</span> activas /
+                        <span th:text="${estado.conexionesLibres()}">0</span> libres<br>
+                        <span th:text="${estado.baseDatosProducto()}">MySQL</span>
+                    </div>
+                </div>
+                <div class="mon-tarjeta">
+                    <h3>Memoria (heap)</h3>
+                    <div class="mon-valor"><span th:text="${estado.memoriaPorcentaje()}">0</span>%</div>
+                    <div class="mon-barra"><span th:style="'width:' + ${estado.memoriaPorcentaje()} + '%'"
+                         th:classappend="${estado.memoriaPorcentaje() >= 90} ? 'critico' : (${estado.memoriaPorcentaje() >= 75} ? 'alto' : '')"></span></div>
+                    <div class="mon-detalle"><span th:text="${estado.memoriaUsadaMb()}">0</span> MB de
+                        <span th:text="${estado.memoriaMaximaMb()}">0</span> MB</div>
+                </div>
+                <div class="mon-tarjeta">
+                    <h3>Procesador y servidor</h3>
+                    <div class="mon-valor"><span th:text="${estado.cpuPorcentaje()}">0</span>% CPU</div>
+                    <div class="mon-detalle">
+                        Hilos: <span th:text="${estado.hilos()}">0</span><br>
+                        Activo hace: <span th:text="${estado.tiempoActivo()}">-</span><br>
+                        Java <span th:text="${estado.versionJava()}">-</span>
+                    </div>
+                </div>
+                <div class="mon-tarjeta">
+                    <h3>Disco libre</h3>
+                    <div class="mon-valor"><span th:text="${estado.discoLibreGb()}">0</span> GB</div>
+                    <div class="mon-barra"><span th:style="'width:' + ${100 - estado.discoLibrePorcentaje()} + '%'"
+                         th:classappend="${estado.discoLibrePorcentaje() <= 10} ? 'critico' : (${estado.discoLibrePorcentaje() <= 25} ? 'alto' : '')"></span></div>
+                    <div class="mon-detalle"><span th:text="${estado.discoLibrePorcentaje()}">0</span>% libre</div>
+                </div>
+            </div>
+
+            <!-- RENDIMIENTO Y SEGURIDAD -->
+            <div class="mon-grilla">
+                <div class="mon-tarjeta">
+                    <h3>Peticiones atendidas</h3>
+                    <div class="mon-valor" th:text="${estado.peticiones()}">0</div>
+                    <div class="mon-detalle">Lentas (&gt; 1 s): <span th:text="${estado.peticionesLentas()}">0</span><br>
+                        Errores 5xx: <span th:text="${estado.errores5xx()}">0</span></div>
+                </div>
+                <div class="mon-tarjeta">
+                    <h3>Tiempo de respuesta</h3>
+                    <div class="mon-valor"><span th:text="${estado.tiempoPromedioMs()}">0</span> ms</div>
+                    <div class="mon-detalle">Promedio · máximo reciente:
+                        <span th:text="${estado.tiempoMaximoMs()}">0</span> ms</div>
+                </div>
+                <div class="mon-tarjeta">
+                    <h3>Inicios de sesión</h3>
+                    <div class="mon-valor" th:text="${estado.loginsCorrectos()}">0</div>
+                    <div class="mon-detalle">Fallidos: <span th:text="${estado.loginsFallidos()}">0</span></div>
+                </div>
+                <div class="mon-tarjeta">
+                    <h3>Accesos denegados</h3>
+                    <div class="mon-valor" th:text="${estado.accesosDenegados()}">0</div>
+                    <div class="mon-detalle">Intentos de entrar a pantallas sin permiso</div>
+                </div>
+            </div>
+
+            <!-- RESPALDOS -->
+            <div class="mon-dos">
+                <div class="panel">
+                    <h3 style="margin-top:0">Respaldos de la base de datos</h3>
+                    <p class="descripcion">
+                        Automático todos los días a las 02:00 · se guardan
+                        <strong th:text="${diasRetencion}">7</strong> días en
+                        <code th:text="${carpetaRespaldos}">backups</code>
+                    </p>
+                    <p class="descripcion" th:if="${ultimoRespaldo != null}">
+                        Último: <strong th:text="${ultimoRespaldo.exitoso()} ? 'Correcto' : 'Fallido'">-</strong>
+                        (<span th:text="${ultimoRespaldo.origen()}">-</span>,
+                        <span th:text="${#temporals.format(ultimoRespaldo.fecha(), 'dd/MM HH:mm')}">-</span>,
+                        <span th:text="${ultimoRespaldo.ms()}">0</span> ms)
+                    </p>
+                    <form method="post" th:action="@{/monitoreo/respaldo}" style="margin:14px 0">
+                        <button type="submit" class="boton boton-primario">Generar respaldo ahora</button>
+                    </form>
+                    <div class="tabla-contenedor">
+                        <table class="tabla" style="min-width:0">
+                            <thead><tr><th>Archivo</th><th>Fecha</th><th>Tamaño</th></tr></thead>
+                            <tbody>
+                                <tr th:each="r : ${respaldos}">
+                                    <td th:text="${r.nombre()}">gajog.sql.gz</td>
+                                    <td th:text="${r.fecha() != null ? #temporals.format(r.fecha(), 'dd/MM/yyyy HH:mm') : '-'}">-</td>
+                                    <td th:text="${r.kb()} + ' KB'">0 KB</td>
+                                </tr>
+                                <tr th:if="${#lists.isEmpty(respaldos)}"><td colspan="3">Todavía no hay respaldos.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <h3 style="margin-top:0">Herramientas de monitoreo</h3>
+                    <p class="descripcion">Spring Boot Actuator expone la salud y las métricas en formato estándar:</p>
+                    <div class="mon-enlaces">
+                        <a th:href="@{/actuator/health}" target="_blank" rel="noopener">/actuator/health</a>
+                        <a th:href="@{/actuator/info}" target="_blank" rel="noopener">/actuator/info</a>
+                        <a th:href="@{/actuator/metrics}" target="_blank" rel="noopener">/actuator/metrics</a>
+                        <a th:href="@{/actuator/metrics/http.server.requests}" target="_blank" rel="noopener">tiempos HTTP</a>
+                        <a th:href="@{/actuator/metrics/jvm.memory.used}" target="_blank" rel="noopener">memoria JVM</a>
+                        <a th:href="@{/actuator/metrics/gajog.login}" target="_blank" rel="noopener">gajog.login</a>
+                        <a th:href="@{/actuator/scheduledtasks}" target="_blank" rel="noopener">tareas programadas</a>
+                        <a th:href="@{/actuator/prometheus}" target="_blank" rel="noopener">/actuator/prometheus</a>
+                    </div>
+                    <p class="descripcion" style="margin-top:14px">
+                        Umbrales de alerta: base de datos sin respuesta (crítico), memoria &ge; 90 %,
+                        disco libre &le; 10 % o tiempo promedio &ge; 1 s (advertencia).
+                        La revisión automática corre cada 5 minutos y deja el resultado en el log.
+                    </p>
+                </div>
+            </div>
+
+            <!-- LOGS -->
+            <div class="panel">
+                <div class="encabezado-pagina" style="margin-bottom:14px">
+                    <h3 style="margin:0">Últimas líneas del log</h3>
+                    <div class="pestanas">
+                        <a class="pestana" th:classappend="${logSeleccionado == 'general'} ? 'activa'" th:href="@{/monitoreo(log='general')}">gajog.log</a>
+                        <a class="pestana" th:classappend="${logSeleccionado == 'seguridad'} ? 'activa'" th:href="@{/monitoreo(log='seguridad')}">seguridad.log</a>
+                        <a class="pestana" th:classappend="${logSeleccionado == 'errores'} ? 'activa'" th:href="@{/monitoreo(log='errores')}">errores.log</a>
+                    </div>
+                </div>
+                <pre class="mon-log"><span th:each="l : ${lineas}"
+                      th:class="${#strings.contains(l, '| ERROR')} ? 'ERROR' : (${#strings.contains(l, '| WARN')} ? 'WARN' : '')"
+                      th:text="${l} + '&#10;'"></span><span th:if="${#lists.isEmpty(lineas)}">El archivo todavía no tiene registros.</span></pre>
+            </div>
+
+        </section>
+    </body>
+</html>

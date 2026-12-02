@@ -1,0 +1,13 @@
+<!--
+  GAJOG TKD - Conector HTTP de Tomcat con compresión (rendimiento).
+  Reemplazar el <Connector port="8080" ...> de <TOMCAT>/conf/server.xml por este.
+  (En desarrollo, con bootRun, la compresión ya la activa application.properties.)
+-->
+<Connector port="8080" protocol="HTTP/1.1"
+           connectionTimeout="20000"
+           redirectPort="8443"
+           maxThreads="200"
+           compression="on"
+           compressionMinSize="1024"
+           compressibleMimeType="text/html,text/css,application/javascript,application/json,text/plain"
+           server="GAJOG" />
