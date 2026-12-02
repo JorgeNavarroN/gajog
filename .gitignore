@@ -36,6 +36,7 @@ out/
 /dist/
 /nbdist/
 /.nb-gradle/
+/gajog-limpieza.git/
 
 ### VS Code ###
 .vscode/
