@@ -45,4 +45,27 @@ public interface HorarioRepository extends JpaRepository<Horario, Long> {
             @Param("dia") DiaSemana dia,
             @Param("inicio") LocalTime inicio,
             @Param("fin") LocalTime fin);
+
+    // --- Consultas agregadas para el módulo de Asistencia ---
+
+    /** Horarios de grupos activos con categoría e instructor cargados en una sola consulta. */
+    @EntityGraph(attributePaths = {"grupo.categoria", "grupo.instructor.persona"})
+    @Query("""
+        SELECT h
+        FROM Horario h
+        WHERE h.grupo.activo = true
+        ORDER BY h.grupo.nombre ASC, h.diaSemana ASC, h.horaInicio ASC
+        """)
+    List<Horario> findActivosConDetalle();
+
+    /** Horarios de un grupo activo específico con categoría e instructor cargados. */
+    @EntityGraph(attributePaths = {"grupo.categoria", "grupo.instructor.persona"})
+    @Query("""
+        SELECT h
+        FROM Horario h
+        WHERE h.grupo.activo = true
+          AND h.grupo.id = :grupoId
+        ORDER BY h.diaSemana ASC, h.horaInicio ASC
+        """)
+    List<Horario> findActivosPorGrupoConDetalle(@Param("grupoId") Long grupoId);
 }

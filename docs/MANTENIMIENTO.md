@@ -149,3 +149,24 @@ Se ven en `/actuator/scheduledtasks` y en el panel `/monitoreo` (botón *Generar
 | Nueva versión | `generar-war.ps1` → `desplegar-tomcat.ps1` (guarda el WAR anterior) |
 | Volver a la versión anterior | Copiar el WAR de `webapps-respaldo` a `webapps\gajog.war` |
 | Disco lleno | Los scripts ya conservan una cantidad fija de respaldos; revisar `backups\` |
+
+
+
+
+## 10. Generación automática de mensualidades y propiedades configurables
+
+El componente `GeneracionMensualidadesScheduler` (propio del módulo de Mensualidades, sin modificar `TareasProgramadas`) ejecuta automáticamente la creación de cuotas del mes actual el día 1 de cada mes a las `00:10` (hora `America/Lima`).
+
+- **Regla de negocio:** crea una cuota `PENDIENTE` por cada alumno en estado `ACTIVO` con al menos una matrícula `ACTIVA` que no posea cuota en ese período, tomando el monto de la tarifa vigente de `MENSUALIDAD` y fijando como vencimiento el último día del mes.
+- **Idempotencia:** verifica existencia previa y respeta la restricción única `(alumno_id, anio, mes)`. Puede dispararse también de forma manual desde `/mensualidades` (botón *Generar cuotas del mes*, exclusivo para `ADMINISTRADOR`).
+- **Migración en producción (`ddl-auto=none`):** antes de desplegar un nuevo WAR en producción, ejecutar el respaldo (`respaldo-bd.ps1`) y aplicar el script aditivo `scripts/sql/mejoras-mensualidades-asistencia.sql`.
+
+| Propiedad | Valor por defecto | Uso |
+|---|---|---|
+| `gajog.mensualidades.generacion.cron` | `0 10 0 1 * *` | Expresión cron de generación mensual automática |
+| `gajog.mensualidades.anular-solo-admin` | `false` | Si es `true`, restringe anular pagos y eliminar cuotas solo a `ADMINISTRADOR` |
+| `gajog.mensualidades.tamano-pagina` | `25` | Registros por página en la tabla de mensualidades |
+| `gajog.asistencia.dias-atras` | `30` | Ventana de días hacia atrás en el desplegable Fecha |
+| `gajog.asistencia.dias-edicion` | `7` | Días permitidos al `INSTRUCTOR` para corregir o cancelar una clase (`ADMINISTRADOR` sin límite) |
+| `gajog.asistencia.exigir-mensualidad-pagada` | `false` | Si es `true`, deshabilita en asistencia a alumnos sin mensualidad pagada del mes |
+| `gajog.asistencia.restringir-instructor-sin-perfil` | `false` | Si es `true`, bloquea a usuarios `INSTRUCTOR` sin fila vinculada en `instructores` |
