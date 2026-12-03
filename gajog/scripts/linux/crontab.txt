@@ -1,0 +1,33 @@
+# =====================================================================
+# GAJOG TKD - Tareas programadas con cron (Linux / WSL)
+#
+# Instalar (como en clase):   sudo vi /etc/crontab   y agregar las líneas de abajo
+# Ver el servicio:            sudo service cron status
+# Ver lo que hizo:            tail -f /opt/gajog/logs/mantenimiento.log
+#
+# Formato de /etc/crontab:
+# ┌───────────── minuto (0-59)
+# │  ┌────────── hora (0-23)
+# │  │  ┌─────── día del mes (1-31)
+# │  │  │  ┌──── mes (1-12)
+# │  │  │  │  ┌─ día de la semana (0-6, 0 = domingo, 1 = lunes)
+# │  │  │  │  │  usuario  script
+# =====================================================================
+
+# 1. Respaldo de la base de datos todas las noches a las 9:30 p.m.
+30 21 *  *  *  root  /opt/gajog/scripts/linux/gajog-mantenimiento.bash
+
+# 2. Mantenimiento completo (respaldo + logs + espacio) todos los lunes a las 6:00 a.m.
+0  6  *  *  1  root  /opt/gajog/scripts/linux/gajog-mantenimiento.bash completo
+
+# 3. Backups cada 5 minutos (pedido del docente): base de datos y proyecto completo
+*/5 * * * *    root  /opt/gajog/scripts/linux/backup.bash
+*/5 * * * *    root  /opt/gajog/scripts/linux/backup-proyecto.bash
+
+# 4. Verificación de salud cada 15 minutos
+*/15 * * * *   root  /opt/gajog/scripts/linux/verificar-salud.sh http://localhost:8080/gajog
+
+# ---------------------------------------------------------------------
+# Para la DEMOSTRACIÓN en clase: ejecutar cada minuto y ver el log
+# * * * * *    root  /opt/gajog/scripts/linux/gajog-mantenimiento.bash
+# ---------------------------------------------------------------------

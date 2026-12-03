@@ -9,83 +9,21 @@
 
             <style>
                 .mensualidades-cabecera,
+                .mensualidades-cabecera-acciones,
                 .mensualidades-filtros,
-                .mensualidades-acciones {
+                .mensualidades-acciones,
+                .mensualidades-barra-tabla,
+                .mensualidades-controles-derecha,
+                .mensualidades-celda-acciones,
+                .mensualidades-paginacion {
                     display: flex;
                     align-items: center;
-                    gap: 16px;
+                    gap: 12px;
                     flex-wrap: wrap;
                 }
 
                 .mensualidades-cabecera {
                     justify-content: space-between;
-                    margin-bottom: 24px;
-                }
-
-                .mensualidades-filtros {
-                    align-items: end;
-                    margin-bottom: 24px;
-                }
-
-                .mensualidades-filtros .campo {
-                    flex: 1;
-                    min-width: 150px;
-                }
-
-                .mensualidades-resumen {
-                    display: grid;
-                    grid-template-columns: repeat(2, minmax(0, 1fr));
-                    gap: 16px;
-                    margin-bottom: 24px;
-                }
-
-                .mensualidades-resumen strong {
-                    display: block;
-                    font-size: 28px;
-                    margin-top: 8px;
-                }
-
-                .mensualidades-tabla {
-                    width: 100%;
-                    border-collapse: collapse;
-                }
-
-                .mensualidades-tabla th,
-                .mensualidades-tabla td {
-                    padding: 14px 12px;
-                    text-align: left;
-                    border-bottom: 1px solid #293343;
-                }
-
-                .mensualidades-tabla th,
-                .mensualidades-secundario {
-                    color: #91a2b9;
-                    font-size: 13px;
-                }
-
-                .mensualidades-scroll {
-                    overflow-x: auto;
-                }
-
-                .mensualidades-bloque {
-                    margin-bottom: 24px;
-                }
-
-                .mensualidades-vacio {
-                    color: #91a2b9;
-                    padding: 20px 0;
-                }
-
-                .mensualidades-acciones {
-                    justify-content: flex-end;
-                    margin-top: 24px;
-                }
-
-                #formulario-nuevo-pago[hidden] {
-                    display: none;
-                }
-
-                .mensualidades-cabecera {
                     margin-bottom: 16px;
                 }
 
@@ -98,29 +36,213 @@
                 }
 
                 .mensualidades-filtros {
+                    align-items: end;
                     padding: 16px;
-                    gap: 12px;
                     margin-bottom: 16px;
                 }
 
                 .mensualidades-filtros .campo {
                     flex: initial;
                     min-width: 0;
-                    width: 180px;
+                    width: 185px;
+                }
+
+                .mensualidades-filtros .mensualidades-campo-busqueda {
+                    flex: 1;
+                    min-width: 220px;
+                    width: auto;
                 }
 
                 .mensualidades-resumen {
+                    display: grid;
+                    grid-template-columns: repeat(5, minmax(0, 1fr));
                     gap: 12px;
                     margin-bottom: 16px;
                 }
 
                 .mensualidades-resumen .panel {
-                    padding: 16px 20px;
+                    padding: 14px 16px;
                 }
 
                 .mensualidades-resumen strong {
-                    font-size: 24px;
+                    display: block;
+                    font-size: 22px;
                     margin-top: 4px;
+                }
+
+                .mensualidades-resumen-vencidas strong {
+                    color: #ff8b99;
+                }
+
+                .mensualidades-resumen-cobrado strong {
+                    color: #63e6a0;
+                }
+
+                .mensualidades-resumen-por-cobrar strong {
+                    color: #f6c676;
+                }
+
+                .mensualidades-barra-tabla {
+                    justify-content: space-between;
+                    margin-bottom: 16px;
+                }
+
+                .mensualidades-barra-tabla h2 {
+                    margin: 0;
+                    font-size: 18px;
+                }
+
+                .mensualidades-celda-acciones {
+                    gap: 8px;
+                }
+
+                .mensualidades-boton-peligro {
+                    border-color: #813343;
+                    background: #351923;
+                    color: #ffabb9;
+                }
+
+                .mensualidades-boton-peligro:hover {
+                    background: #4e2231;
+                    color: #ffffff;
+                }
+
+                .mensualidades-toggle-anulados {
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 8px;
+                    padding: 8px 12px;
+                    border: 1px solid #354153;
+                    border-radius: 8px;
+                    background: #0e141c;
+                    color: #b1bfd3;
+                    font-size: 12px;
+                    font-weight: 600;
+                }
+
+                .mensualidades-toggle-anulados:hover {
+                    background: #1d2734;
+                    color: #ffffff;
+                }
+
+                .mensualidades-toggle-anulados.activo {
+                    border-color: #bf2941;
+                    background: #421b26;
+                    color: #ffabb9;
+                }
+
+                /* Control segmentado Pendientes | Pagadas */
+                .mensualidades-segmentado {
+                    display: inline-flex;
+                    gap: 4px;
+                    padding: 4px;
+                    background: #0e141c;
+                    border: 1px solid #293343;
+                    border-radius: 10px;
+                    max-width: 100%;
+                }
+
+                .mensualidades-segmento {
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 8px;
+                    padding: 8px 14px;
+                    border-radius: 7px;
+                    color: #b1bfd3;
+                    font-size: 13px;
+                    font-weight: 600;
+                    white-space: nowrap;
+                    transition: background 0.15s ease, color 0.15s ease;
+                }
+
+                .mensualidades-segmento:hover {
+                    background: #1d2734;
+                    color: #ffffff;
+                }
+
+                .mensualidades-segmento.activo {
+                    background: #941326;
+                    color: #ffffff;
+                }
+
+                .mensualidades-segmento-conteo {
+                    display: inline-block;
+                    padding: 2px 7px;
+                    border-radius: 999px;
+                    background: rgb(255 255 255 / 14%);
+                    font-size: 11px;
+                    font-weight: 700;
+                }
+
+                /* Insignias de estado */
+                .mensualidades-badge {
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 6px;
+                    padding: 5px 10px;
+                    border-radius: 999px;
+                    font-size: 12px;
+                    font-weight: 700;
+                    white-space: nowrap;
+                }
+
+                .mensualidades-badge-pagada {
+                    background: #103e2c;
+                    color: #63e6a0;
+                    border: 1px solid #16834b;
+                }
+
+                .mensualidades-badge-pendiente {
+                    background: #493824;
+                    color: #f6c676;
+                    border: 1px solid #8a6530;
+                }
+
+                .mensualidades-badge-vencida {
+                    background: #421b26;
+                    color: #ff8b99;
+                    border: 1px solid #bf2941;
+                }
+
+                .mensualidades-badge-anulado {
+                    background: #2b2435;
+                    color: #d3b4ff;
+                    border: 1px solid #6b4b9c;
+                }
+
+                .mensualidades-tabla {
+                    width: 100%;
+                    border-collapse: collapse;
+                }
+
+                .mensualidades-tabla th,
+                .mensualidades-tabla td {
+                    padding: 10px 12px;
+                    text-align: left;
+                    border-bottom: 1px solid #293343;
+                }
+
+                .mensualidades-tabla th,
+                .mensualidades-secundario {
+                    color: #91a2b9;
+                    font-size: 13px;
+                }
+
+                .mensualidades-tabla tbody tr:last-child td {
+                    border-bottom: none;
+                }
+
+                .mensualidades-tabla tbody tr:hover {
+                    background: #1b2430;
+                }
+
+                .mensualidades-motivo {
+                    max-width: 260px;
+                    overflow-wrap: anywhere;
+                }
+
+                .mensualidades-scroll {
+                    overflow-x: auto;
                 }
 
                 .mensualidades-bloque {
@@ -128,27 +250,33 @@
                     margin-bottom: 16px;
                 }
 
-                .mensualidades-bloque h2 {
-                    margin: 0 0 12px;
-                    font-size: 18px;
-                }
-
-                .mensualidades-tabla th,
-                .mensualidades-tabla td {
-                    padding: 10px 12px;
-                }
-
-                .mensualidades-tabla tbody tr:last-child td {
-                    border-bottom: none;
-                }
-
                 .mensualidades-vacio {
-                    padding: 8px 0;
+                    color: #b1bfd3;
+                    padding: 16px 0 8px;
                     margin: 0;
+                    font-size: 14px;
                 }
 
-                /* Formulario en ventana modal */
-                dialog#formulario-nuevo-pago {
+                .mensualidades-vacio-ok {
+                    color: #63e6a0;
+                }
+
+                .mensualidades-paginacion {
+                    justify-content: space-between;
+                    margin-top: 16px;
+                    padding-top: 14px;
+                    border-top: 1px solid #293343;
+                }
+
+                .mensualidades-acciones {
+                    justify-content: flex-end;
+                    padding-top: 20px;
+                    margin-top: 20px;
+                    border-top: 1px solid #293343;
+                }
+
+                /* Ventanas modales (<dialog>) */
+                dialog.mensualidades-modal {
                     width: min(620px, calc(100% - 32px));
                     max-height: calc(100dvh - 40px);
                     box-sizing: border-box;
@@ -162,48 +290,76 @@
                     box-shadow: 0 24px 80px #0008;
                 }
 
-                dialog#formulario-nuevo-pago:not([open]) {
+                dialog.mensualidades-modal:not([open]) {
                     display: none;
                 }
 
-                dialog#formulario-nuevo-pago::backdrop {
+                dialog.mensualidades-modal::backdrop {
                     background: rgb(0 0 0 / 65%);
                 }
 
-                #formulario-nuevo-pago h2 {
+                dialog.mensualidades-modal h2 {
                     margin: 0 0 8px;
                 }
 
-                #formulario-nuevo-pago form > .campo {
-                    margin: 20px 0 16px;
+                dialog.mensualidades-modal form > .campo {
+                    margin: 18px 0 16px;
                 }
 
-                #formulario-nuevo-pago .grilla-dos {
+                dialog.mensualidades-modal .grilla-dos {
                     gap: 16px;
                 }
 
-                .mensualidades-acciones {
-                    padding-top: 20px;
-                    margin-top: 20px;
-                    border-top: 1px solid #293343;
+                .mensualidades-modal-resumen {
+                    margin: 16px 0;
+                    padding: 14px 16px;
+                    border: 1px solid #293343;
+                    border-radius: 10px;
+                    background: #0e141c;
+                    display: grid;
+                    gap: 6px;
+                }
+
+                .mensualidades-contador-texto {
+                    display: flex;
+                    justify-content: space-between;
+                    color: #91a2b9;
+                    font-size: 12px;
                 }
 
                 body.modal-pago-abierto {
                     overflow: hidden;
                 }
 
-                @media (max-width: 600px) {
-                    .mensualidades-filtros .campo {
-                        flex: 1;
-                        width: auto;
-                        min-width: 110px;
+                @media (max-width: 1100px) {
+                    .mensualidades-resumen {
+                        grid-template-columns: repeat(3, minmax(0, 1fr));
                     }
+                }
 
+                @media (max-width: 680px) {
                     .mensualidades-resumen {
                         grid-template-columns: repeat(2, minmax(0, 1fr));
                     }
 
-                    #formulario-nuevo-pago .grilla-dos {
+                    .mensualidades-filtros .campo,
+                    .mensualidades-filtros .mensualidades-campo-busqueda {
+                        flex: 1 1 140px;
+                        width: auto;
+                    }
+
+                    .mensualidades-segmentado {
+                        width: 100%;
+                    }
+
+                    .mensualidades-segmento {
+                        flex: 1;
+                        justify-content: center;
+                        padding: 8px 10px;
+                        font-size: 12px;
+                    }
+
+                    dialog.mensualidades-modal .grilla-dos {
                         grid-template-columns: 1fr;
                     }
                 }
@@ -218,85 +374,155 @@
                     </p>
                 </div>
 
-                <button type="button"
-                        class="boton boton-primario"
-                        id="abrir-nuevo-pago"
-                        aria-controls="formulario-nuevo-pago"
-                        th:attr="aria-expanded=${mostrarFormulario}"
-                        th:disabled="${#lists.isEmpty(pendientes)}">
-                    + Nuevo pago
-                </button>
+                <div class="mensualidades-cabecera-acciones">
+                    <button th:if="${esAdmin}"
+                            type="button"
+                            class="boton"
+                            id="abrir-generar-cuotas"
+                            aria-controls="modal-generar-cuotas">
+                        Generar cuotas del mes
+                    </button>
+
+                    <button th:if="${estadoFiltro == 'PENDIENTES'}"
+                            type="button"
+                            class="boton boton-primario"
+                            id="abrir-nuevo-pago"
+                            aria-controls="formulario-nuevo-pago"
+                            th:attr="aria-expanded=${mostrarFormulario}"
+                            th:disabled="${totalPendientes == 0}">
+                        + Nuevo pago
+                    </button>
+
+                    <a th:if="${estadoFiltro == 'PAGADAS' and totalPendientes > 0}"
+                       class="boton boton-primario"
+                       th:href="@{/mensualidades(anio=${anio}, mes=${mes}, estado='PENDIENTES', q=${q != '' ? q : null}, nuevo=true)}">
+                        + Nuevo pago
+                    </a>
+
+                    <button th:if="${estadoFiltro == 'PAGADAS' and totalPendientes == 0}"
+                            type="button"
+                            class="boton boton-primario"
+                            disabled>
+                        + Nuevo pago
+                    </button>
+                </div>
             </header>
 
             <div class="caja-categoria mensualidades-bloque"
                  role="status"
+                 aria-live="polite"
                  th:if="${exito != null}"
                  th:text="${exito}">
             </div>
 
             <div class="errores-formulario mensualidades-bloque"
                  role="alert"
+                 aria-live="assertive"
                  th:if="${error != null and !mostrarFormulario}"
                  th:text="${error}">
             </div>
 
             <form method="get"
+                  id="filtros-mensualidades"
                   th:action="@{/mensualidades}"
                   class="panel mensualidades-filtros">
+
+                <input type="hidden" name="estado" th:value="${estadoFiltro}">
+                <input th:if="${verAnulados}" type="hidden" name="verAnulados" value="true">
 
                 <div class="campo">
                     <label for="mes">Mes</label>
                     <select id="mes" name="mes">
                         <option th:each="opcion : ${meses}"
-                                th:value="${opcion.value}"
-                                th:selected="${opcion.value == mes}"
-                                th:text="${opcion.getDisplayName(
-                                T(java.time.format.TextStyle).FULL,
-                                T(java.util.Locale).forLanguageTag('es-PE'))}">
+                                th:value="${opcion.numero}"
+                                th:selected="${opcion.numero == mes}"
+                                th:text="${opcion.nombre}">
                         </option>
                     </select>
                 </div>
 
                 <div class="campo">
                     <label for="anio">Año</label>
-                    <input type="number"
-                           id="anio"
-                           name="anio"
-                           min="1900"
-                           max="9999"
-                           required
-                           th:value="${anio}">
+                    <select id="anio" name="anio">
+                        <option th:each="opcionAnio : ${aniosDisponibles}"
+                                th:value="${opcionAnio}"
+                                th:selected="${opcionAnio == anio}"
+                                th:text="${opcionAnio}">
+                        </option>
+                    </select>
                 </div>
 
-                <button type="submit" class="boton boton-primario">
-                    Consultar
+                <div class="campo mensualidades-campo-busqueda">
+                    <label for="busqueda-alumno">Buscar alumno</label>
+                    <input type="search"
+                           id="busqueda-alumno"
+                           name="q"
+                           maxlength="100"
+                           th:value="${q}"
+                           placeholder="Apellidos, nombres o DNI...">
+                </div>
+
+                <button type="submit" class="boton">
+                    Buscar
                 </button>
+
+                <a th:if="${q != ''}"
+                   class="boton"
+                   th:href="@{/mensualidades(anio=${anio}, mes=${mes}, estado=${estadoFiltro}, verAnulados=${verAnulados ? true : null})}">
+                    Limpiar
+                </a>
+
+                <noscript>
+                    <button type="submit" class="boton boton-primario">
+                        Consultar
+                    </button>
+                </noscript>
             </form>
 
             <div class="mensualidades-resumen">
                 <div class="panel">
                     <span class="mensualidades-secundario">Cuotas pagadas</span>
-                    <strong th:text="${totalPagadas}">0</strong>
+                    <strong th:text="${resumen.pagadas}">0</strong>
                 </div>
 
                 <div class="panel">
                     <span class="mensualidades-secundario">Cuotas pendientes</span>
-                    <strong th:text="${totalPendientes}">0</strong>
+                    <strong th:text="${resumen.pendientes}">0</strong>
+                </div>
+
+                <div class="panel mensualidades-resumen-vencidas">
+                    <span class="mensualidades-secundario">Cuotas vencidas</span>
+                    <strong th:text="${resumen.vencidas}">0</strong>
+                </div>
+
+                <div class="panel mensualidades-resumen-cobrado">
+                    <span class="mensualidades-secundario">Total cobrado</span>
+                    <strong th:text="${'S/ ' + #numbers.formatDecimal(resumen.totalCobrado, 1, 'COMMA', 2, 'POINT')}">S/ 0.00</strong>
+                </div>
+
+                <div class="panel mensualidades-resumen-por-cobrar">
+                    <span class="mensualidades-secundario">Total por cobrar</span>
+                    <strong th:text="${'S/ ' + #numbers.formatDecimal(resumen.totalPorCobrar, 1, 'COMMA', 2, 'POINT')}">S/ 0.00</strong>
                 </div>
             </div>
 
-            <dialog id="formulario-nuevo-pago"
+            <!-- Modal 1: Registrar pago -->
+            <dialog th:if="${estadoFiltro == 'PENDIENTES' or mostrarFormulario}"
+                    id="formulario-nuevo-pago"
+                    class="mensualidades-modal"
                     aria-labelledby="titulo-nuevo-pago"
                     th:attr="data-abrir=${mostrarFormulario}">
 
                 <h2 id="titulo-nuevo-pago">Registrar pago recibido</h2>
 
                 <p class="mensualidades-secundario">
-                    Selecciona una cuota pendiente. Por ahora se reciben pagos completos.
+                    Selecciona una cuota pendiente de <span th:text="${nombrePeriodo}"></span>.
+                    Por ahora se reciben pagos completos.
                 </p>
 
                 <div class="errores-formulario"
                      role="alert"
+                     aria-live="assertive"
                      th:if="${error != null}"
                      th:text="${error}">
                 </div>
@@ -307,6 +533,9 @@
 
                     <input type="hidden" name="anio" th:value="${anio}">
                     <input type="hidden" name="mes" th:value="${mes}">
+                    <input type="hidden" name="estado" th:value="${estadoFiltro}">
+                    <input type="hidden" name="q" th:value="${q}">
+                    <input type="hidden" name="pagina" th:value="${paginaActual}">
 
                     <div class="campo">
                         <label for="mensualidadId">Alumno y cuota *</label>
@@ -316,13 +545,14 @@
                                 required>
                             <option value="">Seleccionar cuota pendiente</option>
 
-                            <option th:each="cuota : ${pendientes}"
+                            <option th:each="cuota : ${pendientesModal}"
                                     th:value="${cuota.id}"
                                     th:attr="data-monto=${cuota.monto}"
                                     th:text="${cuota.alumno.persona.apellidos
                                     + ', ' + cuota.alumno.persona.nombres
+                                    + (todosLosMeses ? (' · ' + nombresMeses[cuota.mes] + ' ' + cuota.anio) : '')
                                     + ' · DNI ' + cuota.alumno.persona.dni
-                                    + ' · S/ ' + cuota.monto}">
+                                    + ' · S/ ' + #numbers.formatDecimal(cuota.monto, 1, 'COMMA', 2, 'POINT')}">
                             </option>
                         </select>
                     </div>
@@ -348,7 +578,7 @@
                                 <option value="">Seleccionar medio</option>
                                 <option th:each="medio : ${mediosPago}"
                                         th:value="${medio}"
-                                        th:text="${medio}">
+                                        th:text="${etiquetasMedioPago.get(medio.name())}">
                                 </option>
                             </select>
                         </div>
@@ -372,161 +602,587 @@
 
                         <button type="submit"
                                 class="boton boton-primario"
-                                th:disabled="${#lists.isEmpty(pendientes)}">
+                                th:disabled="${#lists.isEmpty(pendientesModal)}">
                             Registrar pago
                         </button>
                     </div>
                 </form>
             </dialog>
 
-            <section class="panel mensualidades-bloque">
-                <h2>Pagos registrados</h2>
+            <!-- Modal 2: Anular pago -->
+            <dialog th:if="${estadoFiltro == 'PAGADAS' and !verAnulados and puedeAnularEliminar}"
+                    id="modal-anular-pago"
+                    class="mensualidades-modal"
+                    aria-labelledby="titulo-anular-pago">
 
-                <p class="mensualidades-vacio"
-                   th:if="${#lists.isEmpty(pagos)}">
-                    No hay pagos registrados para el período seleccionado.
+                <h2 id="titulo-anular-pago">Anular pago registrado</h2>
+
+                <p class="mensualidades-secundario">
+                    El pago quedará en estado Anulado para trazabilidad y la cuota volverá a estar disponible para cobro.
                 </p>
 
-                <div class="mensualidades-scroll"
-                     th:unless="${#lists.isEmpty(pagos)}">
-
-                    <table class="mensualidades-tabla">
-                        <thead>
-                            <tr>
-                                <th>Alumno</th>
-                                <th>DNI</th>
-                                <th>Monto</th>
-                                <th>Fecha de pago</th>
-                                <th>Medio</th>
-                                <th>Acción</th>
-                            </tr>
-                        </thead>
-
-                        <tbody>
-                            <tr th:each="pago : ${pagos}">
-                                <td th:text="${pago.alumno.persona.apellidos
-                                    + ', ' + pago.alumno.persona.nombres}">
-                                </td>
-                                <td th:text="${pago.alumno.persona.dni}"></td>
-                                <td th:text="${'S/ '
-                                    + #numbers.formatDecimal(pago.monto, 1, 2)}">
-                                </td>
-                                <td th:text="${#temporals.format(
-                                    pago.fechaPago, 'dd/MM/yyyy')}">
-                                </td>
-                                <td th:text="${pago.medioPago}"></td>
-                                <td>
-                                    <a class="boton"
-                                       th:href="@{/mensualidades/pagos/{id}/editar(id=${pago.id})}">
-                                        Editar
-                                    </a>
-                                </td>
-                            </tr>
-                        </tbody>
-                    </table>
+                <div class="mensualidades-modal-resumen">
+                    <div>
+                        <span class="mensualidades-secundario">Alumno: </span>
+                        <strong id="anular-alumno"></strong>
+                    </div>
+                    <div>
+                        <span class="mensualidades-secundario">Período: </span>
+                        <strong id="anular-periodo"></strong>
+                    </div>
+                    <div>
+                        <span class="mensualidades-secundario">Monto: </span>
+                        <strong id="anular-monto"></strong>
+                    </div>
                 </div>
-            </section>
 
-            <section class="panel mensualidades-bloque">
-                <h2>Mensualidades pendientes</h2>
+                <form id="form-anular-pago"
+                      method="post"
+                      th:action="@{/mensualidades/pagos/0/anular}"
+                      th:object="${anularPagoForm}">
 
-                <p class="mensualidades-vacio"
-                   th:if="${#lists.isEmpty(pendientes)}">
-                    No hay cuotas pendientes registradas para este período.
+                    <input type="hidden" name="anio" th:value="${anio}">
+                    <input type="hidden" name="mes" th:value="${mes}">
+                    <input type="hidden" name="estado" th:value="${estadoFiltro}">
+                    <input type="hidden" name="q" th:value="${q}">
+                    <input type="hidden" name="pagina" th:value="${paginaActual}">
+
+                    <div class="campo">
+                        <label for="motivo-anulacion">Motivo de la anulación *</label>
+                        <textarea id="motivo-anulacion"
+                                  th:field="*{motivo}"
+                                  rows="3"
+                                  minlength="5"
+                                  maxlength="200"
+                                  required
+                                  placeholder="Ejemplo: Pago registrado al alumno equivocado."></textarea>
+                        <div class="mensualidades-contador-texto">
+                            <span>Obligatorio (entre 5 y 200 caracteres).</span>
+                            <span id="contador-motivo">0 / 200</span>
+                        </div>
+                    </div>
+
+                    <div class="mensualidades-acciones">
+                        <button type="button"
+                                class="boton"
+                                id="cerrar-anular-pago">
+                            Cancelar
+                        </button>
+
+                        <button type="submit"
+                                class="boton mensualidades-boton-peligro">
+                            Confirmar anulación
+                        </button>
+                    </div>
+                </form>
+            </dialog>
+
+            <!-- Modal 3: Eliminar cuota sin pagos asociados -->
+            <dialog th:if="${estadoFiltro == 'PENDIENTES' and puedeAnularEliminar}"
+                    id="modal-eliminar-cuota"
+                    class="mensualidades-modal"
+                    aria-labelledby="titulo-eliminar-cuota">
+
+                <h2 id="titulo-eliminar-cuota">Eliminar mensualidad</h2>
+
+                <p class="mensualidades-secundario">
+                    Usa esta opción solo para cuotas creadas por error. Si la cuota tiene historial de pagos, el sistema impedirá borrarla.
                 </p>
 
-                <div class="mensualidades-scroll"
-                     th:unless="${#lists.isEmpty(pendientes)}">
-
-                    <table class="mensualidades-tabla">
-                        <thead>
-                            <tr>
-                                <th>Alumno</th>
-                                <th>DNI</th>
-                                <th>Importe</th>
-                                <th>Vencimiento</th>
-                                <th>Estado</th>
-                                <th>Acción</th>
-                            </tr>
-                        </thead>
-
-                        <tbody>
-                            <tr th:each="cuota : ${pendientes}">
-                                <td th:text="${cuota.alumno.persona.apellidos
-                                    + ', ' + cuota.alumno.persona.nombres}">
-                                </td>
-                                <td th:text="${cuota.alumno.persona.dni}"></td>
-                                <td th:text="${'S/ '
-                                    + #numbers.formatDecimal(cuota.monto, 1, 2)}">
-                                </td>
-                                <td th:text="${#temporals.format(
-                                    cuota.fechaVencimiento, 'dd/MM/yyyy')}">
-                                </td>
-                                <td th:text="${cuota.estado}"></td>
-                                <td>
-                                    <button type="button"
-                                            class="boton"
-                                            data-registrar-cuota
-                                            th:attr="data-cuota-id=${cuota.id}">
-                                        Registrar pago
-                                    </button>
-                                </td>
-                            </tr>
-                        </tbody>
-                    </table>
+                <div class="mensualidades-modal-resumen">
+                    <div>
+                        <span class="mensualidades-secundario">Alumno: </span>
+                        <strong id="eliminar-alumno"></strong>
+                    </div>
+                    <div>
+                        <span class="mensualidades-secundario">Período: </span>
+                        <strong id="eliminar-periodo"></strong>
+                    </div>
+                    <div>
+                        <span class="mensualidades-secundario">Importe: </span>
+                        <strong id="eliminar-monto"></strong>
+                    </div>
                 </div>
+
+                <form id="form-eliminar-cuota"
+                      method="post"
+                      th:action="@{/mensualidades/0/eliminar}">
+
+                    <input type="hidden" name="anio" th:value="${anio}">
+                    <input type="hidden" name="mes" th:value="${mes}">
+                    <input type="hidden" name="estado" th:value="${estadoFiltro}">
+                    <input type="hidden" name="q" th:value="${q}">
+                    <input type="hidden" name="pagina" th:value="${paginaActual}">
+
+                    <div class="mensualidades-acciones">
+                        <button type="button"
+                                class="boton"
+                                id="cerrar-eliminar-cuota">
+                            Cancelar
+                        </button>
+
+                        <button type="submit"
+                                class="boton mensualidades-boton-peligro">
+                            Eliminar cuota
+                        </button>
+                    </div>
+                </form>
+            </dialog>
+
+            <!-- Modal 4: Generar cuotas del mes (solo ADMIN) -->
+            <dialog th:if="${esAdmin}"
+                    id="modal-generar-cuotas"
+                    class="mensualidades-modal"
+                    aria-labelledby="titulo-generar-cuotas">
+
+                <h2 id="titulo-generar-cuotas">Generar cuotas del mes</h2>
+
+                <p class="mensualidades-secundario">
+                    Se creará una mensualidad pendiente con la tarifa vigente para cada alumno activo con matrícula activa
+                    que todavía no tenga cuota en <strong th:text="${nombrePeriodoGenerar}"></strong>.
+                    Las cuotas ya existentes no se duplican.
+                </p>
+
+                <form method="post" th:action="@{/mensualidades/generar}">
+                    <input type="hidden" name="anioGenerar" th:value="${anioGenerar}">
+                    <input type="hidden" name="mesGenerar" th:value="${mesGenerar}">
+                    <input type="hidden" name="anio" th:value="${anio}">
+                    <input type="hidden" name="mes" th:value="${mes}">
+                    <input type="hidden" name="estado" th:value="${estadoFiltro}">
+                    <input type="hidden" name="q" th:value="${q}">
+                    <input type="hidden" name="pagina" th:value="${paginaActual}">
+
+                    <div class="mensualidades-acciones">
+                        <button type="button"
+                                class="boton"
+                                id="cerrar-generar-cuotas">
+                            Cancelar
+                        </button>
+
+                        <button type="submit" class="boton boton-primario">
+                            Confirmar generación
+                        </button>
+                    </div>
+                </form>
+            </dialog>
+
+            <section class="panel mensualidades-bloque">
+                <div class="mensualidades-barra-tabla">
+                    <h2 th:text="${(estadoFiltro == 'PAGADAS'
+                        ? (verAnulados ? 'Pagos anulados' : 'Pagos registrados')
+                        : 'Mensualidades pendientes')
+                        + ' · ' + nombrePeriodo}">
+                    </h2>
+
+                    <div class="mensualidades-controles-derecha">
+                        <a th:if="${esAdmin and estadoFiltro == 'PAGADAS'}"
+                           class="mensualidades-toggle-anulados"
+                           th:classappend="${verAnulados ? 'activo' : ''}"
+                           th:href="@{/mensualidades(
+                           anio=${anio},
+                           mes=${mes},
+                           estado='PAGADAS',
+                           q=${q != '' ? q : null},
+                           verAnulados=${verAnulados ? null : true})}"
+                           th:text="${verAnulados ? 'Ver pagos registrados' : 'Ver anulados'}">
+                        </a>
+
+                        <nav class="mensualidades-segmentado" aria-label="Filtrar por estado de pago">
+                            <a class="mensualidades-segmento"
+                               th:classappend="${estadoFiltro == 'PENDIENTES' ? 'activo' : ''}"
+                               th:attr="aria-current=${estadoFiltro == 'PENDIENTES' ? 'page' : null}"
+                               th:href="@{/mensualidades(anio=${anio}, mes=${mes}, estado='PENDIENTES', q=${q != '' ? q : null})}">
+                                <span>Pendientes</span>
+                                <span class="mensualidades-segmento-conteo" th:text="${totalPendientes}">0</span>
+                            </a>
+
+                            <a class="mensualidades-segmento"
+                               th:classappend="${estadoFiltro == 'PAGADAS' ? 'activo' : ''}"
+                               th:attr="aria-current=${estadoFiltro == 'PAGADAS' ? 'page' : null}"
+                               th:href="@{/mensualidades(anio=${anio}, mes=${mes}, estado='PAGADAS', q=${q != '' ? q : null})}">
+                                <span>Pagadas</span>
+                                <span class="mensualidades-segmento-conteo" th:text="${totalPagadas}">0</span>
+                            </a>
+                        </nav>
+                    </div>
+                </div>
+
+                <!-- Vista única: PENDIENTES -->
+                <div th:if="${estadoFiltro == 'PENDIENTES'}">
+                    <p class="mensualidades-vacio"
+                       th:if="${#lists.isEmpty(pendientes) and q != ''}"
+                       th:text="${'No se encontraron mensualidades pendientes que coincidan con «' + q + '».'}">
+                    </p>
+
+                    <p class="mensualidades-vacio mensualidades-vacio-ok"
+                       th:if="${#lists.isEmpty(pendientes) and q == '' and totalPagadas > 0}"
+                       th:text="${'No hay mensualidades pendientes en ' + nombrePeriodo + ' ✔'}">
+                    </p>
+
+                    <p class="mensualidades-vacio"
+                       th:if="${#lists.isEmpty(pendientes) and q == '' and totalPagadas == 0}"
+                       th:text="${'No hay mensualidades generadas para ' + nombrePeriodo + '.'}">
+                    </p>
+
+                    <div class="mensualidades-scroll"
+                         th:unless="${#lists.isEmpty(pendientes)}">
+
+                        <table class="mensualidades-tabla">
+                            <thead>
+                                <tr>
+                                    <th>Alumno</th>
+                                    <th>DNI</th>
+                                    <th th:if="${todosLosMeses}">Período</th>
+                                    <th>Importe</th>
+                                    <th>Vencimiento</th>
+                                    <th>Estado</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                <tr th:each="cuota : ${pendientes}">
+                                    <td th:text="${cuota.alumno.persona.apellidos
+                                        + ', ' + cuota.alumno.persona.nombres}">
+                                    </td>
+                                    <td th:text="${cuota.alumno.persona.dni}"></td>
+                                    <td th:if="${todosLosMeses}"
+                                        th:text="${nombresMeses[cuota.mes] + ' ' + cuota.anio}">
+                                    </td>
+                                    <td th:text="${'S/ '
+                                        + #numbers.formatDecimal(cuota.monto, 1, 'COMMA', 2, 'POINT')}">
+                                    </td>
+                                    <td th:text="${#temporals.format(
+                                        cuota.fechaVencimiento, 'dd/MM/yyyy')}">
+                                    </td>
+                                    <td>
+                                        <span th:if="${cuota.estado.name() == 'VENCIDA'}"
+                                              class="mensualidades-badge mensualidades-badge-vencida"
+                                              th:text="${diasAtraso[cuota.id] != null and diasAtraso[cuota.id] > 0
+                                              ? ('Vencida · ' + diasAtraso[cuota.id]
+                                              + (diasAtraso[cuota.id] == 1 ? ' día de atraso' : ' días de atraso'))
+                                              : 'Vencida'}">
+                                        </span>
+
+                                        <span th:if="${cuota.estado.name() != 'VENCIDA'}"
+                                              class="mensualidades-badge mensualidades-badge-pendiente">
+                                            Pendiente
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <div class="mensualidades-celda-acciones">
+                                            <button type="button"
+                                                    class="boton"
+                                                    data-registrar-cuota
+                                                    th:attr="data-cuota-id=${cuota.id}">
+                                                Registrar pago
+                                            </button>
+
+                                            <button th:if="${puedeAnularEliminar}"
+                                                    type="button"
+                                                    class="boton mensualidades-boton-peligro"
+                                                    data-eliminar-cuota
+                                                    th:attr="data-action-url=@{/mensualidades/{id}/eliminar(id=${cuota.id})},
+                                                             data-alumno=${cuota.alumno.persona.apellidos + ', ' + cuota.alumno.persona.nombres},
+                                                             data-periodo=${nombresMeses[cuota.mes] + ' ' + cuota.anio},
+                                                             data-monto=${'S/ ' + #numbers.formatDecimal(cuota.monto, 1, 'COMMA', 2, 'POINT')}">
+                                                Eliminar
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Vista única: PAGADAS (registrados o anulados para ADMIN) -->
+                <div th:if="${estadoFiltro == 'PAGADAS'}">
+                    <p class="mensualidades-vacio"
+                       th:if="${#lists.isEmpty(pagos) and q != ''}"
+                       th:text="${'No se encontraron pagos que coincidan con «' + q + '».'}">
+                    </p>
+
+                    <p class="mensualidades-vacio"
+                       th:if="${#lists.isEmpty(pagos) and q == '' and !verAnulados}"
+                       th:text="${'No hay pagos registrados en ' + nombrePeriodo + '.'}">
+                    </p>
+
+                    <p class="mensualidades-vacio"
+                       th:if="${#lists.isEmpty(pagos) and q == '' and verAnulados}"
+                       th:text="${'No hay pagos anulados en ' + nombrePeriodo + '.'}">
+                    </p>
+
+                    <div class="mensualidades-scroll"
+                         th:unless="${#lists.isEmpty(pagos)}">
+
+                        <table class="mensualidades-tabla">
+                            <thead>
+                                <tr>
+                                    <th>Alumno</th>
+                                    <th>DNI</th>
+                                    <th th:if="${todosLosMeses}">Período</th>
+                                    <th>Monto</th>
+                                    <th>Fecha de pago</th>
+                                    <th>Medio</th>
+                                    <th>Estado</th>
+                                    <th th:if="${verAnulados}">Anulado</th>
+                                    <th th:if="${verAnulados}">Motivo</th>
+                                    <th th:unless="${verAnulados}">Acciones</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                <tr th:each="pago : ${pagos}">
+                                    <td th:text="${pago.alumno.persona.apellidos
+                                        + ', ' + pago.alumno.persona.nombres}">
+                                    </td>
+                                    <td th:text="${pago.alumno.persona.dni}"></td>
+                                    <td th:if="${todosLosMeses}"
+                                        th:text="${nombresMeses[pago.mensualidad.mes] + ' ' + pago.mensualidad.anio}">
+                                    </td>
+                                    <td th:text="${'S/ '
+                                        + #numbers.formatDecimal(pago.monto, 1, 'COMMA', 2, 'POINT')}">
+                                    </td>
+                                    <td th:text="${#temporals.format(
+                                        pago.fechaPago, 'dd/MM/yyyy')}">
+                                    </td>
+                                    <td th:text="${pago.medioPago != null ? etiquetasMedioPago.get(pago.medioPago.name()) : '-'}"></td>
+                                    <td>
+                                        <span th:unless="${verAnulados}"
+                                              class="mensualidades-badge mensualidades-badge-pagada">
+                                            Pagada
+                                        </span>
+                                        <span th:if="${verAnulados}"
+                                              class="mensualidades-badge mensualidades-badge-anulado">
+                                            Anulado
+                                        </span>
+                                    </td>
+                                    <td th:if="${verAnulados}">
+                                        <div th:text="${pago.fechaAnulacion != null
+                                            ? #temporals.format(pago.fechaAnulacion, 'dd/MM/yyyy HH:mm')
+                                            : '-'}">
+                                        </div>
+                                        <small class="mensualidades-secundario"
+                                               th:text="${'Por: ' + (pago.anuladoPor != null ? pago.anuladoPor : '-')}">
+                                        </small>
+                                    </td>
+                                    <td th:if="${verAnulados}"
+                                        class="mensualidades-motivo"
+                                        th:text="${pago.motivoAnulacion != null ? pago.motivoAnulacion : '-'}">
+                                    </td>
+                                    <td th:unless="${verAnulados}">
+                                        <div class="mensualidades-celda-acciones">
+                                            <a class="boton"
+                                               th:href="@{/mensualidades/pagos/{id}/editar(
+                                               id=${pago.id},
+                                               anio=${anio},
+                                               mes=${mes},
+                                               estado=${estadoFiltro},
+                                               q=${q != '' ? q : null},
+                                               pagina=${paginaActual > 1 ? paginaActual : null})}">
+                                                Editar
+                                            </a>
+
+                                            <button th:if="${puedeAnularEliminar}"
+                                                    type="button"
+                                                    class="boton mensualidades-boton-peligro"
+                                                    data-anular-pago
+                                                    th:attr="data-action-url=@{/mensualidades/pagos/{id}/anular(id=${pago.id})},
+                                                             data-alumno=${pago.alumno.persona.apellidos + ', ' + pago.alumno.persona.nombres},
+                                                             data-periodo=${nombresMeses[pago.mensualidad.mes] + ' ' + pago.mensualidad.anio},
+                                                             data-monto=${'S/ ' + #numbers.formatDecimal(pago.monto, 1, 'COMMA', 2, 'POINT')}">
+                                                Anular
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Paginación -->
+                <nav class="mensualidades-paginacion"
+                     aria-label="Paginación de mensualidades"
+                     th:if="${totalResultados > 0}">
+                    <span class="mensualidades-secundario"
+                          th:text="${'Página ' + paginaActual + ' de ' + totalPaginas
+                          + ' · ' + totalResultados + (totalResultados == 1 ? ' registro' : ' registros')}">
+                    </span>
+
+                    <div class="mensualidades-celda-acciones" th:if="${totalPaginas > 1}">
+                        <a th:if="${paginaActual > 1}"
+                           class="boton"
+                           th:href="@{/mensualidades(
+                           anio=${anio},
+                           mes=${mes},
+                           estado=${estadoFiltro},
+                           q=${q != '' ? q : null},
+                           verAnulados=${verAnulados ? true : null},
+                           pagina=${paginaActual - 1})}">
+                            ← Anterior
+                        </a>
+
+                        <a th:if="${paginaActual < totalPaginas}"
+                           class="boton"
+                           th:href="@{/mensualidades(
+                           anio=${anio},
+                           mes=${mes},
+                           estado=${estadoFiltro},
+                           q=${q != '' ? q : null},
+                           verAnulados=${verAnulados ? true : null},
+                           pagina=${paginaActual + 1})}">
+                            Siguiente →
+                        </a>
+                    </div>
+                </nav>
             </section>
 
             <script>
                 (() => {
-                const modal = document.getElementById("formulario-nuevo-pago");
-                const abrir = document.getElementById("abrir-nuevo-pago");
-                const cerrar = document.getElementById("cerrar-nuevo-pago");
-                const cuota = document.getElementById("mensualidadId");
-                const monto = document.getElementById("monto");
+                    const formFiltros = document.getElementById("filtros-mensualidades");
+                    const selectMes = document.getElementById("mes");
+                    const selectAnio = document.getElementById("anio");
 
-                function actualizarMonto() {
-                const seleccionada = cuota.selectedOptions[0];
-                monto.value = seleccionada?.dataset.monto ?? "";
-                }
+                    if (formFiltros && selectMes && selectAnio) {
+                        selectMes.addEventListener("change", () => formFiltros.submit());
+                        selectAnio.addEventListener("change", () => formFiltros.submit());
+                    }
 
-                function mostrarFormulario() {
-                if (!modal.open) {
-                modal.showModal();
-                }
+                    function abrirModal(dialogo, foco) {
+                        if (!dialogo) {
+                            return;
+                        }
+                        if (!dialogo.open) {
+                            dialogo.showModal();
+                        }
+                        document.body.classList.add("modal-pago-abierto");
+                        if (foco) {
+                            foco.focus();
+                        }
+                    }
 
-                document.body.classList.add("modal-pago-abierto");
-                abrir.setAttribute("aria-expanded", "true");
-                cuota.focus();
-                }
+                    function vincularCierre(dialogo, botonCerrar, onCloseExtra) {
+                        if (!dialogo) {
+                            return;
+                        }
+                        if (botonCerrar) {
+                            botonCerrar.addEventListener("click", () => dialogo.close());
+                        }
+                        dialogo.addEventListener("close", () => {
+                            document.body.classList.remove("modal-pago-abierto");
+                            if (onCloseExtra) {
+                                onCloseExtra();
+                            }
+                        });
+                    }
 
-                abrir.addEventListener("click", mostrarFormulario);
+                    // Modal 1: Registrar pago
+                    const modalPago = document.getElementById("formulario-nuevo-pago");
+                    const abrirPago = document.getElementById("abrir-nuevo-pago");
+                    const cerrarPago = document.getElementById("cerrar-nuevo-pago");
+                    const cuota = document.getElementById("mensualidadId");
+                    const monto = document.getElementById("monto");
 
-                cerrar.addEventListener("click", () => {
-                modal.close();
-                });
+                    if (modalPago && cuota && monto) {
+                        const actualizarMonto = () => {
+                            const seleccionada = cuota.selectedOptions[0];
+                            monto.value = seleccionada?.dataset.monto ?? "";
+                        };
 
-                modal.addEventListener("close", () => {
-                document.body.classList.remove("modal-pago-abierto");
-                abrir.setAttribute("aria-expanded", "false");
-                });
+                        const mostrarPago = () => {
+                            abrirModal(modalPago, cuota);
+                            if (abrirPago) {
+                                abrirPago.setAttribute("aria-expanded", "true");
+                            }
+                        };
 
-                cuota.addEventListener("change", actualizarMonto);
+                        if (abrirPago) {
+                            abrirPago.addEventListener("click", mostrarPago);
+                        }
 
-                document.querySelectorAll("[data-registrar-cuota]")
-                .forEach(boton => {
-                boton.addEventListener("click", () => {
-                cuota.value = boton.dataset.cuotaId;
-                actualizarMonto();
-                mostrarFormulario();
-                });
-                });
+                        vincularCierre(modalPago, cerrarPago, () => {
+                            if (abrirPago) {
+                                abrirPago.setAttribute("aria-expanded", "false");
+                            }
+                        });
 
-                actualizarMonto();
+                        cuota.addEventListener("change", actualizarMonto);
 
-                if (modal.dataset.abrir === "true") {
-                mostrarFormulario();
-                }
+                        document.querySelectorAll("[data-registrar-cuota]").forEach(boton => {
+                            boton.addEventListener("click", () => {
+                                cuota.value = boton.dataset.cuotaId;
+                                actualizarMonto();
+                                mostrarPago();
+                            });
+                        });
+
+                        actualizarMonto();
+
+                        if (modalPago.dataset.abrir === "true") {
+                            mostrarPago();
+                        }
+                    }
+
+                    // Modal 2: Anular pago
+                    const modalAnular = document.getElementById("modal-anular-pago");
+                    const formAnular = document.getElementById("form-anular-pago");
+                    const cerrarAnular = document.getElementById("cerrar-anular-pago");
+                    const campoMotivo = document.getElementById("motivo-anulacion");
+                    const contadorMotivo = document.getElementById("contador-motivo");
+
+                    if (modalAnular && formAnular && campoMotivo) {
+                        const actualizarContador = () => {
+                            if (contadorMotivo) {
+                                contadorMotivo.textContent = `${campoMotivo.value.length} / 200`;
+                            }
+                        };
+
+                        campoMotivo.addEventListener("input", actualizarContador);
+                        vincularCierre(modalAnular, cerrarAnular);
+
+                        document.querySelectorAll("[data-anular-pago]").forEach(boton => {
+                            boton.addEventListener("click", () => {
+                                formAnular.action = boton.dataset.actionUrl;
+                                document.getElementById("anular-alumno").textContent = boton.dataset.alumno || "";
+                                document.getElementById("anular-periodo").textContent = boton.dataset.periodo || "";
+                                document.getElementById("anular-monto").textContent = boton.dataset.monto || "";
+                                campoMotivo.value = "";
+                                actualizarContador();
+                                abrirModal(modalAnular, campoMotivo);
+                            });
+                        });
+                    }
+
+                    // Modal 3: Eliminar cuota
+                    const modalEliminar = document.getElementById("modal-eliminar-cuota");
+                    const formEliminar = document.getElementById("form-eliminar-cuota");
+                    const cerrarEliminar = document.getElementById("cerrar-eliminar-cuota");
+
+                    if (modalEliminar && formEliminar) {
+                        vincularCierre(modalEliminar, cerrarEliminar);
+
+                        document.querySelectorAll("[data-eliminar-cuota]").forEach(boton => {
+                            boton.addEventListener("click", () => {
+                                formEliminar.action = boton.dataset.actionUrl;
+                                document.getElementById("eliminar-alumno").textContent = boton.dataset.alumno || "";
+                                document.getElementById("eliminar-periodo").textContent = boton.dataset.periodo || "";
+                                document.getElementById("eliminar-monto").textContent = boton.dataset.monto || "";
+                                abrirModal(modalEliminar, cerrarEliminar);
+                            });
+                        });
+                    }
+
+                    // Modal 4: Generar cuotas del mes
+                    const modalGenerar = document.getElementById("modal-generar-cuotas");
+                    const abrirGenerar = document.getElementById("abrir-generar-cuotas");
+                    const cerrarGenerar = document.getElementById("cerrar-generar-cuotas");
+
+                    if (modalGenerar && abrirGenerar) {
+                        abrirGenerar.addEventListener("click", () => abrirModal(modalGenerar, cerrarGenerar));
+                        vincularCierre(modalGenerar, cerrarGenerar);
+                    }
                 })();
             </script>
 

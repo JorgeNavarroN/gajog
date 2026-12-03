@@ -30,6 +30,14 @@ public class AsistenciaForm {
         private EstadoAsistencia estado;
         private String nombreAlumno;
         private String dniAlumno;
+        private boolean historicoRetirado;
+
+        // Campos solo de visualización en pantalla (excluidos de setAllowedFields).
+        private Long mensualidadId;
+        private String estadoMensualidad;
+        private boolean bloqueadoPorDeuda;
+        private String motivoBloqueo;
+        private Integer indiceFormulario;
 
         public Long getAlumnoId() {
             return alumnoId;
@@ -61,6 +69,54 @@ public class AsistenciaForm {
 
         public void setDniAlumno(String dniAlumno) {
             this.dniAlumno = dniAlumno;
+        }
+
+        public boolean isHistoricoRetirado() {
+            return historicoRetirado;
+        }
+
+        public void setHistoricoRetirado(boolean historicoRetirado) {
+            this.historicoRetirado = historicoRetirado;
+        }
+
+        public Long getMensualidadId() {
+            return mensualidadId;
+        }
+
+        public void setMensualidadId(Long mensualidadId) {
+            this.mensualidadId = mensualidadId;
+        }
+
+        public String getEstadoMensualidad() {
+            return estadoMensualidad;
+        }
+
+        public void setEstadoMensualidad(String estadoMensualidad) {
+            this.estadoMensualidad = estadoMensualidad;
+        }
+
+        public boolean isBloqueadoPorDeuda() {
+            return bloqueadoPorDeuda;
+        }
+
+        public void setBloqueadoPorDeuda(boolean bloqueadoPorDeuda) {
+            this.bloqueadoPorDeuda = bloqueadoPorDeuda;
+        }
+
+        public String getMotivoBloqueo() {
+            return motivoBloqueo;
+        }
+
+        public void setMotivoBloqueo(String motivoBloqueo) {
+            this.motivoBloqueo = motivoBloqueo;
+        }
+
+        public Integer getIndiceFormulario() {
+            return indiceFormulario;
+        }
+
+        public void setIndiceFormulario(Integer indiceFormulario) {
+            this.indiceFormulario = indiceFormulario;
         }
     }
 }
