@@ -36,12 +36,14 @@ out/
 /dist/
 /nbdist/
 /.nb-gradle/
+/gajog-limpieza.git/
 
 ### VS Code ###
 .vscode/
 
 ### Seguridad (A02): credenciales y logs locales ###
 src/main/resources/application-local.properties
+src/main/resources/application.properties
 logs/
 
 ### Mantenimiento y despliegue (archivos generados) ###

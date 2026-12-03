@@ -44,8 +44,9 @@ import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
 
 /**
- * Repositorios en memoria para las pruebas unitarias de Mensualidades y Asistencia.
- * Reutiliza RepositorioEnMemoria sin modificar los tests existentes.
+ * Repositorios en memoria para las pruebas unitarias de Mensualidades y
+ * Asistencia. Reutiliza RepositorioEnMemoria sin modificar los tests
+ * existentes.
  */
 public final class RepositoriosMensualidadAsistencia {
 
@@ -415,6 +416,65 @@ public final class RepositoriosMensualidadAsistencia {
                             .comparing(Horario::getDiaSemana)
                             .thenComparing(Horario::getHoraInicio))
                     .toList();
+        }
+
+        @Override
+        public long contarCrucesInstructorEnPeriodo(
+                Long instructorId,
+                DiaSemana dia,
+                LocalTime horaInicio,
+                LocalTime horaFin,
+                LocalDate fechaInicio,
+                LocalDate fechaFin) {
+
+            return datos.values().stream()
+                    .filter(h -> coincideHorarioYPeriodo(
+                            h, dia, horaInicio, horaFin,
+                            fechaInicio, fechaFin))
+                    .filter(h -> h.getGrupo().getInstructor() != null
+                            && Objects.equals(
+                                    h.getGrupo().getInstructor().getId(),
+                                    instructorId))
+                    .count();
+        }
+
+        @Override
+        public long contarCrucesAulaEnPeriodo(
+                Long aulaId,
+                DiaSemana dia,
+                LocalTime horaInicio,
+                LocalTime horaFin,
+                LocalDate fechaInicio,
+                LocalDate fechaFin) {
+
+            return datos.values().stream()
+                    .filter(h -> coincideHorarioYPeriodo(
+                            h, dia, horaInicio, horaFin,
+                            fechaInicio, fechaFin))
+                    .filter(h -> h.getAula() != null
+                            && Objects.equals(h.getAula().getId(), aulaId))
+                    .count();
+        }
+
+        private boolean coincideHorarioYPeriodo(
+                Horario horario,
+                DiaSemana dia,
+                LocalTime horaInicio,
+                LocalTime horaFin,
+                LocalDate fechaInicio,
+                LocalDate fechaFin) {
+
+            var grupo = horario.getGrupo();
+
+            return grupo != null
+                    && Boolean.TRUE.equals(grupo.getActivo())
+                    && horario.getDiaSemana() == dia
+                    && horario.getHoraInicio().isBefore(horaFin)
+                    && horario.getHoraFin().isAfter(horaInicio)
+                    && (grupo.getFechaInicio() == null
+                    || !grupo.getFechaInicio().isAfter(fechaFin))
+                    && (grupo.getFechaFin() == null
+                    || !grupo.getFechaFin().isBefore(fechaInicio));
         }
     }
 

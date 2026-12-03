@@ -9,6 +9,7 @@ import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
 import org.springframework.format.annotation.DateTimeFormat;
+import java.time.LocalDate;
 
 /**
  *
@@ -22,6 +23,12 @@ public class GrupoForm {
     private Integer cupoMaximo;
 
     private List<HorarioForm> horarios = new ArrayList<>();
+
+    @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
+    private LocalDate fechaInicio;
+
+    @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
+    private LocalDate fechaFin;
 
     public GrupoForm() {
         horarios.add(new HorarioForm());
@@ -67,6 +74,22 @@ public class GrupoForm {
         this.horarios = horarios;
     }
 
+    public LocalDate getFechaInicio() {
+        return fechaInicio;
+    }
+
+    public void setFechaInicio(LocalDate fechaInicio) {
+        this.fechaInicio = fechaInicio;
+    }
+
+    public LocalDate getFechaFin() {
+        return fechaFin;
+    }
+
+    public void setFechaFin(LocalDate fechaFin) {
+        this.fechaFin = fechaFin;
+    }
+
     public static class HorarioForm {
 
         private DiaSemana diaSemana;
@@ -76,6 +99,16 @@ public class GrupoForm {
 
         @DateTimeFormat(pattern = "HH:mm")
         private LocalTime horaFin;
+
+        private Long aulaId;
+
+        public Long getAulaId() {
+            return aulaId;
+        }
+
+        public void setAulaId(Long aulaId) {
+            this.aulaId = aulaId;
+        }
 
         public DiaSemana getDiaSemana() {
             return diaSemana;
