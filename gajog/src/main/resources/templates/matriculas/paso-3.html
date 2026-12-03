@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: pagina(
+      'Pago de matrícula',
+      'nueva-matricula',
+      ~{::contenido}
+      )}">
+
+    <body>
+
+        <section th:fragment="contenido"
+                 class="registro"
+                 id="pantalla-pago"
+                 th:attr="data-dni=${registroMatricula.dni}">
+
+            <div class="etiqueta">NUEVA MATRÍCULA / PASO 3 DE 3</div>
+
+            <h1 class="titulo">Pago de matrícula</h1>
+
+            <p class="descripcion">
+                Revisa el importe y los datos del pago recibido.
+            </p>
+
+            <div class="pasos">
+                <span>✓ Datos</span>
+                <span>✓ Horario</span>
+                <span class="actual" aria-current="step">3. Pago</span>
+            </div>
+
+            <form class="panel"
+                  id="formulario-pago"
+                  method="post"
+                  th:action="@{/matriculas/nueva/confirmar}">
+
+                <input type="hidden" id="grupoId" name="grupoId">
+
+                <div class="errores-formulario"
+                     role="alert"
+                     th:if="${errorConfirmacion != null}"
+                     th:text="${errorConfirmacion}">
+                </div>
+
+                <div class="asignacion-grilla">
+
+                    <section>
+
+                        <h2>Datos del pago</h2>
+
+                        <div class="caja-categoria">
+
+                            <div>Importe de matrícula</div>
+
+                            <strong style="font-size: 30px;"
+                                    th:if="${registroMatricula.importeMatricula != null}"
+                                    th:text="${'S/ ' + #numbers.formatDecimal(
+                                    registroMatricula.importeMatricula, 1, 2)}">
+                            </strong>
+
+                            <span th:if="${registroMatricula.importeMatricula == null}">
+                                Tarifa no disponible
+                            </span>
+
+                        </div>
+
+                        <div class="campo">
+
+                            <label for="medioPago">
+                                Medio de pago *
+                            </label>
+
+                            <select id="medioPago" name="medioPago" required>
+                                <option value="">Seleccionar medio</option>
+                                <option value="EFECTIVO">Efectivo</option>
+                                <option value="YAPE">Yape</option>
+                                <option value="PLIN">Plin</option>
+                                <option value="TRANSFERENCIA">
+                                    Transferencia
+                                </option>
+                                <option value="OTRO">Otro</option>
+                            </select>
+
+                        </div>
+
+                        <label style="display: flex;
+                               align-items: flex-start;
+                               gap: 10px;
+                               margin-top: 24px;
+                               line-height: 1.6;">
+
+                            <input type="checkbox"
+                                   id="pagoRecibido"
+                                   name="pagoRecibido"
+                                   value="true"
+                                   required
+                                   style="width: 17px;
+                                   min-height: 17px;
+                                   margin-top: 3px;
+                                   accent-color: var(--rojo);">
+
+                            <span>
+                                Confirmo que recibí el pago de matrícula
+                                por el importe indicado.
+                            </span>
+
+                        </label>
+
+                        <p class="descripcion" style="margin-top: 22px;">
+                            La primera mensualidad se gestiona
+                            por separado.
+                        </p>
+
+                    </section>
+
+                    <aside class="resumen-matricula">
+
+                        <h2>Resumen de inscripción</h2>
+
+                        <p>Alumno</p>
+
+                        <strong th:text="|${registroMatricula.nombres} ${registroMatricula.apellidos}|">
+                        </strong>
+
+                        <p>DNI</p>
+
+                        <strong th:text="${registroMatricula.dni}">
+                        </strong>
+
+                        <p>Categoría</p>
+
+                        <strong th:text="${categoriaAsignada.nombre}">
+                        </strong>
+
+                        <hr class="separador">
+
+                        <p>Grupo seleccionado</p>
+
+                        <strong id="grupo-elegido">
+                            Selecciona un grupo en el paso anterior
+                        </strong>
+
+                        <ul id="horarios-elegidos"
+                            class="horarios-grupo"
+                            style="margin-left: 0;">
+                        </ul>
+
+                    </aside>
+
+                </div>
+
+                <!-- <p id="aviso-demostracion"
+                   class="caja-categoria"
+                   role="status"
+                   hidden>
+                    Esta pantalla es visual para las capturas.
+                    No se guardaron matrícula ni pago.
+                </p> -->
+
+                <div class="acciones-formulario">
+
+                    <a th:href="@{/matriculas/nueva/paso-2}"
+                       class="boton">
+                        ← Anterior
+                    </a>
+
+                    <button type="submit"
+                            id="confirmar-matricula"
+                            class="boton boton-primario"
+                            th:attr="data-tarifa-lista=${registroMatricula.importeMatricula != null}"
+                            disabled>
+                        Confirmar matrícula
+                    </button>
+
+                </div>
+
+            </form>
+
+            <!--
+                Datos reales proporcionados por el controlador actual.
+                El paso 2 los consulta para mostrar las opciones.
+            -->
+            <div id="grupos-para-captura" hidden>
+
+                <label class="opcion-grupo"
+                       th:each="grupo : ${gruposDisponibles}"
+                       th:attr="data-nombre=${grupo.nombre()}">
+
+                    <div class="opcion-grupo-cabecera">
+
+                        <input type="radio"
+                               name="grupoVisual"
+                               th:value="${grupo.id()}"
+                               th:disabled="${grupo.vacantes() == 0}"
+                               required>
+
+                        <strong th:text="${grupo.nombre()}">
+                        </strong>
+
+                        <span class="estado"
+                              th:classappend="${grupo.vacantes() > 0
+                              ? 'estado-activo'
+                              : 'estado-pendiente'}"
+                              th:text="${grupo.vacantes() > 0
+                              ? grupo.vacantes() + ' vacantes'
+                              : 'Completo'}">
+                        </span>
+
+                    </div>
+
+                    <ul class="horarios-grupo">
+
+                        <li data-horario
+                            th:each="horario : ${grupo.horarios()}"
+                            th:text="|${horario.dia()} · ${horario.inicio()}–${horario.fin()}|">
+                        </li>
+
+                    </ul>
+
+                </label>
+
+                <p class="descripcion"
+                   th:if="${#lists.isEmpty(gruposDisponibles)}">
+                    No hay grupos activos con horarios para esta categoría.
+                </p>
+
+            </div>
+
+            <script>
+                (() => {
+                function cargarGrupoSeleccionado() {
+                const pantalla = document.getElementById("pantalla-pago");
+                const campoGrupo = document.getElementById("grupoId");
+                const nombreGrupo = document.getElementById("grupo-elegido");
+                const lista = document.getElementById("horarios-elegidos");
+                const boton = document.getElementById("confirmar-matricula");
+
+                if (!pantalla || !campoGrupo || !nombreGrupo || !lista || !boton) {
+                console.error(
+                "Paso 3: falta un elemento del formulario.",
+                { pantalla, campoGrupo, nombreGrupo, lista, boton }
+                );
+                return;
+                }
+
+                boton.disabled = true;
+                campoGrupo.value = "";
+
+                const clave = "gajog-captura-grupo-" + pantalla.dataset.dni;
+                let seleccion;
+
+                try {
+                seleccion = JSON.parse(sessionStorage.getItem(clave));
+                } catch (error) {
+                console.error("No se pudo recuperar el grupo.", error);
+                return;
+                }
+
+                const radio = [
+                ...document.querySelectorAll(
+                '#grupos-para-captura input[name="grupoVisual"]'
+                )
+                ].find(opcion =>
+                seleccion &&
+                opcion.value === String(seleccion.id) &&
+                !opcion.disabled
+                );
+
+                if (!radio) {
+                nombreGrupo.textContent =
+                "Vuelve al paso anterior y selecciona un grupo disponible.";
+                return;
+                }
+
+                const tarjeta = radio.closest("label");
+
+                if (!tarjeta) {
+                console.error("No se encontró la tarjeta del grupo.");
+                return;
+                }
+
+                campoGrupo.value = radio.value;
+                nombreGrupo.textContent = tarjeta.dataset.nombre;
+                lista.replaceChildren();
+
+                tarjeta.querySelectorAll("[data-horario]").forEach(horario => {
+                const elemento = document.createElement("li");
+                elemento.textContent = horario.textContent.trim();
+                lista.append(elemento);
+                });
+
+                boton.disabled = boton.dataset.tarifaLista !== "true";
+                }
+
+                if (document.readyState === "loading") {
+                document.addEventListener(
+                "DOMContentLoaded",
+                cargarGrupoSeleccionado,
+                { once: true }
+                );
+                } else {
+                cargarGrupoSeleccionado();
+                }
+                })();
+            </script>
+
+        </section>
+
+    </body>
+</html>

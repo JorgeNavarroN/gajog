@@ -1,0 +1,61 @@
+HELP.md
+.gradle
+build/
+!gradle/wrapper/gradle-wrapper.jar
+!**/src/main/**/build/
+!**/src/test/**/build/
+.env
+
+.DS_Store
+Thumbs.db
+
+### STS ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+bin/
+!**/src/main/**/bin/
+!**/src/test/**/bin/
+
+### IntelliJ IDEA ###
+.idea
+*.iws
+*.iml
+*.ipr
+out/
+!**/src/main/**/out/
+!**/src/test/**/out/
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+
+### VS Code ###
+.vscode/
+
+### Seguridad (A02): credenciales y logs locales ###
+src/main/resources/application-local.properties
+logs/
+
+### Mantenimiento y despliegue (archivos generados) ###
+backups/
+dist/
+target/
+setenv.bat
+setenv.sh
+build-salida.txt
+deps.txt
+probar.sh
+diagnostico.txt
+arranque.txt
+arrancar.sh
+data/
+zap.sh
+subir.sh

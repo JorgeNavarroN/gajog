@@ -1,0 +1,61 @@
+# GAJOG TKD — Sistema de gestión de la academia de taekwondo
+
+Proyecto del curso **Integrador I: Sistemas Software** (UTP).
+
+| Integrante | Módulo |
+|---|---|
+| Jorge Navarro Núñez | Matrícula, grupos, horarios y usuarios |
+| Joaquín Jáuregui | Asistencia y mensualidades |
+| Luis Alexander Castro Cancino | Exámenes de ascenso |
+| Amir Santos | Torneos y competencias |
+
+## Tecnologías
+
+Java 25/27 · Spring Boot 4.1 (Web MVC, Data JPA, Security, Validation, Actuator) ·
+Thymeleaf · MySQL / TiDB Cloud · Apache POI · JUnit 5 + Mockito + JaCoCo ·
+Gradle y Maven · Apache Tomcat 11 · Logback · Micrometer / Prometheus.
+
+## Arquitectura
+
+```
+navegador ──► Spring Security (login, roles, CSRF, cabeceras)
+                 │
+                 ▼
+          controller ──► service ──► repository ──► TiDB Cloud (MySQL)
+             │  DTO          │
+             ▼               └─► monitoreo (métricas, logs)  ·  mantenimiento (cron, respaldos)
+          Thymeleaf
+```
+
+## Ejecutar en desarrollo
+
+1. Copiar `src/main/resources/application-example.properties` como
+   `application-local.properties` y completar los datos de la base (no se sube a GitHub).
+2. En Git Bash:
+
+   ```bash
+   export JAVA_HOME="/c/Program Files/Eclipse Adoptium/jdk-25.0.5.8-hotspot"
+   ./gradlew bootRun
+   ```
+
+3. Abrir <http://localhost:8080>. Usuarios de prueba: `admin`, `recepcion`, `instructor`.
+
+## Documentación de la entrega final
+
+| Punto de la rúbrica | Documento |
+|---|---|
+| 1. Construcción del producto final | [docs/OBJETIVOS.md](docs/OBJETIVOS.md) |
+| 2. Pruebas de software y seguridad | [docs/PRUEBAS_Y_SEGURIDAD.md](docs/PRUEBAS_Y_SEGURIDAD.md) |
+| 3. Despliegue (WAR) | [docs/DESPLIEGUE.md](docs/DESPLIEGUE.md) |
+| 4. Monitoreo | [docs/MONITOREO.md](docs/MONITOREO.md) |
+| 5. Mantenimiento | [docs/MANTENIMIENTO.md](docs/MANTENIMIENTO.md) |
+
+Comandos rápidos:
+
+| Tarea | Comando |
+|---|---|
+| Pruebas + cobertura | `./gradlew test` → `build/reports/tests/test/index.html` y `build/reports/jacoco/test/html/index.html` |
+| WAR con Gradle | `./gradlew bootWar` → `build/libs/gajog.war` |
+| WAR con Maven | `./mvnw clean package` → `target/gajog.war` |
+| Menú de mantenimiento | `scripts\windows\mantenimiento.bat` |
+| Panel de monitoreo | <http://localhost:8080/monitoreo> (administrador) |

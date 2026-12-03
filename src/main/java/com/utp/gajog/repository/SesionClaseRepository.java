@@ -40,4 +40,11 @@ public interface SesionClaseRepository extends JpaRepository<SesionClase, Long> 
     })
     @Query("SELECT s FROM SesionClase s WHERE s.id = :id")
     Optional<SesionClase> buscarParaPantalla(@Param("id") Long id);
+
+    // --- Consultas agregadas para el módulo de Asistencia ---
+
+    /** Carga en lote las sesiones del grupo dentro de una ventana de fechas (sin N+1). */
+    @EntityGraph(attributePaths = {"horario"})
+    List<SesionClase> findByHorario_Grupo_IdAndFechaBetween(
+            Long grupoId, LocalDate desde, LocalDate hasta);
 }

@@ -7,6 +7,7 @@ package com.utp.gajog.model;
 import com.utp.gajog.enums.EstadoSesionClase;
 import jakarta.persistence.*;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.LocalTime;
 
 
@@ -40,10 +41,19 @@ public class SesionClase {
     private EstadoSesionClase estado
             = EstadoSesionClase.PROGRAMADA;
 
+    // Columnas opcionales (NULLABLE) de trazabilidad al cancelar una clase.
+    @Column(name = "motivo_cancelacion", length = 200)
+    private String motivoCancelacion;
+
+    @Column(name = "fecha_cancelacion")
+    private LocalDateTime fechaCancelacion;
+
+    @Column(name = "cancelado_por", length = 50)
+    private String canceladoPor;
+
     public SesionClase() {
     }
 
-    // Generar getters y setters
     public Long getId() {
         return id;
     }
@@ -98,5 +108,29 @@ public class SesionClase {
 
     public void setEstado(EstadoSesionClase estado) {
         this.estado = estado;
+    }
+
+    public String getMotivoCancelacion() {
+        return motivoCancelacion;
+    }
+
+    public void setMotivoCancelacion(String motivoCancelacion) {
+        this.motivoCancelacion = motivoCancelacion;
+    }
+
+    public LocalDateTime getFechaCancelacion() {
+        return fechaCancelacion;
+    }
+
+    public void setFechaCancelacion(LocalDateTime fechaCancelacion) {
+        this.fechaCancelacion = fechaCancelacion;
+    }
+
+    public String getCanceladoPor() {
+        return canceladoPor;
+    }
+
+    public void setCanceladoPor(String canceladoPor) {
+        this.canceladoPor = canceladoPor;
     }
 }

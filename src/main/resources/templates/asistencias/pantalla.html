@@ -8,27 +8,32 @@
         <section th:fragment="contenido" class="asistencia-app">
 
             <style>
-                /* La página ocupa el espacio disponible bajo la barra superior. */
-                html:has(.asistencia-app),
-                body:has(.asistencia-app) {
-                    height: 100%;
-                    overflow: hidden;
-                }
+                /* En escritorio la lista se desplaza internamente bajo la barra superior. */
+                @media (min-width: 901px) {
+                    html:has(.asistencia-app),
+                    body:has(.asistencia-app) {
+                        height: 100%;
+                        overflow: hidden;
+                    }
 
-                .contenido:has(.asistencia-app) {
-                    box-sizing: border-box;
-                    height: calc(100dvh - 76px);
-                    min-height: 0;
-                    overflow: hidden;
-                    padding: 24px 32px;
+                    .contenido:has(.asistencia-app) {
+                        box-sizing: border-box;
+                        height: calc(100dvh - 68px);
+                        min-height: 0;
+                        overflow: hidden;
+                        padding: 20px 28px;
+                    }
+
+                    .asistencia-app {
+                        height: 100%;
+                    }
                 }
 
                 .asistencia-app {
-                    height: 100%;
                     min-height: 0;
                     display: flex;
                     flex-direction: column;
-                    gap: 16px;
+                    gap: 14px;
                 }
 
                 .asistencia-app * {
@@ -36,7 +41,7 @@
                 }
 
                 .asistencia-titulo p {
-                    margin: 0 0 6px;
+                    margin: 0 0 4px;
                     color: #91a2b9;
                     font-size: 13px;
                 }
@@ -49,22 +54,22 @@
                 }
 
                 .asistencia-titulo h1 {
-                    margin: 0 0 8px;
-                    font-size: 30px;
+                    margin: 0 0 6px;
+                    font-size: 28px;
                 }
 
                 .asistencia-columnas {
                     flex: 1;
                     min-height: 0;
                     display: grid;
-                    grid-template-columns: minmax(0, 1.5fr) minmax(240px, 1fr);
+                    grid-template-columns: minmax(0, 1.75fr) minmax(240px, 0.85fr);
                     gap: 16px;
                 }
 
                 .asistencia-panel {
                     min-height: 0;
                     min-width: 0;
-                    padding: 20px;
+                    padding: 18px 20px;
                     background: #171e27;
                     border: 1px solid #293343;
                     border-radius: 14px;
@@ -77,13 +82,13 @@
                 }
 
                 .asistencia-app h2 {
-                    margin: 0 0 16px;
+                    margin: 0 0 12px;
                     font-size: 17px;
                 }
 
                 .asistencia-filtros {
                     display: grid;
-                    grid-template-columns: minmax(0, 1.5fr) minmax(140px, 1fr) auto;
+                    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) auto;
                     gap: 12px;
                     align-items: end;
                 }
@@ -93,10 +98,11 @@
                     margin-bottom: 6px;
                     color: #bac9db;
                     font-size: 12px;
+                    font-weight: 600;
                 }
 
                 .asistencia-app select,
-                .asistencia-app input[type="date"] {
+                .asistencia-app input[type="search"] {
                     width: 100%;
                     min-width: 0;
                     height: 40px;
@@ -107,16 +113,34 @@
                     border-radius: 7px;
                 }
 
+                .asistencia-app select:disabled {
+                    opacity: 0.65;
+                    cursor: not-allowed;
+                }
+
                 .asistencia-app .boton {
-                    min-height: 40px;
+                    min-height: 38px;
                     justify-content: center;
                 }
 
                 .asistencia-info {
-                    margin: 12px 0;
+                    margin: 14px 0 0;
+                    padding: 14px 16px;
+                    border: 1px dashed #293343;
+                    border-radius: 10px;
                     color: #91a2b9;
-                    font-size: 12px;
+                    font-size: 13px;
                     line-height: 1.6;
+                }
+
+                .asistencia-aviso-lectura {
+                    margin: 12px 0 0;
+                    padding: 10px 14px;
+                    border: 1px solid #8a6530;
+                    border-radius: 8px;
+                    background: #3b2d1b;
+                    color: #f6c676;
+                    font-size: 12px;
                 }
 
                 .asistencia-lista-form {
@@ -126,26 +150,71 @@
                     flex-direction: column;
                 }
 
-                .asistencia-lista-titulo {
+                .asistencia-barra-herramientas {
                     display: flex;
                     align-items: center;
                     justify-content: space-between;
-                    padding: 16px 0 10px;
+                    gap: 10px;
+                    flex-wrap: wrap;
+                    padding: 14px 0 10px;
+                    border-bottom: 1px solid #293343;
                 }
 
-                .asistencia-lista-titulo h2 {
-                    margin: 0;
+                .asistencia-contadores {
+                    display: flex;
+                    align-items: center;
+                    gap: 8px;
+                    flex-wrap: wrap;
                 }
 
-                .asistencia-contador {
-                    padding: 4px 9px;
-                    color: #63e6a0;
+                .asistencia-chip {
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 6px;
+                    padding: 4px 10px;
+                    border-radius: 999px;
+                    font-size: 12px;
+                    font-weight: 700;
+                    white-space: nowrap;
+                }
+
+                .asistencia-chip-presentes {
                     background: #103e2c;
-                    border-radius: 20px;
-                    font-size: 11px;
+                    color: #63e6a0;
+                    border: 1px solid #16834b;
                 }
 
-                /* Solo esta parte se desplaza. */
+                .asistencia-chip-ausentes {
+                    background: #421b26;
+                    color: #ff8b99;
+                    border: 1px solid #bf2941;
+                }
+
+                .asistencia-chip-pendientes {
+                    background: #232c3b;
+                    color: #c6d4e7;
+                    border: 1px solid #3c4b61;
+                }
+
+                .asistencia-utilidades {
+                    display: flex;
+                    align-items: center;
+                    gap: 8px;
+                    flex-wrap: wrap;
+                    padding: 10px 0;
+                }
+
+                .asistencia-buscador {
+                    flex: 1 1 200px;
+                    min-width: 0;
+                }
+
+                .asistencia-acciones-rapidas {
+                    display: flex;
+                    gap: 8px;
+                    flex-wrap: wrap;
+                }
+
                 .asistencia-alumnos {
                     flex: 1;
                     min-height: 0;
@@ -158,13 +227,110 @@
                     display: flex;
                     align-items: center;
                     justify-content: space-between;
-                    gap: 16px;
-                    padding: 16px 4px;
+                    gap: 14px;
+                    padding: 12px 4px;
                     border-bottom: 1px solid #293343;
                 }
 
+                .asistencia-alumno[hidden] {
+                    display: none;
+                }
+
+                .asistencia-alumno:last-child {
+                    border-bottom: none;
+                }
+
+                .asistencia-alumno-bloqueado {
+                    opacity: 0.78;
+                }
+
+                .asistencia-alumno-datos {
+                    min-width: 0;
+                    flex: 1;
+                }
+
+                .asistencia-alumno-nombre {
+                    display: flex;
+                    align-items: center;
+                    gap: 8px;
+                    flex-wrap: wrap;
+                }
+
                 .asistencia-alumno strong {
-                    font-size: 13px;
+                    font-size: 14px;
+                }
+
+                .asistencia-alumno-meta {
+                    display: flex;
+                    align-items: center;
+                    gap: 8px;
+                    flex-wrap: wrap;
+                    margin-top: 5px;
+                }
+
+                .asistencia-alumno-dni {
+                    color: #91a2b9;
+                    font-size: 12px;
+                }
+
+                .asistencia-motivo-bloqueo {
+                    display: block;
+                    margin-top: 4px;
+                    color: #ff8b99;
+                    font-size: 11px;
+                }
+
+                .asistencia-badge {
+                    display: inline-flex;
+                    align-items: center;
+                    padding: 3px 9px;
+                    border-radius: 999px;
+                    font-size: 11px;
+                    font-weight: 700;
+                    white-space: nowrap;
+                }
+
+                .asistencia-badge-ok {
+                    background: #103e2c;
+                    color: #63e6a0;
+                    border: 1px solid #16834b;
+                }
+
+                .asistencia-badge-pendiente {
+                    background: #493824;
+                    color: #f6c676;
+                    border: 1px solid #8a6530;
+                }
+
+                .asistencia-badge-cancelada,
+                .asistencia-badge-vencida {
+                    background: #421b26;
+                    color: #ff8b99;
+                    border: 1px solid #bf2941;
+                }
+
+                .asistencia-badge-neutro {
+                    background: #232c3b;
+                    color: #bac9db;
+                    border: 1px solid #3c4b61;
+                }
+
+                .asistencia-link-cobro {
+                    display: inline-flex;
+                    align-items: center;
+                    padding: 3px 9px;
+                    border: 1px solid #3b6ea5;
+                    border-radius: 6px;
+                    background: #14253a;
+                    color: #91caff;
+                    font-size: 11px;
+                    font-weight: 700;
+                    white-space: nowrap;
+                }
+
+                .asistencia-link-cobro:hover {
+                    background: #1d3554;
+                    color: #ffffff;
                 }
 
                 .asistencia-marcas {
@@ -191,12 +357,13 @@
 
                 .asistencia-marcas span {
                     display: block;
-                    padding: 8px 10px;
+                    padding: 8px 12px;
                     color: #91a2b9;
                     background: #0e141c;
                     border: 1px solid #344154;
                     border-radius: 6px;
                     font-size: 12px;
+                    font-weight: 600;
                 }
 
                 .asistencia-marcas input:checked + .presente {
@@ -211,30 +378,74 @@
                     border-color: #bf2941;
                 }
 
+                .asistencia-marcas input:disabled + span {
+                    opacity: 0.55;
+                    cursor: not-allowed;
+                }
+
                 .asistencia-marcas input:focus-visible + span {
                     outline: 2px solid #91caff;
                     outline-offset: 2px;
                 }
 
-                .asistencia-guardar {
+                .asistencia-pie-guardar {
                     flex-shrink: 0;
-                    width: 100%;
-                    margin-top: 16px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    gap: 12px;
+                    flex-wrap: wrap;
+                    margin-top: 12px;
+                    padding-top: 12px;
+                    border-top: 1px solid #293343;
+                }
+
+                .asistencia-estado-guardado {
+                    color: #91a2b9;
+                    font-size: 12px;
+                }
+
+                .asistencia-guardar {
+                    min-width: 190px;
                 }
 
                 .asistencia-lateral {
+                    display: flex;
+                    flex-direction: column;
                     overflow-y: auto;
                 }
 
                 .asistencia-dato {
-                    padding: 14px 0;
+                    padding: 11px 0;
                     border-bottom: 1px solid #293343;
+                }
+
+                .asistencia-dato:last-child {
+                    border-bottom: none;
                 }
 
                 .asistencia-dato small {
                     display: block;
-                    margin-bottom: 6px;
+                    margin-bottom: 4px;
                     color: #91a2b9;
+                }
+
+                .asistencia-accion-cancelar {
+                    margin-top: 16px;
+                    padding-top: 14px;
+                    border-top: 1px solid #293343;
+                }
+
+                .asistencia-boton-peligro {
+                    width: 100%;
+                    border-color: #813343;
+                    background: #351923;
+                    color: #ffabb9;
+                }
+
+                .asistencia-boton-peligro:hover {
+                    background: #4e2231;
+                    color: #ffffff;
                 }
 
                 .asistencia-vacio {
@@ -246,7 +457,63 @@
                 .asistencia-app .errores-formulario,
                 .asistencia-app .caja-categoria {
                     margin: 0;
-                    padding: 10px 14px;
+                    padding: 12px 14px;
+                }
+
+                /* Modales <dialog> de Asistencia */
+                dialog.asistencia-modal {
+                    width: min(560px, calc(100% - 32px));
+                    max-height: calc(100dvh - 40px);
+                    box-sizing: border-box;
+                    margin: auto;
+                    padding: 24px;
+                    overflow-y: auto;
+                    color: #f4f7fc;
+                    background: #171e27;
+                    border: 1px solid #293343;
+                    border-radius: 16px;
+                    box-shadow: 0 24px 80px #0008;
+                }
+
+                dialog.asistencia-modal:not([open]) {
+                    display: none;
+                }
+
+                dialog.asistencia-modal::backdrop {
+                    background: rgb(0 0 0 / 65%);
+                }
+
+                dialog.asistencia-modal h2 {
+                    margin: 0 0 8px;
+                }
+
+                .asistencia-modal-resumen {
+                    margin: 14px 0;
+                    padding: 12px 14px;
+                    border: 1px solid #293343;
+                    border-radius: 10px;
+                    background: #0e141c;
+                    display: grid;
+                    gap: 6px;
+                    font-size: 13px;
+                }
+
+                .asistencia-modal-acciones {
+                    display: flex;
+                    justify-content: flex-end;
+                    gap: 10px;
+                    flex-wrap: wrap;
+                    margin-top: 18px;
+                    padding-top: 16px;
+                    border-top: 1px solid #293343;
+                }
+
+                .asistencia-contador-texto {
+                    display: flex;
+                    justify-content: space-between;
+                    color: #91a2b9;
+                    font-size: 12px;
+                    margin-top: 4px;
                 }
 
                 .solo-lector {
@@ -257,27 +524,40 @@
                     clip-path: inset(50%);
                 }
 
+                /* En móvil se libera el alto fijo y se deja barra de guardado sticky (H17 + P9 + P12). */
                 @media (max-width: 900px) {
                     .contenido:has(.asistencia-app) {
-                        padding: 16px;
+                        padding: 14px;
                     }
 
                     .asistencia-columnas {
                         grid-template-columns: 1fr;
                     }
 
-                    .asistencia-lateral {
-                        display: none;
+                    .asistencia-principal {
+                        overflow: visible;
+                    }
+
+                    .asistencia-alumnos {
+                        overflow: visible;
+                    }
+
+                    .asistencia-pie-guardar {
+                        position: sticky;
+                        bottom: 0;
+                        z-index: 5;
+                        padding: 12px 0;
+                        background: #171e27;
                     }
                 }
 
                 @media (max-width: 600px) {
-                    .asistencia-filtros {
-                        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+                    .asistencia-panel {
+                        padding: 14px;
                     }
 
-                    .asistencia-filtros > div:first-child {
-                        grid-column: 1 / -1;
+                    .asistencia-filtros {
+                        grid-template-columns: 1fr;
                     }
 
                     .asistencia-alumno {
@@ -285,23 +565,41 @@
                         flex-direction: column;
                         gap: 10px;
                     }
+
+                    .asistencia-marcas {
+                        width: 100%;
+                    }
+
+                    .asistencia-marcas label {
+                        flex: 1;
+                    }
+
+                    .asistencia-marcas span {
+                        text-align: center;
+                    }
+
+                    .asistencia-guardar {
+                        width: 100%;
+                    }
                 }
             </style>
 
             <header class="asistencia-titulo">
                 <p class="etiqueta">INSTRUCTOR / ENTRENAMIENTO</p>
                 <h1>Asistencia de clase</h1>
-                <p>Selecciona la clase y registra la asistencia de sus alumnos.</p>
+                <p>Elige la clase y la fecha para registrar o actualizar la asistencia de sus alumnos.</p>
             </header>
 
             <div class="errores-formulario"
                  role="alert"
+                 aria-live="assertive"
                  th:if="${error != null}"
                  th:text="${error}">
             </div>
 
             <div class="caja-categoria"
                  role="status"
+                 aria-live="polite"
                  th:if="${exito != null}"
                  th:text="${exito}">
             </div>
@@ -309,188 +607,628 @@
             <div class="asistencia-columnas">
 
                 <section class="asistencia-panel asistencia-principal">
-                    <h2>Sesión de entrenamiento</h2>
+                    <h2>Selección de clase y fecha</h2>
 
-                    <!-- Consultar otra clase no crea una sesión. -->
+                    <!-- Consultar una clase o fecha NO crea sesiones en BD. -->
                     <form method="get"
+                          id="form-filtro-asistencia"
                           th:action="@{/asistencias}"
                           class="asistencia-filtros">
 
                         <div>
-                            <label for="selector-horario">Grupo y horario</label>
-                            <select id="selector-horario"
-                                    name="horarioId"
-                                    required>
+                            <label for="selector-clase">Clase</label>
+                            <select id="selector-clase" name="grupoId">
                                 <option value="">Seleccionar clase</option>
-
-                                <option th:each="h : ${horarios}"
-                                        th:value="${h.id}"
-                                        th:selected="${h.id == sesionForm.horarioId}"
-                                        th:text="${h.grupo.nombre
-                                        + ' · ' + h.diaSemana
-                                        + ' · '
-                                        + #temporals.format(h.horaInicio, 'HH:mm')
-                                        + '–'
-                                        + #temporals.format(h.horaFin, 'HH:mm')}">
+                                <option th:each="clase : ${clases}"
+                                        th:value="${clase.grupoId}"
+                                        th:selected="${clase.grupoId == grupoIdSeleccionado}"
+                                        th:text="${clase.etiqueta}">
                                 </option>
                             </select>
                         </div>
 
                         <div>
-                            <label for="selector-fecha">Fecha de clase</label>
-                            <input type="date"
-                                   id="selector-fecha"
-                                   name="fecha"
-                                   th:value="${sesionForm.fecha}"
-                                   required>
+                            <label for="selector-fecha">Fecha</label>
+                            <select id="selector-fecha"
+                                    name="sesion"
+                                    th:disabled="${grupoIdSeleccionado == null}">
+                                <option th:if="${grupoIdSeleccionado == null}" value="">
+                                    Selecciona primero la clase
+                                </option>
+                                <option th:if="${grupoIdSeleccionado != null}" value="">
+                                    Seleccionar fecha
+                                </option>
+                                <option th:each="opcion : ${fechas}"
+                                        th:value="${opcion.clave}"
+                                        th:selected="${opcion.clave == sesionClave}"
+                                        th:disabled="${opcion.cancelada}"
+                                        th:text="${opcion.etiqueta}">
+                                </option>
+                            </select>
                         </div>
 
-                        <button class="boton" type="submit">
-                            Cargar
-                        </button>
+                        <noscript>
+                            <button class="boton boton-primario" type="submit">
+                                Cargar
+                            </button>
+                        </noscript>
                     </form>
 
-                    <!-- Si no hay sesión, permite crearla con instructor. -->
-                    <div th:if="${sesion == null}">
-                        <p class="asistencia-info">
-                            Si hay una clase en curso, su horario se selecciona
-                            automáticamente. Puedes elegir otro y pulsar Cargar.
+                    <div th:if="${!mostrarLista}">
+                        <p class="asistencia-info" th:if="${#lists.isEmpty(clases)}">
+                            No hay clases activas disponibles para tu usuario.
                         </p>
 
-                        <form method="post"
-                              th:action="@{/asistencias/sesiones}"
-                              th:object="${sesionForm}">
+                        <p class="asistencia-info" th:if="${!#lists.isEmpty(clases) and grupoIdSeleccionado == null}">
+                            Selecciona una clase en la primera lista para ver sus fechas disponibles
+                            (últimos <span th:text="${diasAtras}">30</span> días).
+                            Si hay una clase en curso en este momento, se selecciona automáticamente.
+                        </p>
 
-                            <input type="hidden" th:field="*{horarioId}">
-                            <input type="hidden" th:field="*{fecha}">
+                        <p class="asistencia-info" th:if="${grupoIdSeleccionado != null and #lists.isEmpty(fechas)}">
+                            Esta clase no tiene fechas programadas dentro de los últimos
+                            <span th:text="${diasAtras}">30</span> días.
+                        </p>
 
-                            <p class="asistencia-info">
-                                El instructor se asigna automáticamente desde el grupo.
-                            </p>
-
-                            <button type="submit"
-                                    class="boton boton-primario asistencia-guardar"
-                                    th:disabled="${sesionForm.horarioId == null}">
-                                Abrir lista de alumnos
-                            </button>
-                        </form>
-
-                        <p class="asistencia-info">
-                            Para cambiar el horario o la fecha, pulsa primero Cargar.
+                        <p class="asistencia-info" th:if="${grupoIdSeleccionado != null and !#lists.isEmpty(fechas)}">
+                            Elige una fecha en el segundo desplegable para mostrar la lista de alumnos habilitados.
                         </p>
                     </div>
 
-                    <form th:if="${sesion != null}"
+                    <div th:if="${mostrarLista and soloLectura}"
+                         class="asistencia-aviso-lectura"
+                         role="status">
+                        Modo solo lectura: han pasado más de <span th:text="${diasEdicion}">7</span> días desde esta clase.
+                        Solo un administrador puede modificarla.
+                    </div>
+
+                    <form th:if="${mostrarLista}"
+                          id="form-guardar-asistencia"
                           class="asistencia-lista-form"
                           method="post"
-                          th:action="@{/asistencias/sesiones/{id}(id=${sesion.id})}"
+                          th:action="@{/asistencias/guardar}"
                           th:object="${asistenciaForm}">
 
-                        <div class="asistencia-lista-titulo">
-                            <h2>Lista de alumnos</h2>
+                        <input type="hidden" name="grupoId" th:value="${grupoIdSeleccionado}">
+                        <input type="hidden" name="sesion" th:value="${sesionClave}">
 
-                            <span class="asistencia-contador"
-                                  th:text="${#lists.size(asistenciaForm.detalles)
-                                  + ' alumnos'}">
-                            </span>
+                        <div class="asistencia-barra-herramientas">
+                            <h2 style="margin: 0;">Lista de alumnos</h2>
+
+                            <div class="asistencia-contadores" aria-live="polite">
+                                <span class="asistencia-chip asistencia-chip-presentes">
+                                    Presentes: <span id="contador-presentes">0</span>
+                                </span>
+                                <span class="asistencia-chip asistencia-chip-ausentes">
+                                    Ausentes: <span id="contador-ausentes">0</span>
+                                </span>
+                                <span class="asistencia-chip asistencia-chip-pendientes">
+                                    Sin marcar: <span id="contador-sin-marcar">0</span>
+                                </span>
+                            </div>
                         </div>
 
-                        <div class="asistencia-alumnos">
+                        <div class="asistencia-utilidades" th:unless="${#lists.isEmpty(asistenciaForm.detalles)}">
+                            <div class="asistencia-buscador">
+                                <label class="solo-lector" for="filtro-alumnos-lista">
+                                    Buscar alumno en la lista
+                                </label>
+                                <input type="search"
+                                       id="filtro-alumnos-lista"
+                                       placeholder="Filtrar alumno por apellido, nombre o DNI...">
+                            </div>
+
+                            <div class="asistencia-acciones-rapidas" th:if="${!soloLectura and hayMarcables}">
+                                <button type="button" class="boton" id="btn-marcar-presentes">
+                                    Marcar todos presentes
+                                </button>
+                                <button type="button" class="boton" id="btn-limpiar-marcas">
+                                    Limpiar
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="asistencia-alumnos" id="lista-alumnos-asistencia">
                             <p class="asistencia-vacio"
                                th:if="${#lists.isEmpty(asistenciaForm.detalles)}">
-                                No hay alumnos habilitados para esta sesión.
+                                No hay alumnos habilitados para esta clase en la fecha seleccionada.
+                            </p>
+
+                            <p class="asistencia-vacio" id="sin-resultados-filtro" hidden>
+                                Ningún alumno coincide con el filtro ingresado.
                             </p>
 
                             <div class="asistencia-alumno"
-                                 th:each="detalle, fila : *{detalles}">
+                                 th:classappend="${detalle.bloqueadoPorDeuda ? 'asistencia-alumno-bloqueado' : ''}"
+                                 th:each="detalle : *{detalles}"
+                                 th:attr="data-busqueda=${#strings.toLowerCase(detalle.nombreAlumno + ' ' + detalle.dniAlumno)},
+                                          data-marcable=${detalle.indiceFormulario != null}">
 
                                 <input type="hidden"
-                                       th:field="*{detalles[__${fila.index}__].alumnoId}">
+                                       th:if="${detalle.indiceFormulario != null}"
+                                       th:name="${'detalles[' + detalle.indiceFormulario + '].alumnoId'}"
+                                       th:value="${detalle.alumnoId}">
 
-                                <div>
-                                    <strong th:text="${detalle.nombreAlumno}"></strong>
+                                <div class="asistencia-alumno-datos">
+                                    <div class="asistencia-alumno-nombre">
+                                        <strong th:text="${detalle.nombreAlumno}"></strong>
 
-                                    <small style="display: block; margin-top: 5px; color: #91a2b9;"
-                                           th:text="${'DNI: ' + detalle.dniAlumno}">
+                                        <span th:if="${detalle.historicoRetirado}"
+                                              class="asistencia-badge asistencia-badge-neutro"
+                                              title="Alumno retirado posteriormente; se conserva en el registro de esta clase">
+                                            Histórico
+                                        </span>
+                                    </div>
+
+                                    <div class="asistencia-alumno-meta">
+                                        <small class="asistencia-alumno-dni"
+                                               th:text="${'DNI: ' + detalle.dniAlumno}">
+                                        </small>
+
+                                        <!-- Insignia del estado de la mensualidad del mes/año de la clase -->
+                                        <span th:if="${detalle.estadoMensualidad == 'PAGADA'}"
+                                              class="asistencia-badge asistencia-badge-ok">
+                                            Mensualidad pagada
+                                        </span>
+
+                                        <span th:if="${detalle.estadoMensualidad == 'PENDIENTE'}"
+                                              class="asistencia-badge asistencia-badge-pendiente">
+                                            Mensualidad pendiente
+                                        </span>
+
+                                        <span th:if="${detalle.estadoMensualidad == 'VENCIDA'}"
+                                              class="asistencia-badge asistencia-badge-vencida">
+                                            Mensualidad vencida
+                                        </span>
+
+                                        <span th:if="${detalle.estadoMensualidad == 'SIN_CUOTA'}"
+                                              class="asistencia-badge asistencia-badge-neutro">
+                                            Sin cuota generada
+                                        </span>
+
+                                        <!-- Solo ADMIN o RECEPCION ven el acceso directo a registrar el pago -->
+                                        <a th:if="${(rolActual == 'ADMINISTRADOR' or rolActual == 'RECEPCION')
+                                                    and detalle.mensualidadId != null
+                                                    and (detalle.estadoMensualidad == 'PENDIENTE'
+                                                         or detalle.estadoMensualidad == 'VENCIDA')}"
+                                           class="asistencia-link-cobro"
+                                           th:href="@{/mensualidades(
+                                           anio=${anioClase},
+                                           mes=${mesClase},
+                                           estado='PENDIENTES',
+                                           q=${detalle.dniAlumno},
+                                           registrar=${detalle.mensualidadId})}">
+                                            Registrar pago
+                                        </a>
+                                    </div>
+
+                                    <small th:if="${detalle.bloqueadoPorDeuda}"
+                                           class="asistencia-motivo-bloqueo"
+                                           th:text="${detalle.motivoBloqueo}">
                                     </small>
                                 </div>
 
-                                <fieldset class="asistencia-marcas">
+                                <fieldset class="asistencia-marcas" th:if="${detalle.indiceFormulario != null}">
                                     <legend class="solo-lector"
-                                            th:text="${'Asistencia de '
-                                            + detalle.nombreAlumno}">
+                                            th:text="${'Asistencia de ' + detalle.nombreAlumno}">
                                     </legend>
 
                                     <label>
                                         <input type="radio"
-                                               th:field="*{detalles[__${fila.index}__].estado}"
+                                               th:name="${'detalles[' + detalle.indiceFormulario + '].estado'}"
                                                value="ASISTIO"
+                                               th:checked="${detalle.estado != null and detalle.estado.name() == 'ASISTIO'}"
+                                               th:disabled="${soloLectura}"
                                                required>
                                         <span class="presente">Presente</span>
                                     </label>
 
                                     <label>
                                         <input type="radio"
-                                               th:field="*{detalles[__${fila.index}__].estado}"
+                                               th:name="${'detalles[' + detalle.indiceFormulario + '].estado'}"
                                                value="NO_ASISTIO"
+                                               th:checked="${detalle.estado != null and detalle.estado.name() == 'NO_ASISTIO'}"
+                                               th:disabled="${soloLectura}"
                                                required>
                                         <span class="ausente">Ausente</span>
                                     </label>
                                 </fieldset>
+
+                                <span th:if="${detalle.indiceFormulario == null}"
+                                      class="asistencia-badge asistencia-badge-vencida">
+                                    No habilitado
+                                </span>
                             </div>
                         </div>
 
-                        <button type="submit"
-                                class="boton boton-primario asistencia-guardar"
-                                th:disabled="${#lists.isEmpty(asistenciaForm.detalles)}">
-                            Guardar asistencia →
-                        </button>
+                        <div class="asistencia-pie-guardar" th:if="${!soloLectura}">
+                            <span class="asistencia-estado-guardado" id="texto-estado-guardado">
+                                Marca Presente o Ausente en cada alumno habilitado.
+                            </span>
+
+                            <button type="submit"
+                                    class="boton boton-primario asistencia-guardar"
+                                    id="btn-guardar-asistencia"
+                                    th:disabled="${!hayMarcables}">
+                                Guardar asistencia
+                            </button>
+                        </div>
                     </form>
                 </section>
 
                 <aside class="asistencia-panel asistencia-lateral">
                     <h2>Datos de la clase</h2>
 
-                    <p class="asistencia-vacio" th:if="${sesion == null}">
-                        Abre una sesión para consultar su información
+                    <p class="asistencia-vacio" th:if="${claseSeleccionada == null}">
+                        Selecciona una clase y una fecha para consultar sus datos
                         y marcar la asistencia.
                     </p>
 
-                    <div th:if="${sesion != null}">
+                    <div th:if="${claseSeleccionada != null}">
                         <div class="asistencia-dato">
                             <small>Grupo</small>
-                            <strong th:text="${sesion.horario.grupo.nombre}"></strong>
+                            <strong th:text="${claseSeleccionada.nombreGrupo}"></strong>
                         </div>
 
                         <div class="asistencia-dato">
                             <small>Categoría</small>
-                            <strong th:text="${sesion.horario.grupo.categoria.nombre}">
-                            </strong>
+                            <strong th:text="${claseSeleccionada.categoria}"></strong>
                         </div>
 
                         <div class="asistencia-dato">
                             <small>Instructor</small>
-                            <strong th:text="${sesion.instructor.persona.nombres
-                                    + ' ' + sesion.instructor.persona.apellidos}">
-                            </strong>
+                            <strong th:text="${claseSeleccionada.nombreInstructor}"></strong>
                         </div>
 
-                        <div class="asistencia-dato">
-                            <small>Horario de la sesión</small>
-                            <strong th:text="${#temporals.format(
-                                    sesion.horaInicio, 'HH:mm')
-                                    + ' – '
-                                    + #temporals.format(sesion.horaFin, 'HH:mm')}">
-                            </strong>
+                        <div class="asistencia-dato" th:if="${mostrarLista}">
+                            <small>Fecha de clase</small>
+                            <strong th:text="${fechaClaseLegible}"></strong>
                         </div>
 
-                        <div class="asistencia-dato">
-                            <small>Estado</small>
-                            <strong th:text="${sesion.estado}"></strong>
+                        <div class="asistencia-dato" th:if="${mostrarLista}">
+                            <small>Horario</small>
+                            <strong th:text="${horarioClaseLegible}"></strong>
+                        </div>
+
+                        <div class="asistencia-dato" th:if="${mostrarLista}">
+                            <small>Estado de sesión</small>
+                            <span class="asistencia-badge"
+                                  th:classappend="${estadoSesionClaseCss}"
+                                  th:text="${estadoSesionTexto}">
+                            </span>
+                        </div>
+
+                        <div class="asistencia-accion-cancelar" th:if="${mostrarLista and puedeCancelarClase}">
+                            <button type="button"
+                                    class="boton asistencia-boton-peligro"
+                                    id="abrir-cancelar-clase"
+                                    aria-controls="modal-cancelar-clase">
+                                Cancelar clase
+                            </button>
                         </div>
                     </div>
                 </aside>
             </div>
+
+            <!-- Modal: Cancelar clase por feriado o imprevisto -->
+            <dialog th:if="${mostrarLista and puedeCancelarClase}"
+                    id="modal-cancelar-clase"
+                    class="asistencia-modal"
+                    aria-labelledby="titulo-cancelar-clase">
+
+                <h2 id="titulo-cancelar-clase">Cancelar sesión de clase</h2>
+
+                <p class="asistencia-vacio" style="margin-top: 0;">
+                    La sesión quedará marcada como Cancelada y no permitirá registrar asistencia.
+                </p>
+
+                <div class="asistencia-modal-resumen">
+                    <div>
+                        <span style="color: #91a2b9;">Clase: </span>
+                        <strong th:text="${claseSeleccionada.etiqueta}"></strong>
+                    </div>
+                    <div>
+                        <span style="color: #91a2b9;">Fecha y horario: </span>
+                        <strong th:text="${fechaClaseLegible + ' · ' + horarioClaseLegible}"></strong>
+                    </div>
+                </div>
+
+                <form method="post"
+                      th:action="@{/asistencias/cancelar}"
+                      th:object="${cancelarSesionForm}">
+
+                    <input type="hidden" name="grupoId" th:value="${grupoIdSeleccionado}">
+                    <input type="hidden" name="sesion" th:value="${sesionClave}">
+
+                    <div class="campo">
+                        <label for="motivo-cancelacion">Motivo de cancelación *</label>
+                        <textarea id="motivo-cancelacion"
+                                  th:field="*{motivo}"
+                                  rows="3"
+                                  minlength="5"
+                                  maxlength="200"
+                                  required
+                                  placeholder="Ejemplo: Feriado nacional o mantenimiento del tatami."></textarea>
+                        <div class="asistencia-contador-texto">
+                            <span>Obligatorio (entre 5 y 200 caracteres).</span>
+                            <span id="contador-motivo-cancelacion">0 / 200</span>
+                        </div>
+                    </div>
+
+                    <div class="asistencia-modal-acciones">
+                        <button type="button" class="boton" id="cerrar-cancelar-clase">
+                            Volver
+                        </button>
+                        <button type="submit" class="boton asistencia-boton-peligro" style="width: auto;">
+                            Confirmar cancelación
+                        </button>
+                    </div>
+                </form>
+            </dialog>
+
+            <!-- Modal: Confirmar cambio de clase/fecha si hay cambios sin guardar -->
+            <dialog id="modal-cambios-pendientes"
+                    class="asistencia-modal"
+                    aria-labelledby="titulo-cambios-pendientes">
+                <h2 id="titulo-cambios-pendientes">Cambios sin guardar</h2>
+                <p class="asistencia-vacio" style="margin-top: 0;">
+                    Tienes marcas de asistencia sin guardar. Si cambias de clase o fecha ahora, se perderán.
+                </p>
+                <div class="asistencia-modal-acciones">
+                    <button type="button" class="boton" id="quedarme-asistencia">
+                        Seguir editando
+                    </button>
+                    <button type="button" class="boton asistencia-boton-peligro" id="descartar-y-cambiar" style="width: auto;">
+                        Descartar y cambiar
+                    </button>
+                </div>
+            </dialog>
+
+            <script>
+                (() => {
+                    const formFiltros = document.getElementById("form-filtro-asistencia");
+                    const selectClase = document.getElementById("selector-clase");
+                    const selectFecha = document.getElementById("selector-fecha");
+                    const formGuardar = document.getElementById("form-guardar-asistencia");
+
+                    let cambiosSinGuardar = false;
+                    let enviandoFormulario = false;
+                    let accionPendiente = null;
+                    let valorAnteriorClase = selectClase ? selectClase.value : "";
+                    let valorAnteriorFecha = selectFecha ? selectFecha.value : "";
+
+                    const modalCambios = document.getElementById("modal-cambios-pendientes");
+                    const btnQuedarme = document.getElementById("quedarme-asistencia");
+                    const btnDescartar = document.getElementById("descartar-y-cambiar");
+
+                    function solicitarCambio(ejecutar, revertir) {
+                        if (!cambiosSinGuardar || !modalCambios) {
+                            ejecutar();
+                            return;
+                        }
+                        accionPendiente = { ejecutar, revertir };
+                        modalCambios.showModal();
+                        if (btnQuedarme) {
+                            btnQuedarme.focus();
+                        }
+                    }
+
+                    if (btnQuedarme && modalCambios) {
+                        btnQuedarme.addEventListener("click", () => {
+                            if (accionPendiente?.revertir) {
+                                accionPendiente.revertir();
+                            }
+                            accionPendiente = null;
+                            modalCambios.close();
+                        });
+                    }
+
+                    if (btnDescartar && modalCambios) {
+                        btnDescartar.addEventListener("click", () => {
+                            cambiosSinGuardar = false;
+                            const ejecutar = accionPendiente?.ejecutar;
+                            accionPendiente = null;
+                            modalCambios.close();
+                            if (ejecutar) {
+                                ejecutar();
+                            }
+                        });
+                    }
+
+                    if (formFiltros && selectClase && selectFecha) {
+                        selectClase.addEventListener("change", () => {
+                            const nuevo = selectClase.value;
+                            solicitarCambio(
+                                () => {
+                                    enviandoFormulario = true;
+                                    selectFecha.value = "";
+                                    selectFecha.disabled = true;
+                                    formFiltros.submit();
+                                },
+                                () => {
+                                    selectClase.value = valorAnteriorClase;
+                                }
+                            );
+                            if (!cambiosSinGuardar) {
+                                valorAnteriorClase = nuevo;
+                            }
+                        });
+
+                        selectFecha.addEventListener("change", () => {
+                            if (!selectFecha.value) {
+                                return;
+                            }
+                            const nuevo = selectFecha.value;
+                            solicitarCambio(
+                                () => {
+                                    enviandoFormulario = true;
+                                    formFiltros.submit();
+                                },
+                                () => {
+                                    selectFecha.value = valorAnteriorFecha;
+                                }
+                            );
+                            if (!cambiosSinGuardar) {
+                                valorAnteriorFecha = nuevo;
+                            }
+                        });
+                    }
+
+                    // Contadores en vivo, acciones rápidas y buscador de alumnos
+                    if (formGuardar) {
+                        const filas = Array.from(document.querySelectorAll(".asistencia-alumno"));
+                        const filasMarcables = filas.filter(f => f.dataset.marcable === "true");
+                        const spanPresentes = document.getElementById("contador-presentes");
+                        const spanAusentes = document.getElementById("contador-ausentes");
+                        const spanSinMarcar = document.getElementById("contador-sin-marcar");
+                        const textoEstado = document.getElementById("texto-estado-guardado");
+                        const buscador = document.getElementById("filtro-alumnos-lista");
+                        const avisoVacioFiltro = document.getElementById("sin-resultados-filtro");
+                        const btnTodosPresentes = document.getElementById("btn-marcar-presentes");
+                        const btnLimpiar = document.getElementById("btn-limpiar-marcas");
+
+                        function actualizarContadores() {
+                            let presentes = 0;
+                            let ausentes = 0;
+                            let sinMarcar = 0;
+
+                            filasMarcables.forEach(fila => {
+                                const marcado = fila.querySelector('input[type="radio"]:checked');
+                                if (!marcado) {
+                                    sinMarcar++;
+                                } else if (marcado.value === "ASISTIO") {
+                                    presentes++;
+                                } else {
+                                    ausentes++;
+                                }
+                            });
+
+                            if (spanPresentes) spanPresentes.textContent = String(presentes);
+                            if (spanAusentes) spanAusentes.textContent = String(ausentes);
+                            if (spanSinMarcar) spanSinMarcar.textContent = String(sinMarcar);
+
+                            if (textoEstado) {
+                                if (filasMarcables.length === 0) {
+                                    textoEstado.textContent = "No hay alumnos habilitados para marcar.";
+                                } else if (sinMarcar > 0) {
+                                    textoEstado.textContent = `Faltan ${sinMarcar} ${sinMarcar === 1 ? "alumno" : "alumnos"} por marcar.`;
+                                } else {
+                                    textoEstado.textContent = cambiosSinGuardar
+                                        ? "Lista completa con cambios sin guardar."
+                                        : "Lista completa lista para guardar.";
+                                }
+                            }
+                        }
+
+                        formGuardar.addEventListener("change", (evento) => {
+                            if (evento.target?.matches('input[type="radio"]')) {
+                                cambiosSinGuardar = true;
+                                actualizarContadores();
+                            }
+                        });
+
+                        formGuardar.addEventListener("submit", () => {
+                            // Asegura que todas las filas estén visibles para que la validación nativa muestre faltantes.
+                            filas.forEach(f => { f.hidden = false; });
+                            if (buscador) buscador.value = "";
+                            if (avisoVacioFiltro) avisoVacioFiltro.hidden = true;
+                            enviandoFormulario = true;
+                            cambiosSinGuardar = false;
+                        });
+
+                        if (btnTodosPresentes) {
+                            btnTodosPresentes.addEventListener("click", () => {
+                                let cambio = false;
+                                filasMarcables.forEach(fila => {
+                                    if (fila.hidden) return;
+                                    const radio = fila.querySelector('input[type="radio"][value="ASISTIO"]');
+                                    if (radio && !radio.disabled && !radio.checked) {
+                                        radio.checked = true;
+                                        cambio = true;
+                                    }
+                                });
+                                if (cambio) {
+                                    cambiosSinGuardar = true;
+                                    actualizarContadores();
+                                }
+                            });
+                        }
+
+                        if (btnLimpiar) {
+                            btnLimpiar.addEventListener("click", () => {
+                                let cambio = false;
+                                filasMarcables.forEach(fila => {
+                                    if (fila.hidden) return;
+                                    fila.querySelectorAll('input[type="radio"]').forEach(radio => {
+                                        if (!radio.disabled && radio.checked) {
+                                            radio.checked = false;
+                                            cambio = true;
+                                        }
+                                    });
+                                });
+                                if (cambio) {
+                                    cambiosSinGuardar = true;
+                                    actualizarContadores();
+                                }
+                            });
+                        }
+
+                        if (buscador) {
+                            buscador.addEventListener("input", () => {
+                                const termino = buscador.value.trim().toLowerCase();
+                                let visibles = 0;
+                                filas.forEach(fila => {
+                                    const texto = fila.dataset.busqueda || "";
+                                    const coincide = !termino || texto.includes(termino);
+                                    fila.hidden = !coincide;
+                                    if (coincide) visibles++;
+                                });
+                                if (avisoVacioFiltro) {
+                                    avisoVacioFiltro.hidden = visibles > 0 || filas.length === 0;
+                                }
+                            });
+                        }
+
+                        window.addEventListener("beforeunload", (evento) => {
+                            if (cambiosSinGuardar && !enviandoFormulario) {
+                                evento.preventDefault();
+                                evento.returnValue = "";
+                            }
+                        });
+
+                        actualizarContadores();
+                    }
+
+                    // Modal: Cancelar clase
+                    const modalCancelar = document.getElementById("modal-cancelar-clase");
+                    const abrirCancelar = document.getElementById("abrir-cancelar-clase");
+                    const cerrarCancelar = document.getElementById("cerrar-cancelar-clase");
+                    const campoMotivo = document.getElementById("motivo-cancelacion");
+                    const contadorMotivo = document.getElementById("contador-motivo-cancelacion");
+
+                    if (modalCancelar && abrirCancelar && campoMotivo) {
+                        const actualizarContador = () => {
+                            if (contadorMotivo) {
+                                contadorMotivo.textContent = `${campoMotivo.value.length} / 200`;
+                            }
+                        };
+
+                        abrirCancelar.addEventListener("click", () => {
+                            campoMotivo.value = "";
+                            actualizarContador();
+                            modalCancelar.showModal();
+                            campoMotivo.focus();
+                        });
+
+                        if (cerrarCancelar) {
+                            cerrarCancelar.addEventListener("click", () => modalCancelar.close());
+                        }
+
+                        campoMotivo.addEventListener("input", actualizarContador);
+                    }
+                })();
+            </script>
+
         </section>
     </body>
 </html>

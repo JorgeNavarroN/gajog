@@ -102,3 +102,22 @@ scrape_configs:
 ```
 
 y en Grafana se importa el tablero "JVM (Micrometer)".
+
+
+## 8. Auditoría de los módulos Mensualidades y Asistencia
+
+Además de los loggers existentes, los módulos de **Mensualidades** y **Asistencia**
+registran auditoría estructurada después de confirmar cada transacción (`afterCommit`),
+siguiendo el mismo patrón de `AuditoriaExamenes` y escribiendo en `logs/gajog.log`,
+`logs/gajog.json` y `logs/errores.log`.
+
+| Logger | Clase | Eventos registrados | Niveles |
+|---|---|---|---|
+| `MENSUALIDADES` | `AuditoriaMensualidades` | `PAGO_REGISTRADO`, `PAGO_EDITADO`, `MENSUALIDADES_GENERADAS`, `PAGO_ANULADO`, `MENSUALIDAD_ELIMINADA`, `OPERACION_RECHAZADA`, `ERROR_OPERACION` | `INFO` para cobros, ediciones y generación; `WARN` para anulaciones, eliminaciones e intentos rechazados; `ERROR` solo ante fallos inesperados |
+| `ASISTENCIA` | `AuditoriaAsistencia` | `ASISTENCIA_GUARDADA`, `SESION_CANCELADA`, `OPERACION_RECHAZADA`, `ERROR_OPERACION` | `INFO` para asistencia guardada; `WARN` para cancelaciones de clase e intentos rechazados por regla o permiso; `ERROR` solo ante fallos inesperados |
+
+Cada línea incluye únicamente identificadores técnicos (`pago`, `mensualidad`, `sesion`, `grupo`, `alumno`),
+el `usuario` autenticado y el `idPeticion` del MDC, sin exponer datos personales sensibles ni trazas internas.
+
+
+

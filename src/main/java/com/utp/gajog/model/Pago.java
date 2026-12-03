@@ -54,6 +54,16 @@ public class Pago {
     @Column(nullable = false, length = 15)
     private EstadoPago estado = EstadoPago.REGISTRADO;
 
+    // Columnas opcionales (NULLABLE) de trazabilidad al anular un pago de mensualidad.
+    @Column(name = "motivo_anulacion", length = 200)
+    private String motivoAnulacion;
+
+    @Column(name = "fecha_anulacion")
+    private LocalDateTime fechaAnulacion;
+
+    @Column(name = "anulado_por", length = 50)
+    private String anuladoPor;
+
     public Pago() {
     }
 
@@ -142,5 +152,29 @@ public class Pago {
 
     public void setEstado(EstadoPago estado) {
         this.estado = estado;
+    }
+
+    public String getMotivoAnulacion() {
+        return motivoAnulacion;
+    }
+
+    public void setMotivoAnulacion(String motivoAnulacion) {
+        this.motivoAnulacion = motivoAnulacion;
+    }
+
+    public LocalDateTime getFechaAnulacion() {
+        return fechaAnulacion;
+    }
+
+    public void setFechaAnulacion(LocalDateTime fechaAnulacion) {
+        this.fechaAnulacion = fechaAnulacion;
+    }
+
+    public String getAnuladoPor() {
+        return anuladoPor;
+    }
+
+    public void setAnuladoPor(String anuladoPor) {
+        this.anuladoPor = anuladoPor;
     }
 }
