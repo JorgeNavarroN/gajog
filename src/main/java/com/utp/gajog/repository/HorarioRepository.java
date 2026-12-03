@@ -13,6 +13,7 @@ import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
+import java.time.LocalDate;
 
 /**
  *
@@ -37,12 +38,47 @@ public interface HorarioRepository extends JpaRepository<Horario, Long> {
     WHERE h.grupo.activo = true
       AND h.grupo.instructor.id = :instructorId
       AND h.diaSemana = :dia
-      AND h.horaInicio < :fin
-      AND h.horaFin > :inicio
+      AND h.horaInicio < :horaFin
+      AND h.horaFin > :horaInicio
+      AND (
+          h.grupo.fechaInicio IS NULL
+          OR h.grupo.fechaInicio <= :fechaFin
+      )
+      AND (
+          h.grupo.fechaFin IS NULL
+          OR h.grupo.fechaFin >= :fechaInicio
+      )
     """)
-    long contarCrucesInstructor(
+    long contarCrucesInstructorEnPeriodo(
             @Param("instructorId") Long instructorId,
             @Param("dia") DiaSemana dia,
-            @Param("inicio") LocalTime inicio,
-            @Param("fin") LocalTime fin);
+            @Param("horaInicio") LocalTime horaInicio,
+            @Param("horaFin") LocalTime horaFin,
+            @Param("fechaInicio") LocalDate fechaInicio,
+            @Param("fechaFin") LocalDate fechaFin);
+
+    @Query("""
+    SELECT COUNT(h)
+    FROM Horario h
+    WHERE h.grupo.activo = true
+      AND h.aula.id = :aulaId
+      AND h.diaSemana = :dia
+      AND h.horaInicio < :horaFin
+      AND h.horaFin > :horaInicio
+      AND (
+          h.grupo.fechaInicio IS NULL
+          OR h.grupo.fechaInicio <= :fechaFin
+      )
+      AND (
+          h.grupo.fechaFin IS NULL
+          OR h.grupo.fechaFin >= :fechaInicio
+      )
+    """)
+    long contarCrucesAulaEnPeriodo(
+            @Param("aulaId") Long aulaId,
+            @Param("dia") DiaSemana dia,
+            @Param("horaInicio") LocalTime horaInicio,
+            @Param("horaFin") LocalTime horaFin,
+            @Param("fechaInicio") LocalDate fechaInicio,
+            @Param("fechaFin") LocalDate fechaFin);
 }

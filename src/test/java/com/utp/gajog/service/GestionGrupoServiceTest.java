@@ -6,14 +6,17 @@ package com.utp.gajog.service;
 
 import com.utp.gajog.dto.GrupoForm;
 import com.utp.gajog.enums.DiaSemana;
+import com.utp.gajog.model.Aula;
 import com.utp.gajog.model.Categoria;
 import com.utp.gajog.model.Grupo;
 import com.utp.gajog.model.Horario;
 import com.utp.gajog.model.Instructor;
+import com.utp.gajog.repository.AulaRepository;
 import com.utp.gajog.repository.CategoriaRepository;
 import com.utp.gajog.repository.GrupoRepository;
 import com.utp.gajog.repository.HorarioRepository;
 import com.utp.gajog.repository.InstructorRepository;
+import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.Optional;
 import org.junit.jupiter.api.BeforeEach;
@@ -47,12 +50,16 @@ class GestionGrupoServiceTest {
     @Mock
     private HorarioRepository horarioRepository;
 
+    @Mock
+    private AulaRepository aulaRepository;
+
     @InjectMocks
     private GestionGrupoService gestionGrupoService;
 
     private GrupoForm formulario;
     private Categoria categoria;
     private Instructor instructor;
+    private Aula aula;
 
     @BeforeEach
     void prepararDatos() {
@@ -63,31 +70,35 @@ class GestionGrupoServiceTest {
         instructor = new Instructor();
         instructor.setId(2L);
 
+        aula = new Aula();
+        aula.setId(3L);
+        aula.setNombre("Aula A");
+        aula.setActivo(true);
+
         formulario = new GrupoForm();
         formulario.setNombre("Infantil A");
         formulario.setCategoriaId(1L);
         formulario.setInstructorId(2L);
         formulario.setCupoMaximo(15);
+        formulario.setFechaInicio(LocalDate.of(2027, 1, 4));
+        formulario.setFechaFin(LocalDate.of(2027, 3, 31));
 
-        // GrupoForm ya crea una fila de horario vacía.
         GrupoForm.HorarioForm horario = formulario.getHorarios().get(0);
         horario.setDiaSemana(DiaSemana.LUNES);
         horario.setHoraInicio(LocalTime.of(16, 0));
         horario.setHoraFin(LocalTime.of(17, 0));
+        horario.setAulaId(3L);
     }
 
     @Test
-    @DisplayName("Crea un grupo con instructor y horario válido")
+    @DisplayName("Crea un grupo con fechas, instructor, horario y aula")
     void creaGrupoConHorarioValido() {
-        // Preparar dependencias.
         prepararConsultasValidas();
 
-        when(horarioRepository.contarCrucesInstructor(
-                2L, DiaSemana.LUNES,
-                LocalTime.of(16, 0), LocalTime.of(17, 0)))
-                .thenReturn(0L);
+        when(aulaRepository.findById(3L))
+                .thenReturn(Optional.of(aula));
 
-        // Simula el ID que asignaría la base de datos.
+        // Los contadores de cruces devuelven 0 por defecto en Mockito.
         when(grupoRepository.save(any(Grupo.class)))
                 .thenAnswer(invocacion -> {
                     Grupo grupo = invocacion.getArgument(0);
@@ -95,10 +106,8 @@ class GestionGrupoServiceTest {
                     return grupo;
                 });
 
-        // Ejecutar.
         Long resultado = gestionGrupoService.crear(formulario);
 
-        // Capturar los objetos enviados a guardar.
         ArgumentCaptor<Grupo> grupoCaptor
                 = ArgumentCaptor.forClass(Grupo.class);
 
@@ -118,12 +127,40 @@ class GestionGrupoServiceTest {
         assertSame(categoria, grupoGuardado.getCategoria());
         assertSame(instructor, grupoGuardado.getInstructor());
 
+        assertEquals(
+                formulario.getFechaInicio(),
+                grupoGuardado.getFechaInicio());
+
+        assertEquals(
+                formulario.getFechaFin(),
+                grupoGuardado.getFechaFin());
+
         assertSame(grupoGuardado, horarioGuardado.getGrupo());
+        assertSame(aula, horarioGuardado.getAula());
         assertEquals(DiaSemana.LUNES, horarioGuardado.getDiaSemana());
         assertEquals(LocalTime.of(16, 0), horarioGuardado.getHoraInicio());
         assertEquals(LocalTime.of(17, 0), horarioGuardado.getHoraFin());
+
         assertEquals(1, grupoGuardado.getHorarios().size());
-        assertSame(horarioGuardado, grupoGuardado.getHorarios().get(0));
+        assertSame(
+                horarioGuardado,
+                grupoGuardado.getHorarios().get(0));
+
+        verify(horarioRepository).contarCrucesInstructorEnPeriodo(
+                2L,
+                DiaSemana.LUNES,
+                LocalTime.of(16, 0),
+                LocalTime.of(17, 0),
+                formulario.getFechaInicio(),
+                formulario.getFechaFin());
+
+        verify(horarioRepository).contarCrucesAulaEnPeriodo(
+                3L,
+                DiaSemana.LUNES,
+                LocalTime.of(16, 0),
+                LocalTime.of(17, 0),
+                formulario.getFechaInicio(),
+                formulario.getFechaFin());
     }
 
     @Test
@@ -144,12 +181,7 @@ class GestionGrupoServiceTest {
                     error.getMessage());
         }
 
-        // La validación debe detenerse antes de consultar o guardar.
-        verifyNoInteractions(
-                grupoRepository,
-                categoriaRepository,
-                instructorRepository,
-                horarioRepository);
+        verificarSinConsultas();
     }
 
     @Test
@@ -159,6 +191,7 @@ class GestionGrupoServiceTest {
         segundo.setDiaSemana(DiaSemana.LUNES);
         segundo.setHoraInicio(LocalTime.of(16, 30));
         segundo.setHoraFin(LocalTime.of(17, 30));
+        segundo.setAulaId(3L);
 
         formulario.getHorarios().add(segundo);
 
@@ -170,11 +203,7 @@ class GestionGrupoServiceTest {
                 "Hay horarios superpuestos dentro del grupo.",
                 error.getMessage());
 
-        verifyNoInteractions(
-                grupoRepository,
-                categoriaRepository,
-                instructorRepository,
-                horarioRepository);
+        verificarSinConsultas();
     }
 
     @Test
@@ -182,9 +211,13 @@ class GestionGrupoServiceTest {
     void rechazaCruceConOtraClaseDelInstructor() {
         prepararConsultasValidas();
 
-        when(horarioRepository.contarCrucesInstructor(
-                2L, DiaSemana.LUNES,
-                LocalTime.of(16, 0), LocalTime.of(17, 0)))
+        when(horarioRepository.contarCrucesInstructorEnPeriodo(
+                2L,
+                DiaSemana.LUNES,
+                LocalTime.of(16, 0),
+                LocalTime.of(17, 0),
+                formulario.getFechaInicio(),
+                formulario.getFechaFin()))
                 .thenReturn(1L);
 
         IllegalArgumentException error = assertThrows(
@@ -207,5 +240,17 @@ class GestionGrupoServiceTest {
 
         when(grupoRepository.existsByNombreIgnoreCase("Infantil A"))
                 .thenReturn(false);
+
+        when(aulaRepository.findByIdConBloqueo(3L))
+                .thenReturn(Optional.of(aula));
+    }
+
+    private void verificarSinConsultas() {
+        verifyNoInteractions(
+                grupoRepository,
+                categoriaRepository,
+                instructorRepository,
+                horarioRepository,
+                aulaRepository);
     }
 }

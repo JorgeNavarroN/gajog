@@ -16,6 +16,7 @@ import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.WebDataBinder;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+import com.utp.gajog.repository.AulaRepository;
 
 /**
  *
@@ -29,17 +30,20 @@ public class HorarioWebController {
     private final GestionGrupoService gestionGrupoService;
     private final CategoriaRepository categoriaRepository;
     private final InstructorRepository instructorRepository;
+    private final AulaRepository aulaRepository;
 
     public HorarioWebController(
             GrupoService grupoService,
             GestionGrupoService gestionGrupoService,
             CategoriaRepository categoriaRepository,
-            InstructorRepository instructorRepository) {
+            InstructorRepository instructorRepository,
+            AulaRepository aulaRepository) {
 
         this.grupoService = grupoService;
         this.gestionGrupoService = gestionGrupoService;
         this.categoriaRepository = categoriaRepository;
         this.instructorRepository = instructorRepository;
+        this.aulaRepository = aulaRepository;
     }
 
     @InitBinder("grupoForm")
@@ -51,14 +55,32 @@ public class HorarioWebController {
                 "categoriaId",
                 "instructorId",
                 "cupoMaximo",
+                "fechaInicio",
+                "fechaFin",
                 "horarios[*].diaSemana",
                 "horarios[*].horaInicio",
-                "horarios[*].horaFin");
+                "horarios[*].horaFin",
+                "horarios[*].aulaId");
     }
 
     @GetMapping
-    public String mostrar(Model model) {
-        model.addAttribute("grupos", grupoService.listarParaGestion());
+    public String mostrar(
+            @RequestParam(name = "categoriaId", required = false) Long categoriaId,
+            @RequestParam(name = "dia", required = false) DiaSemana dia,
+            Model model) {
+
+        model.addAttribute(
+                "grupos",
+                grupoService.listarParaGestion(categoriaId, dia));
+
+        model.addAttribute(
+                "categorias",
+                categoriaRepository.findByActivoTrue());
+
+        model.addAttribute("dias", DiaSemana.values());
+        model.addAttribute("categoriaSeleccionada", categoriaId);
+        model.addAttribute("diaSeleccionado", dia);
+
         return "horarios";
     }
 
@@ -112,5 +134,9 @@ public class HorarioWebController {
                 instructorRepository.findAllByOrderByPersona_ApellidosAsc());
 
         model.addAttribute("dias", DiaSemana.values());
+
+        model.addAttribute(
+                "aulas",
+                aulaRepository.findByActivoTrueOrderByNombreAsc());
     }
 }

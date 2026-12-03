@@ -15,6 +15,7 @@ import java.util.Comparator;
 import java.util.List;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import com.utp.gajog.enums.DiaSemana;
 
 /**
  *
@@ -93,10 +94,17 @@ public class GrupoService {
     }
 
     @Transactional(readOnly = true)
-    public List<GrupoListadoDTO> listarParaGestion() {
+    public List<GrupoListadoDTO> listarParaGestion(
+            Long categoriaId,
+            DiaSemana dia) {
         DateTimeFormatter formato = DateTimeFormatter.ofPattern("HH:mm");
 
         return grupoRepository.listarParaGestion().stream()
+                .filter(grupo -> categoriaId == null
+                        || categoriaId.equals(grupo.getCategoria().getId()))
+                .filter(grupo -> dia == null
+                        || grupo.getHorarios().stream()
+                                .anyMatch(h -> h.getDiaSemana() == dia))
                 .map(grupo -> {
                     long ocupados = matriculaRepository
                             .countByGrupo_IdAndEstado(
@@ -138,5 +146,10 @@ public class GrupoService {
                             horarios);
                 })
                 .toList();
+    }
+
+    @Transactional(readOnly = true)
+    public List<GrupoListadoDTO> listarParaGestion() {
+        return listarParaGestion(null, null);
     }
 }

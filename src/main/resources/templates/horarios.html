@@ -105,11 +105,34 @@
                     margin-left: auto;
                     white-space: nowrap;
                 }
+
+                .horarios-filtros {
+                    display: flex;
+                    flex-wrap: wrap;
+                    align-items: end;
+                    gap: 12px;
+                    margin-bottom: 20px;
+                }
+
+                .horarios-filtros .campo {
+                    flex: 1 1 200px;
+                    min-width: 0;
+                }
+
+                .horarios-filtros select {
+                    width: 100%;
+                }
+
+                .horarios-filtros .boton {
+                    flex: 0 0 auto;
+                    width: auto;
+                    min-height: 40px;
+                }
             </style>
 
             <header class="horarios-cabecera">
                 <div>
-                    <p class="horarios-secundario">GESTIÓN / CLASES</p>
+                    <p class="etiqueta">GESTIÓN / CLASES</p>
                     <h1>Grupos y horarios</h1>
                     <p class="horarios-secundario">
                         Consulta los instructores, horarios y cupos de cada grupo.
@@ -131,9 +154,46 @@
 
             <section class="panel">
 
+                <form method="get"
+                      th:action="@{/horarios}"
+                      class="horarios-filtros">
+
+                    <div class="campo">
+                        <label for="filtro-categoria">Categoría</label>
+                        <select id="filtro-categoria" name="categoriaId">
+                            <option value="">Todas las categorías</option>
+                            <option th:each="categoria : ${categorias}"
+                                    th:value="${categoria.id}"
+                                    th:text="${categoria.nombre}"
+                                    th:selected="${categoria.id == categoriaSeleccionada}">
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="campo">
+                        <label for="filtro-dia">Día de clase</label>
+                        <select id="filtro-dia" name="dia">
+                            <option value="">Todos los días</option>
+                            <option th:each="dia : ${dias}"
+                                    th:value="${dia}"
+                                    th:text="${dia}"
+                                    th:selected="${dia == diaSeleccionado}">
+                            </option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="boton boton-primario">
+                        Filtrar
+                    </button>
+
+                    <a class="boton" th:href="@{/horarios}">
+                        Limpiar
+                    </a>
+                </form>
+
                 <p class="horarios-secundario"
                    th:if="${#lists.isEmpty(grupos)}">
-                    Todavía no hay grupos registrados.
+                    No se encontraron grupos para los filtros seleccionados.
                 </p>
 
                 <div class="horarios-tabla-contenedor"

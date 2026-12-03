@@ -16,7 +16,7 @@
 
                 .grupo-horario {
                     display: grid;
-                    grid-template-columns: 1.2fr 1fr 1fr auto;
+                    grid-template-columns: 1.2fr 1fr 1fr 1.2fr auto;
                     gap: 12px;
                     align-items: end;
                     padding: 12px 0;
@@ -37,7 +37,7 @@
                     min-height: 40px;
                 }
 
-                @media (max-width: 600px) {
+                @media (max-width: 900px) {
                     .grupo-horario {
                         grid-template-columns: 1fr 1fr;
                     }
@@ -111,6 +111,22 @@
                                step="1"
                                required>
                     </div>
+
+                    <div class="campo">
+                        <label for="fechaInicio">Fecha de inicio *</label>
+                        <input type="date"
+                               id="fechaInicio"
+                               th:field="*{fechaInicio}"
+                               required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="fechaFin">Fecha de fin *</label>
+                        <input type="date"
+                               id="fechaFin"
+                               th:field="*{fechaFin}"
+                               required>
+                    </div>
                 </div>
 
                 <hr class="separador">
@@ -118,7 +134,7 @@
                 <h2>Clases semanales</h2>
 
                 <p class="descripcion">
-                    Agrega una fila por día y franja horaria.
+                    Agrega una fila por día y franja horaria, con su aula.
                 </p>
 
                 <div id="filas-horarios" class="grupo-horarios">
@@ -159,6 +175,20 @@
                                    required>
                         </div>
 
+                        <div class="campo">
+                            <label th:for="${'aula-' + fila.index}">Aula *</label>
+                            <select th:id="${'aula-' + fila.index}"
+                                    data-campo="aulaId"
+                                    th:field="*{horarios[__${fila.index}__].aulaId}"
+                                    required>
+                                <option value="">Seleccionar aula</option>
+                                <option th:each="aula : ${aulas}"
+                                        th:value="${aula.id}"
+                                        th:text="${aula.nombre}">
+                                </option>
+                            </select>
+                        </div>
+
                         <button type="button"
                                 class="boton"
                                 data-quitar>
@@ -167,9 +197,29 @@
                     </div>
                 </div>
 
-                <button type="button" class="boton" id="agregar-horario">
+                <button type="button"
+                        class="boton"
+                        id="agregar-horario">
                     + Agregar horario
                 </button>
+
+                <p class="descripcion"
+                   role="alert"
+                   th:if="${#lists.isEmpty(aulas)}">
+                    No hay aulas activas. Registra un aula antes de crear el grupo.
+                </p>
+
+                <p class="descripcion"
+                   role="alert"
+                   th:if="${#lists.isEmpty(categorias)}">
+                    No hay categorías activas disponibles.
+                </p>
+
+                <p class="descripcion"
+                   role="alert"
+                   th:if="${#lists.isEmpty(instructores)}">
+                    No hay instructores registrados.
+                </p>
 
                 <div class="acciones-formulario" style="margin-top: 24px;">
                     <a class="boton" th:href="@{/horarios}">
@@ -179,7 +229,8 @@
                     <button type="submit"
                             class="boton boton-primario"
                             th:disabled="${#lists.isEmpty(categorias)
-                            or #lists.isEmpty(instructores)}">
+                            or #lists.isEmpty(instructores)
+                            or #lists.isEmpty(aulas)}">
                         Crear grupo
                     </button>
                 </div>
@@ -187,61 +238,64 @@
 
             <script>
                 (() => {
-                const contenedor = document.getElementById("filas-horarios");
-                const agregar = document.getElementById("agregar-horario");
-                const formulario = document.getElementById("formulario-grupo");
-                const plantilla = contenedor.querySelector(".grupo-horario")
-                .cloneNode(true);
+                    const contenedor = document.getElementById("filas-horarios");
+                    const agregar = document.getElementById("agregar-horario");
+                    const formulario = document.getElementById("formulario-grupo");
+                    const plantilla = contenedor.querySelector(".grupo-horario")
+                            .cloneNode(true);
 
-                function reindexar() {
-                const filas = [...contenedor.querySelectorAll(".grupo-horario")];
+                    function reindexar() {
+                        const filas = [...contenedor.querySelectorAll(".grupo-horario")];
 
-                filas.forEach((fila, indice) => {
-                fila.querySelectorAll("[data-campo]").forEach(campo => {
-                campo.name = `horarios[${indice}].${campo.dataset.campo}`;
-                campo.id = `horario-${indice}-${campo.dataset.campo}`;
+                        filas.forEach((fila, indice) => {
+                            fila.querySelectorAll("[data-campo]").forEach(campo => {
+                                campo.name = `horarios[${indice}].${campo.dataset.campo}`;
+                                campo.id = `horario-${indice}-${campo.dataset.campo}`;
 
-                campo.closest(".campo").querySelector("label")
-                .htmlFor = campo.id;
-                });
+                                campo.closest(".campo").querySelector("label")
+                                        .htmlFor = campo.id;
+                            });
 
-                fila.querySelector("[data-quitar]").disabled =
-                filas.length === 1;
-                });
+                            fila.querySelector("[data-quitar]").disabled =
+                                    filas.length === 1;
+                        });
 
-                agregar.disabled = filas.length >= 21;
-                }
+                        agregar.disabled = filas.length >= 21;
+                    }
 
-                agregar.addEventListener("click", () => {
-                if (contenedor.children.length >= 21) return;
+                    agregar.addEventListener("click", () => {
+                        if (contenedor.children.length >= 21)
+                            return;
 
-                const fila = plantilla.cloneNode(true);
+                        const fila = plantilla.cloneNode(true);
 
-                fila.querySelectorAll("input, select").forEach(campo => {
-                campo.value = "";
-                campo.querySelectorAll("option").forEach(opcion => {
-                opcion.selected = false;
-                opcion.removeAttribute("selected");
-                });
-                if (campo.tagName === "SELECT") campo.selectedIndex = 0;
-                });
+                        fila.querySelectorAll("input, select").forEach(campo => {
+                            campo.value = "";
+                            campo.querySelectorAll("option").forEach(opcion => {
+                                opcion.selected = false;
+                                opcion.removeAttribute("selected");
+                            });
+                            if (campo.tagName === "SELECT")
+                                campo.selectedIndex = 0;
+                        });
 
-                contenedor.append(fila);
-                reindexar();
+                        contenedor.append(fila);
+                        reindexar();
 
-                fila.querySelector("select").focus();
-                });
+                        fila.querySelector("select").focus();
+                    });
 
-                contenedor.addEventListener("click", evento => {
-                const boton = evento.target.closest("[data-quitar]");
-                if (!boton || contenedor.children.length <= 1) return;
+                    contenedor.addEventListener("click", evento => {
+                        const boton = evento.target.closest("[data-quitar]");
+                        if (!boton || contenedor.children.length <= 1)
+                            return;
 
-                boton.closest(".grupo-horario").remove();
-                reindexar();
-                });
+                        boton.closest(".grupo-horario").remove();
+                        reindexar();
+                    });
 
-                formulario.addEventListener("submit", reindexar);
-                reindexar();
+                    formulario.addEventListener("submit", reindexar);
+                    reindexar();
                 })();
             </script>
 

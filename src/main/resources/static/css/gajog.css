@@ -538,6 +538,57 @@ textarea:focus {
     padding: 20px;
 }
 
+/* Tipografía común para el contenido de todas las pantallas */
+.contenido {
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.contenido h1 {
+    font-size: 30px;
+    line-height: 1.2;
+}
+
+.contenido h2 {
+    font-size: 20px;
+    line-height: 1.3;
+}
+
+.contenido h3 {
+    font-size: 16px;
+}
+
+.contenido :is(input, select, textarea, .boton, td) {
+    font-size: 14px;
+}
+
+.contenido :is(
+.campo label,
+.descripcion,
+.horarios-secundario,
+.horarios-grupo,
+.resumen-datos dt,
+.resumen-matricula p,
+.pie-tabla,
+.pasos
+) {
+    font-size: 13px;
+}
+
+.contenido :is(th, small, .estado, .horarios-estado) {
+    font-size: 12px;
+}
+
+.contenido :is(.errores-formulario, .caja-categoria) {
+    font-size: 14px;
+}
+
+@media (max-width: 600px) {
+    .contenido h1 {
+        font-size: 26px;
+    }
+}
+
 @media (max-width: 900px) {
     .asignacion-grilla {
         grid-template-columns: 1fr;
