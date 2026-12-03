@@ -29,7 +29,7 @@ REM tar.exe viene incluido en Windows 10/11 (-a = formato segun la extension .zi
 tar -a -c -f "%ARCHIVO%" ^
     --exclude=build --exclude=.gradle --exclude=bin --exclude=logs ^
     --exclude=backups --exclude=data --exclude=target --exclude=dist ^
-    --exclude=*.log --exclude=application-local.properties ^
+    --exclude=*.log --exclude=application-local.properties --exclude=.vscode --exclude=.git --exclude=.env --exclude=.env.* --exclude=setenv.bat --exclude=setenv.sh ^
     -C "%PROYECTO%" .
 set "CODIGO=%ERRORLEVEL%"
 
