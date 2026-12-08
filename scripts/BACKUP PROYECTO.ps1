@@ -11,7 +11,7 @@ if ($Programar) {
     Write-Host 'GAJOG BACKUP PROYECTO programado cada 5 minutos.'
     return
 }
-$carpeta = Join-Path $Proyecto 'backups\proyecto'
+$carpeta = Join-Path $Proyecto 'Respaldos'
 $logs = Join-Path $Proyecto 'logs'
 New-Item -ItemType Directory -Force -Path $carpeta,$logs | Out-Null
 $nombre = 'gajog_{0}_{1}.zip' -f (Get-Date -Format 'yyyyMMdd_HHmmss_fff'), [Guid]::NewGuid().ToString('N').Substring(0, 8)

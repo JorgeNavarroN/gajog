@@ -166,7 +166,7 @@ if ($Restaurar) {
     Restaurar-Base
     return
 }
-$carpeta = Join-Path $Proyecto 'backups'
+$carpeta = Join-Path $Proyecto 'Respaldos'
 New-Item -ItemType Directory -Force $carpeta | Out-Null
 $fecha = (Get-Date -Format 'yyyyMMdd_HHmmss_fff') + '_' + [Guid]::NewGuid().ToString('N').Substring(0, 8)
 $sql = Join-Path $carpeta "manual_$fecha.sql"
