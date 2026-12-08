@@ -72,7 +72,7 @@ Loggers del sistema: `SEGURIDAD`, `PETICIONES`, `MANTENIMIENTO`, `EXAMENES`, `co
 | Qué | Frecuencia | Dónde queda |
 |---|---|---|
 | `TareasProgramadas.verificarSalud()` dentro de la app | Cada 5 min | `gajog.log` (`SALUD OK` / `ADVERTENCIA` / `ALERTA`) |
-| `scripts/windows/verificar-salud.ps1` desde fuera (Programador de tareas) | Cada 15 min | `logs/mantenimiento.log` |
+| `despliegue/windows/verificar-salud.ps1` para una comprobación externa manual | A demanda | `logs/mantenimiento.log` |
 
 El script externo detecta incluso cuando la aplicación está totalmente caída
 (la revisión interna no podría avisarlo).
@@ -84,7 +84,7 @@ El script externo detecta incluso cuando la aplicación está totalmente caída
 | BD sin respuesta | Revisar TiDB Cloud (cluster activo), credenciales y conexión a internet; revisar `errores.log` |
 | Memoria ≥ 90 % | Revisar peticiones lentas; aumentar `-Xmx` en `setenv.bat`; reiniciar Tomcat |
 | Muchos `LOGIN_FALLIDO` del mismo usuario | La cuenta se bloquea sola 15 min; revisar la IP en `seguridad.log` |
-| `RESPALDO_FALLIDO` | Ejecutar `respaldo-bd.ps1` a mano y revisar el mensaje |
+| `RESPALDO_FALLIDO` | Ejecutar `scripts/BACKUP BD.ps1` a mano y revisar el mensaje |
 | Peticiones lentas repetidas | Identificar la ruta en `gajog.log` y optimizar la consulta |
 
 ## 7. Ampliación opcional: Prometheus + Grafana

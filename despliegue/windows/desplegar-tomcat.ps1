@@ -5,7 +5,7 @@
   1. Detiene Tomcat.  2. Guarda el WAR anterior en webapps-respaldo\ (para volver atrás).
   3. Copia el WAR nuevo.  4. Inicia Tomcat.  5. Comprueba /gajog/actuator/health.
 .EXAMPLE
-  powershell -ExecutionPolicy Bypass -File scripts\windows\desplegar-tomcat.ps1 -Tomcat "C:\tomcat\apache-tomcat-11.0.15"
+  powershell -ExecutionPolicy Bypass -File despliegue\windows\desplegar-tomcat.ps1 -Tomcat "C:\tomcat\apache-tomcat-11.0.15"
 #>
 param(
     [Parameter(Mandatory = $true)][string]$Tomcat,

@@ -56,11 +56,11 @@ Comandos rápidos:
 | Pruebas + cobertura | `./gradlew test` → `build/reports/tests/test/index.html` y `build/reports/jacoco/test/html/index.html` |
 | WAR con Gradle | `./gradlew bootWar` → `build/libs/gajog.war` |
 | WAR con Maven | `./mvnw clean package` → `target/gajog.war` |
-| Menú de mantenimiento | `scripts\windows\mantenimiento.bat` |
+| Respaldos de mantenimiento | `scripts\BACKUP BD.ps1` y `scripts\BACKUP PROYECTO.ps1` |
 | Panel de monitoreo | <http://localhost:8080/monitoreo> (administrador) |
 
 ## Actualizar la base compartida
 
-Antes de usar la versión que registra anulaciones de pagos y cancelaciones de sesiones, aplicar la migración [mejoras-mensualidades-asistencia.sql](scripts/sql/mejoras-mensualidades-asistencia.sql) al esquema que usa GAJOG. Con `ddl-auto=none`, arrancar la aplicación no actualiza las tablas.
+Antes de usar la versión que registra anulaciones de pagos y cancelaciones de sesiones, aplicar la migración [mejoras-mensualidades-asistencia.sql](database/migrations/mejoras-mensualidades-asistencia.sql) al esquema que usa GAJOG. Con `ddl-auto=none`, arrancar la aplicación no actualiza las tablas.
 
 Si Exámenes muestra un error y el log indica `Unknown column ... anulado_por`, revisar las columnas de `pagos`. Si la migración se aplicó parcialmente, agregar únicamente las columnas pendientes. En una base compartida, basta con que el administrador aplique esta migración una vez.

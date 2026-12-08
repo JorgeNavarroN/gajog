@@ -41,7 +41,7 @@ import org.springframework.stereotype.Service;
  * respaldos más antiguos que la retención configurada.
  *
  * <p>Restaurar: descomprimir el .gz y ejecutar el .sql en MySQL Workbench o con
- * {@code scripts/windows/restaurar-bd.ps1}.
+ * {@code scripts/BACKUP BD.ps1 -Restaurar}.
  */
 @Service
 public class RespaldoBaseDatosService {
