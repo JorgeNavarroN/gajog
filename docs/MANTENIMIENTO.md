@@ -8,8 +8,9 @@
 `DB_USERNAME` y `DB_PASSWORD`, o los valores de
 `src/main/resources/application-local.properties`.
 
-El script genera `backups/manual_AAAAMMDD_HHMMSS.sql.zip`, conserva los archivos
-durante 7 días y registra el resultado en `logs/mantenimiento.log`.
+El script genera `backups/manual_AAAAMMDD_HHMMSS.sql.zip` y registra el resultado
+en `logs/mantenimiento.log`. El acceso `backup-bd.bat` conserva los archivos
+durante un día. `respaldo-bd.ps1` utiliza 7 días si se ejecuta directamente.
 En TiDB configura SSL y omite eventos y rutinas de MySQL. En MySQL incluye
 eventos, rutinas y triggers. La tarea de `programar-backups.bat` conserva su
 frecuencia de 5 minutos.
