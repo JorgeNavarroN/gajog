@@ -46,32 +46,29 @@ class ConfiguracionDespliegueTest {
     }
 
     @Test
-    void existenLosScriptsDeMantenimientoYDespliegue() {
+    void existenLosScriptsDeMantenimientoYDespliegue() throws Exception {
         for (String script : new String[] {
-                "scripts/windows/respaldo-bd.ps1", "scripts/windows/restaurar-bd.ps1",
-                "scripts/windows/generar-war.ps1", "scripts/windows/desplegar-tomcat.ps1",
-                "scripts/windows/verificar-salud.ps1", "scripts/windows/programar-tareas.ps1",
-                "scripts/linux/respaldo-bd.sh", "scripts/linux/crontab.txt",
+                "scripts/BACKUP BD.ps1", "scripts/BACKUP PROYECTO.ps1",
+                "despliegue/windows/generar-war.ps1", "despliegue/windows/desplegar-tomcat.ps1",
+                "despliegue/windows/verificar-salud.ps1", "despliegue/windows/comun.ps1",
                 "despliegue/tomcat/setenv.bat.example", "src/main/resources/logback-spring.xml",
-                "scripts/windows/backup-bd.bat", "scripts/windows/backup-proyecto.bat",
-                "scripts/windows/programar-backups.bat", "scripts/sql/jobs-mysql.sql",
-                "scripts/linux/backup.bash", "scripts/linux/backup-proyecto.bash"}) {
+                "database/migrations/mejoras-mensualidades-asistencia.sql"}) {
             assertTrue(Files.exists(Path.of(script)), "Falta " + script);
         }
+        try (var archivos = Files.list(Path.of("scripts"))) {
+            assertTrue(archivos.filter(Files::isRegularFile).count() == 2);
+        }
+        assertFalse(Files.exists(Path.of("scripts/linux")));
     }
 
     @Test
     void elBackupReutilizaLaConexionConfiguradaYCorreCadaCincoMinutos() throws Exception {
-        String bat = leer("scripts/windows/backup-bd.bat");
-        assertTrue(bat.contains("respaldo-bd.ps1"));
-        assertFalse(bat.contains("DB_HOST=localhost"));
-        String respaldo = leer("scripts/windows/respaldo-bd.ps1");
+        String respaldo = leer("scripts/BACKUP BD.ps1");
         assertTrue(respaldo.contains("Leer-ConexionBD"));
         assertTrue(respaldo.contains("--single-transaction"));
         assertTrue(respaldo.contains("--events"));
-        String programar = leer("scripts/windows/programar-backups.bat");
-        assertTrue(programar.contains("/sc minute /mo 5"));
-        assertTrue(leer("scripts/sql/jobs-mysql.sql").contains("CREATE EVENT"));
+        assertTrue(respaldo.contains("New-TimeSpan -Minutes 5"));
+        assertTrue(leer("scripts/BACKUP PROYECTO.ps1").contains("New-TimeSpan -Minutes 5"));
     }
 
     @Test

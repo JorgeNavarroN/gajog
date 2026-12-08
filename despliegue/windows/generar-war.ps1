@@ -6,8 +6,8 @@
   2. Ejecuta las pruebas unitarias; si alguna falla, NO genera el WAR.
   3. Genera build\libs\gajog.war y una copia fechada en dist\ con su SHA-256.
 .EXAMPLE
-  powershell -ExecutionPolicy Bypass -File scripts\windows\generar-war.ps1
-  powershell -ExecutionPolicy Bypass -File scripts\windows\generar-war.ps1 -Maven
+  powershell -ExecutionPolicy Bypass -File despliegue\windows\generar-war.ps1
+  powershell -ExecutionPolicy Bypass -File despliegue\windows\generar-war.ps1 -Maven
 #>
 param(
     [switch]$Maven,       # usar Maven (mvnw.cmd) en lugar de Gradle

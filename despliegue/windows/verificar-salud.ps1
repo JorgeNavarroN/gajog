@@ -5,8 +5,8 @@
   Consulta /actuator/health. Si no responde o no está UP deja un ERROR en
   logs\mantenimiento.log. El Programador de tareas lo ejecuta cada 15 minutos.
 .EXAMPLE
-  powershell -ExecutionPolicy Bypass -File scripts\windows\verificar-salud.ps1
-  powershell -ExecutionPolicy Bypass -File scripts\windows\verificar-salud.ps1 -Url http://localhost:8080/gajog
+  powershell -ExecutionPolicy Bypass -File despliegue\windows\verificar-salud.ps1
+  powershell -ExecutionPolicy Bypass -File despliegue\windows\verificar-salud.ps1 -Url http://localhost:8080/gajog
 #>
 param(
     [string]$Url = 'http://localhost:8080'

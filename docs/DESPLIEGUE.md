@@ -37,7 +37,7 @@ Con Maven:
 Con el script (ejecuta las pruebas, genera el WAR y guarda una copia fechada con SHA-256):
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File scripts\windows\generar-war.ps1
+powershell -ExecutionPolicy Bypass -File despliegue\windows\generar-war.ps1
 ```
 
 ## Archivos que se deben modificar en producción
@@ -68,7 +68,7 @@ Diferencias entre desarrollo y producción:
 4. Desplegar con el script, que detiene Tomcat, guarda el WAR anterior (para volver atrás), copia el nuevo, inicia Tomcat y comprueba la salud:
 
    ```powershell
-   powershell -ExecutionPolicy Bypass -File scripts\windows\desplegar-tomcat.ps1 -Tomcat "C:\tomcat\apache-tomcat-11.0.x"
+   powershell -ExecutionPolicy Bypass -File despliegue\windows\desplegar-tomcat.ps1 -Tomcat "C:\tomcat\apache-tomcat-11.0.x"
    ```
 
 5. Abrir `http://localhost:8080/gajog` y `http://localhost:8080/gajog/actuator/health` (debe decir `UP`).
