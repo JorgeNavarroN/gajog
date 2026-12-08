@@ -1,23 +1,6 @@
 # GAJOG TKD — Despliegue del proyecto (archivo WAR en Apache Tomcat)
 
-## 1. ¿Qué es el archivo WAR?
-
-Un **WAR** (*Web Application Archive*) es un archivo comprimido con todo lo que
-necesita la aplicación web para ejecutarse en un servidor de aplicaciones Java:
-
-```
-gajog.war
-├── WEB-INF/classes/        clases compiladas (.class), plantillas Thymeleaf,
-│                           CSS/JS, application.properties, application-prod.properties
-├── WEB-INF/lib/            librerías (Spring, Hibernate, MySQL Connector, POI...)
-├── WEB-INF/lib-provided/   Tomcat embebido (Tomcat externo lo ignora)
-└── META-INF/MANIFEST.MF    datos del empaquetado
-```
-
-Al copiarlo en la carpeta `webapps` de Tomcat, el servidor lo descomprime y
-publica el sistema en `http://servidor:8080/gajog`.
-
-## 2. Cambios realizados para generarlo
+## Cambios realizados para generarlo
 
 | Archivo | Cambio | Para qué |
 |---|---|---|
@@ -34,7 +17,7 @@ publica el sistema en `http://servidor:8080/gajog`.
 Las plantillas usan siempre `th:href="@{/...}"` y `th:action="@{/...}"`, por eso
 los enlaces funcionan aunque el sistema esté en `/gajog` y no en `/`.
 
-## 3. Cómo generar el WAR
+## Cómo generar el WAR
 
 Con Gradle (requiere el JDK 25 para ejecutar Gradle):
 
@@ -58,9 +41,7 @@ Con el script (ejecuta las pruebas, genera el WAR y guarda una copia fechada con
 powershell -ExecutionPolicy Bypass -File scripts\windows\generar-war.ps1
 ```
 
-Si alguna prueba falla, **el WAR no se genera** (calidad antes del despliegue).
-
-## 4. Archivos que se deben modificar en producción
+## Archivos que se deben modificar en producción
 
 | Archivo | Dónde | Qué se configura |
 |---|---|---|
@@ -80,7 +61,7 @@ Diferencias entre desarrollo y producción:
 | Caché de plantillas | No | Sí |
 | Ruta | `http://localhost:8080/` | `http://servidor:8080/gajog/` |
 
-## 5. Pasos de despliegue en Tomcat 11
+## Pasos de despliegue en Tomcat 11
 
 1. Instalar **JDK 25** y descargar **Apache Tomcat 11** (Spring Boot 4 usa Jakarta EE 11 / Servlet 6.1).
 2. Copiar `despliegue/tomcat/setenv.bat.example` a `<TOMCAT>\bin\setenv.bat` y completar los datos de TiDB.

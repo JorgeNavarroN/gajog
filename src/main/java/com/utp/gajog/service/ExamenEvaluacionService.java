@@ -57,10 +57,7 @@ public class ExamenEvaluacionService {
         this.pagoService = pagoService;
         this.puntajeMinimo = puntajeMinimo;
     }
-
-    // ------------------------------------------------------------------
     // Consultas
-    // ------------------------------------------------------------------
     public BigDecimal getPuntajeMinimo() {
         return puntajeMinimo;
     }
@@ -88,10 +85,6 @@ public class ExamenEvaluacionService {
         return historialRepository
                 .findByAlumno_IdOrderByFechaObtencionDescIdDesc(alumnoId);
     }
-
-    // ------------------------------------------------------------------
-
-    // ------------------------------------------------------------------
     /**
      * @param examenId examen PENDIENTE con pago registrado
      * @param puntajes puntaje obtenido por cada criterio (id del criterio)

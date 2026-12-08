@@ -9,7 +9,7 @@
         <meta name="viewport"
               content="width=device-width, initial-scale=1">
 
-        <!-- A01: token CSRF para las llamadas fetch (marcador y rompimiento) -->
+        <!-- token CSRF para las llamadas fetch (marcador y rompimiento) -->
         <meta name="_csrf" th:if="${_csrf != null}" th:content="${_csrf.token}">
         <meta name="_csrf_header" th:if="${_csrf != null}" th:content="${_csrf.headerName}">
         <script>
@@ -100,7 +100,7 @@
                    th:classappend="${seccion == 'examenes' ? 'activo' : ''}">
                     Exámenes
                 </a>
-                
+
                 <a th:if="${rolActual == 'ALUMNO' or rolActual == 'APODERADO'}" th:href="@{/torneos/ranking}"
                    class="menu-enlace"
                    th:classappend="${seccion == 'torneos' ? 'activo' : ''}">
@@ -140,7 +140,7 @@
                     <span th:text="${usuarioActual != null ? usuarioActual + ' · ' + rolActual : ''}">usuario</span>
                     <div class="avatar"
                          th:text="${usuarioActual != null ? #strings.toUpperCase(#strings.substring(usuarioActual, 0, 1)) : '?'}">U</div>
-                    <!-- A07: cerrar sesión por POST (con token CSRF) -->
+                    <!-- cerrar sesión por POST (con token CSRF) -->
                     <form method="post" th:action="@{/logout}" th:if="${usuarioActual != null}">
                         <button type="submit" class="boton-salir">Salir</button>
                     </form>

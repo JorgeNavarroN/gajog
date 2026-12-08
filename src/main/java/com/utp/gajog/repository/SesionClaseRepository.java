@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Interface.java to edit this template
- */
 package com.utp.gajog.repository;
 
 import com.utp.gajog.model.SesionClase;
@@ -40,8 +36,6 @@ public interface SesionClaseRepository extends JpaRepository<SesionClase, Long> 
     })
     @Query("SELECT s FROM SesionClase s WHERE s.id = :id")
     Optional<SesionClase> buscarParaPantalla(@Param("id") Long id);
-
-    // --- Consultas agregadas para el módulo de Asistencia ---
 
     /** Carga en lote las sesiones del grupo dentro de una ventana de fechas (sin N+1). */
     @EntityGraph(attributePaths = {"horario"})

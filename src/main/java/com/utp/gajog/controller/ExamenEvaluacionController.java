@@ -48,7 +48,7 @@ public class ExamenEvaluacionController {
         try {
             Map<Long, BigDecimal> puntajes = leerPuntajes(parametros);
 
-            // A08: se envía también el alumno para comprobar en el servidor
+            // se envía también el alumno para comprobar en el servidor
             // que el examen realmente le pertenece.
             Examen examen = evaluacionService.registrarResultado(
                     examenId, alumnoId, puntajes, observaciones);

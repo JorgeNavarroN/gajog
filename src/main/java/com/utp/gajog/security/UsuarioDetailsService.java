@@ -10,7 +10,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 /**
- * A07: carga el usuario desde la tabla usuarios. La contraseña se compara
+ * carga el usuario desde la tabla usuarios. La contraseña se compara
  * con el hash BCrypt guardado y el rol se convierte en permiso (ROLE_...).
  */
 @Service

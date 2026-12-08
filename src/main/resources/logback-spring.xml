@@ -44,7 +44,7 @@
         </encoder>
     </appender>
 
-    <!-- 2. Log de seguridad (A09): solo el logger SEGURIDAD, se guarda 90 días -->
+    <!-- 2. Log de seguridad: solo el logger SEGURIDAD, se guarda 90 días -->
     <appender name="SEGURIDAD_ARCHIVO" class="ch.qos.logback.core.rolling.RollingFileAppender">
         <file>${RUTA}/seguridad.log</file>
         <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">

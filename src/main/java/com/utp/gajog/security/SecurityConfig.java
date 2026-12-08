@@ -15,16 +15,6 @@ import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.header.writers.ReferrerPolicyHeaderWriter;
 import org.springframework.security.web.header.writers.StaticHeadersWriter;
 
-/**
- * Configuración de seguridad del sistema GAJOG TKD.
- *
- * <ul>
- *   <li>A07 Fallos de autenticación: login con contraseña cifrada (BCrypt).</li>
- *   <li>A01 Control de acceso roto: cada ruta exige un rol y lo demás
- *       requiere sesión iniciada. CSRF activo en todos los formularios.</li>
- *   <li>A02 Configuración de seguridad incorrecta: cabeceras HTTP seguras.</li>
- * </ul>
- */
 @Configuration
 @EnableWebSecurity
 @EnableMethodSecurity
@@ -50,12 +40,9 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain filtroDeSeguridad(HttpSecurity http) throws Exception {
         http
-            // ---------------- A01: permisos por rol (Jorge) ----------------
             .authorizeHttpRequests(acceso -> acceso
                 .requestMatchers("/login", "/error", "/error/**", "/favicon.ico").permitAll()
-                // Archivos estáticos (CSS y JS) para que la pantalla de login se vea bien
                 .requestMatchers("/css/**", "/js/**", "/img/**").permitAll()
-                // ---------- Monitoreo: salud pública, métricas solo para el administrador ----------
                 .requestMatchers("/actuator/health", "/actuator/health/**", "/actuator/info").permitAll()
                 .requestMatchers("/actuator/**", "/monitoreo/**").hasRole(ADMIN)
                 .requestMatchers("/matriculas/**", "/mensualidades/**", "/horarios/**")
@@ -76,8 +63,6 @@ public class SecurityConfig {
                     .hasAnyRole(ADMIN, RECEPCION, INSTRUCTOR)
                 // Todo lo que no está en la lista exige iniciar sesión.
                 .anyRequest().authenticated())
-
-            // ---------------- A07: inicio y cierre de sesión (Jorge) ----------------
             .formLogin(login -> login
                 .loginPage("/login")
                 .defaultSuccessUrl("/", true)
@@ -91,8 +76,6 @@ public class SecurityConfig {
             // Nueva sesión al iniciar sesión (evita fijación de sesión).
             .sessionManagement(sesion -> sesion
                 .sessionFixation(fijacion -> fijacion.migrateSession()))
-
-            // ---------------- A02: cabeceras HTTP seguras (Joaquín) ----------------
             .headers(cabeceras -> cabeceras
                 .contentSecurityPolicy(csp -> csp.policyDirectives(
                         "default-src 'self'; "

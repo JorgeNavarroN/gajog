@@ -1,33 +1,8 @@
 # GAJOG TKD — Mantenimiento del proyecto
 
-Basado en el material del curso (Sesión 33 *Mantenimiento I*: cronjobs, backups y
-scripts; Sesión 34 *Mantenimiento II*: plan de mantenimiento).
+## Backups con scripts .bat (Windows)
 
-## 1. Lo que pidió el docente y dónde está
-
-| Pedido | Implementación | Archivo |
-|---|---|---|
-| Script **.bat** que haga **backup de la base de datos MySQL** | mysqldump con `--opt --events --routines --triggers --default-character-set=utf8`, comprimido `.sql.gz` | `scripts/windows/backup-bd.bat` |
-| **Backup de todo el proyecto (sistema)** | Comprime la carpeta del sistema en `.zip` (sin carpetas regenerables) | `scripts/windows/backup-proyecto.bat` |
-| Que el backup se haga **cada 5 minutos** | Programador de tareas de Windows (`schtasks /sc minute /mo 5`) — equivalente a `*/5 * * * *` de crontab | `scripts/windows/programar-backups.bat` |
-| Job en `/etc/crontab` con un script bash (ejemplo `sumwav.bash` / `backup.bash`) | `backup.bash`, `backup-proyecto.bash`, `gajog-mantenimiento.bash` + líneas de crontab | `scripts/linux/` |
-| Jobs en base de datos que ejecuten **procedimientos almacenados** | MySQL Event Scheduler: 3 eventos y 2 procedimientos | `scripts/sql/jobs-mysql.sql` |
-| Plan de mantenimiento | Sección 7 de este documento | — |
-
-## 2. Conceptos (repaso de clase)
-
-| Concepto | Definición | En GAJOG |
-|---|---|---|
-| **Job** | Tarea que se ejecuta sola en un horario, sin intervención humana | Backups, mensualidades vencidas, verificación de salud |
-| **Cronjob / crontab** | Programador de tareas de Linux; cada línea tiene minuto, hora, día, mes, día de la semana, usuario y comando | `scripts/linux/crontab.txt` |
-| **Script** | Archivo de texto con instrucciones del sistema operativo | `.bat` (Windows), `.bash` (Linux), `.ps1` (PowerShell) |
-| **Bash** | Intérprete de comandos de Linux en el que se escriben los scripts `.bash` | `backup.bash` |
-| **Backup** | Copia de seguridad para recuperar datos o el sistema ante fallos | Base de datos + proyecto completo |
-| **Event Scheduler** | Programador de jobs dentro de MySQL (`CREATE EVENT`) | `jobs-mysql.sql` |
-
-## 3. Backups con scripts .bat (Windows)
-
-### 3.1 `backup-bd.bat` — base de datos MySQL
+### `backup-bd.bat` — base de datos MySQL
 
 ```bat
 "%MYSQLDUMP%" --opt --events --routines --triggers --default-character-set=utf8 ^
@@ -40,17 +15,14 @@ scripts; Sesión 34 *Mantenimiento II*: plan de mantenimiento).
 4. Conserva los últimos 288 respaldos (un día completo si corre cada 5 minutos).
 5. Escribe el resultado en `logs\backup.log` (`BACKUP_BD_OK` o `BACKUP_BD_FALLIDO`).
 
-### 3.2 `backup-proyecto.bat` — todo el sistema
+### `backup-proyecto.bat` — todo el sistema
 
 ```bat
 tar -a -c -f "backups\proyecto\gajog_AAAAMMDD_HHMMSS.zip" --exclude=build --exclude=.gradle ... -C "%PROYECTO%" .
 ```
 
-Incluye código fuente, plantillas, configuración, scripts, documentación e historial
-Git. Excluye lo que se regenera (`build`, `.gradle`, `bin`, `logs`, `backups`, `data`)
-y el archivo con contraseñas (`application-local.properties`). Conserva los últimos 24.
 
-### 3.3 `programar-backups.bat` — cada 5 minutos
+### `programar-backups.bat` — cada 5 minutos
 
 ```bat
 schtasks /create /f /tn "GAJOG\Backup-BD-MySQL" /sc minute /mo 5 /tr "...\backup-bd.bat"
@@ -65,7 +37,7 @@ schtasks /create /f /tn "GAJOG\Backup-Proyecto" /sc minute /mo 5 /tr "...\backup
 
 Las tareas se ven en **Inicio → Programador de tareas → Biblioteca → GAJOG**.
 
-## 4. Cronjobs en Linux (como en clase)
+## Cronjobs en Linux
 
 `scripts/linux/crontab.txt` — se agrega con `sudo vi /etc/crontab`:
 
@@ -77,21 +49,11 @@ Las tareas se ven en **Inicio → Programador de tareas → Biblioteca → GAJOG
 */5 *    *   *   *      root  /opt/gajog/scripts/linux/backup-proyecto.bash                # proyecto cada 5 min
 ```
 
-`backup.bash` es el mismo script de la diapositiva *Programar Jobs diarios*:
-
-```bash
-mysqldump --opt --events --routines --triggers --default-character-set=utf8 \
-  -u "$USUARIO" --password="$CLAVE" "$BASE" | gzip -c > bd_${BASE}_`date +%Y%m%d_%H%M%S`.sql.gz
-```
-
-`gajog-mantenimiento.bash` (equivalente a `sumwav.bash`) además verifica la salud del
+`gajog-mantenimiento.bash` además verifica la salud del
 sistema, aplica retención, comprime logs los lunes y deja todo en `logs/mantenimiento.log`.
 Instalación automática: `sudo bash scripts/linux/instalar-cron.sh`.
 
-## 5. Jobs en la base de datos (MySQL Event Scheduler)
-
-`scripts/sql/jobs-mysql.sql` sigue la recomendación de clase: *los jobs ejecutan
-procedimientos almacenados*.
+## Jobs en la base de datos (MySQL Event Scheduler)
 
 | Evento | Horario | Procedimiento / acción |
 |---|---|---|
@@ -107,7 +69,7 @@ CREATE EVENT ev_mensualidades_vencidas
 
 Comprobar: `SHOW EVENTS;` y `SELECT * FROM auditoria_jobs ORDER BY id DESC;`
 
-## 6. Jobs dentro de la aplicación (Spring `@Scheduled`)
+## Jobs dentro de la aplicación (Spring `@Scheduled`)
 
 | Tarea | Cron (Spring) | Qué hace |
 |---|---|---|
@@ -117,7 +79,7 @@ Comprobar: `SHOW EVENTS;` y `SELECT * FROM auditoria_jobs ORDER BY id DESC;`
 
 Se ven en `/actuator/scheduledtasks` y en el panel `/monitoreo` (botón *Generar respaldo ahora*).
 
-## 7. Plan de mantenimiento
+## Plan de mantenimiento
 
 | Tipo | Actividad | Frecuencia | Herramienta | Responsable |
 |---|---|---|---|---|
@@ -132,15 +94,7 @@ Se ven en `/actuator/scheduledtasks` y en el panel `/monitoreo` (botón *Generar
 | Perfectivo | Optimizar pantallas lentas (PageSpeed, peticiones LENTA del log) | Mensual | Lighthouse, `/monitoreo` | Responsable del módulo |
 | Evolutivo | Nueva versión del sistema | Por entrega | `generar-war.ps1` → `desplegar-tomcat.ps1` | Jorge Navarro |
 
-## 8. Demostración en clase (para el integrante que expone)
-
-1. **Backup de la BD:** doble clic en `scripts\windows\backup-bd.bat`. Mostrar el archivo en `backups\bd\` y la línea `BACKUP_BD_OK` en `logs\backup.log`.
-2. **Backup del proyecto:** doble clic en `scripts\windows\backup-proyecto.bat`. Mostrar el `.zip` en `backups\proyecto\`.
-3. **Cada 5 minutos:** ejecutar `scripts\windows\programar-backups.bat`, abrir el **Programador de tareas** → carpeta **GAJOG** y mostrar las 2 tareas con su próxima ejecución. Esperar 5 minutos y mostrar los nuevos archivos.
-4. **Job en MySQL:** ejecutar `scripts/sql/jobs-mysql.sql` en phpMyAdmin o Workbench; `SHOW EVENTS;` y luego `SELECT * FROM auditoria_jobs;` para ver una fila nueva por minuto.
-5. **Crontab:** abrir `scripts/linux/crontab.txt` y explicar los campos `*/5 * * * * root script`.
-
-## 9. Procedimientos
+## Procedimientos
 
 | Situación | Procedimiento |
 |---|---|
@@ -153,7 +107,7 @@ Se ven en `/actuator/scheduledtasks` y en el panel `/monitoreo` (botón *Generar
 
 
 
-## 10. Generación automática de mensualidades y propiedades configurables
+## Generación automática de mensualidades y propiedades configurables
 
 El componente `GeneracionMensualidadesScheduler` (propio del módulo de Mensualidades, sin modificar `TareasProgramadas`) ejecuta automáticamente la creación de cuotas del mes actual el día 1 de cada mes a las `00:10` (hora `America/Lima`).
 

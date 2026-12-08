@@ -189,8 +189,6 @@ public class RompimientoService {
         log.info("Rompimiento finalizado: torneo={}", torneoId);
     }
 
-    // ------------------------------------------------------------------
-
     private void actualizarTotal(InscripcionTorneo inscripcion, List<IntentoRompimiento> intentos) {
         List<BigDecimal> puntos = new ArrayList<>();
         for (IntentoRompimiento i : intentos) {

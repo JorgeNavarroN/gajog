@@ -59,10 +59,7 @@ public class CompetenciaService {
         this.diferenciaSuperioridad = diferenciaSuperioridad;
         this.maximoFaltas = maximoFaltas;
     }
-
-    // ------------------------------------------------------------------
     // LLAVE
-    // ------------------------------------------------------------------
 
     /** Llaves del torneo agrupadas por categoría y por ronda (para la pantalla). */
     @Transactional(readOnly = true)
@@ -201,10 +198,7 @@ public class CompetenciaService {
             default -> "Ronda de " + participantes;
         };
     }
-
-    // ------------------------------------------------------------------
     // MARCADOR
-    // ------------------------------------------------------------------
 
     @Transactional(readOnly = true)
     public Combate obtenerCombate(Long combateId) {
@@ -346,10 +340,7 @@ public class CompetenciaService {
         log.info("W.O.: combate={}, ausente={}", combateId, ladoAusente);
         return construirEstado(combate, "Ganó por W.O.");
     }
-
-    // ------------------------------------------------------------------
     // APOYO
-    // ------------------------------------------------------------------
 
     private void validarEnJuego(Combate combate) {
         if (combate.getEstado() == EstadoCombate.FINALIZADO) {
