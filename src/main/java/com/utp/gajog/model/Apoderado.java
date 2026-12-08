@@ -21,7 +21,6 @@ public class Apoderado {
     public Apoderado() {
     }
 
-    // Generar getters y setters
 
     public Long getId() {
         return id;

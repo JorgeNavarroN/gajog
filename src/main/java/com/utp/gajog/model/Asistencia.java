@@ -46,7 +46,6 @@ public class Asistencia {
         }
     }
 
-    // Generar getters y setters
     public Long getId() {
         return id;
     }

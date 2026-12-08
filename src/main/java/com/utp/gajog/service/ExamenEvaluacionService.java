@@ -114,6 +114,14 @@ public class ExamenEvaluacionService {
             throw new IllegalArgumentException("Selecciona un examen.");
         }
 
+        Long propietarioId = examenRepository.findAlumnoIdById(examenId)
+                .orElseThrow(() -> new IllegalArgumentException(
+                "El examen seleccionado no existe."));
+        // Mantiene el mismo orden de bloqueo que el cobro: alumno y luego examen.
+        alumnoRepository.findByIdConBloqueo(propietarioId)
+                .orElseThrow(() -> new IllegalArgumentException(
+                "El alumno seleccionado no existe."));
+
         Examen examen = examenRepository.findByIdConBloqueo(examenId)
                 .orElseThrow(() -> new IllegalArgumentException(
                 "El examen seleccionado no existe."));

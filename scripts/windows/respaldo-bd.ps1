@@ -19,6 +19,7 @@ New-Item -ItemType Directory -Force $carpeta | Out-Null
 $fecha = Get-Date -Format 'yyyyMMdd_HHmmss'
 $sql = Join-Path $carpeta "manual_$fecha.sql"
 $inicio = Get-Date
+$claveAnterior = $env:MYSQL_PWD
 
 try {
     $bd = Leer-ConexionBD
@@ -27,11 +28,15 @@ try {
 
     $argumentos = @(
         "--host=$($bd.Servidor)", "--port=$($bd.Puerto)", "--user=$($bd.Usuario)",
-        '--single-transaction', '--no-tablespaces',
+        '--opt', '--single-transaction', '--skip-lock-tables', '--no-tablespaces',
         '--default-character-set=utf8mb4', "--result-file=$sql"
     )
     # TiDB Cloud: conexión cifrada y sin estadísticas de columnas (no las soporta)
-    if ($bd.EsNube) { $argumentos += @('--ssl-mode=REQUIRED', '--column-statistics=0', '--set-gtid-purged=OFF') }
+    if ($bd.EsNube) {
+        $argumentos += @('--ssl-mode=REQUIRED', '--column-statistics=0', '--set-gtid-purged=OFF')
+    } else {
+        $argumentos += @('--events', '--routines', '--triggers')
+    }
     $argumentos += $bd.Base
 
     # La contraseña va por variable de entorno, no aparece en la línea de comandos
@@ -40,7 +45,6 @@ try {
     & $mysqldump @argumentos 2>&1 | Where-Object { $_ -notmatch 'Using a password' } | ForEach-Object { Escribir-Log 'WARN' "mysqldump: $_" }
     $codigo = $LASTEXITCODE
     $ErrorActionPreference = 'Stop'
-    Remove-Item Env:\MYSQL_PWD -ErrorAction SilentlyContinue
     if ($codigo -ne 0 -or -not (Test-Path $sql) -or (Get-Item $sql).Length -eq 0) {
         throw "mysqldump terminó con código $codigo"
     }
@@ -60,8 +64,14 @@ try {
     exit 0
 }
 catch {
-    Remove-Item Env:\MYSQL_PWD -ErrorAction SilentlyContinue
     if (Test-Path $sql) { Remove-Item $sql }
     Escribir-Log 'ERROR' "RESPALDO_FALLIDO $($_.Exception.Message)"
     exit 1
+}
+finally {
+    if ($null -eq $claveAnterior) {
+        Remove-Item Env:\MYSQL_PWD -ErrorAction SilentlyContinue
+    } else {
+        $env:MYSQL_PWD = $claveAnterior
+    }
 }

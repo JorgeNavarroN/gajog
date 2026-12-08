@@ -2,18 +2,22 @@
 
 ## Backups con scripts .bat (Windows)
 
-### `backup-bd.bat` — base de datos MySQL
+### `backup-bd.bat` y `respaldo-bd.ps1`
 
-```bat
-"%MYSQLDUMP%" --opt --events --routines --triggers --default-character-set=utf8 ^
-    --host=%DB_HOST% --port=%DB_PORT% -u %DB_USER% %DB_NAME% > "%ARCHIVO%"
+`backup-bd.bat` ejecuta `respaldo-bd.ps1`. Ambos utilizan `DB_URL`,
+`DB_USERNAME` y `DB_PASSWORD`, o los valores de
+`src/main/resources/application-local.properties`.
+
+El script genera `backups/manual_AAAAMMDD_HHMMSS.sql.zip` y registra el resultado
+en `logs/mantenimiento.log`. El acceso `backup-bd.bat` conserva los archivos
+durante un día. `respaldo-bd.ps1` utiliza 7 días si se ejecuta directamente.
+En TiDB configura SSL y omite eventos y rutinas de MySQL. En MySQL incluye
+eventos, rutinas y triggers. La tarea de `programar-backups.bat` conserva su
+frecuencia de 5 minutos.
+
+```powershell
+.\scripts\windows\backup-bd.bat
 ```
-
-1. Busca `mysqldump.exe` (PATH, XAMPP o MySQL Server).
-2. Genera `backups\bd\bd_taekwondo_db_AAAAMMDD_HHMMSS.sql` y lo comprime a `.sql.gz`.
-3. La contraseña viaja en la variable `MYSQL_PWD` (no queda visible en la línea de comandos).
-4. Conserva los últimos 288 respaldos (un día completo si corre cada 5 minutos).
-5. Escribe el resultado en `logs\backup.log` (`BACKUP_BD_OK` o `BACKUP_BD_FALLIDO`).
 
 ### `backup-proyecto.bat` — todo el sistema
 

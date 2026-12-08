@@ -13,6 +13,9 @@ public final class RepositoriosExamen {
         public Alumnos() {
             super(entidad -> entidad.getId(), (entidad, id) -> entidad.setId(id));
         }
+        @Override public Optional<Alumno> findByIdConBloqueo(Long id) {
+            return findById(id);
+        }
         @Override public Optional<Alumno> findByPersona_Dni(String dni) {
             return datos.values().stream().filter(a -> a.getPersona().getDni().equals(dni)).findFirst();
         }
@@ -50,6 +53,9 @@ public final class RepositoriosExamen {
         }
         @Override public Optional<Examen> findByIdConBloqueo(Long id) {
             return disponibleParaLecturaConBloqueo ? findById(id) : Optional.empty();
+        }
+        @Override public Optional<Long> findAlumnoIdById(Long id) {
+            return findById(id).map(examen -> examen.getAlumno().getId());
         }
     }
 

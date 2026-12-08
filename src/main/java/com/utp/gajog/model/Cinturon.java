@@ -23,7 +23,6 @@ public class Cinturon {
     public Cinturon() {
     }
 
-    // Generar getters y setters
     public Long getId() {
         return id;
     }

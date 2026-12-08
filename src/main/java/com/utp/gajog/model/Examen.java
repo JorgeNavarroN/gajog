@@ -38,7 +38,6 @@ public class Examen {
     public Examen() {
     }
 
-    // Generar getters y setters
     public Long getId() {
         return id;
     }

@@ -33,7 +33,6 @@ public class Persona {
     public Persona() {
     }
 
-    // Generar getters y setters
     public Long getId() {
         return id;
     }

@@ -61,9 +61,14 @@ class ConfiguracionDespliegueTest {
     }
 
     @Test
-    void elBackupDeLaBaseUsaLasOpcionesVistasEnClaseYCorreCadaCincoMinutos() throws Exception {
+    void elBackupReutilizaLaConexionConfiguradaYCorreCadaCincoMinutos() throws Exception {
         String bat = leer("scripts/windows/backup-bd.bat");
-        assertTrue(bat.contains("--opt --events --routines --triggers --default-character-set=utf8"));
+        assertTrue(bat.contains("respaldo-bd.ps1"));
+        assertFalse(bat.contains("DB_HOST=localhost"));
+        String respaldo = leer("scripts/windows/respaldo-bd.ps1");
+        assertTrue(respaldo.contains("Leer-ConexionBD"));
+        assertTrue(respaldo.contains("--single-transaction"));
+        assertTrue(respaldo.contains("--events"));
         String programar = leer("scripts/windows/programar-backups.bat");
         assertTrue(programar.contains("/sc minute /mo 5"));
         assertTrue(leer("scripts/sql/jobs-mysql.sql").contains("CREATE EVENT"));
