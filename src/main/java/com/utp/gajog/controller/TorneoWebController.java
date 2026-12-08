@@ -93,8 +93,6 @@ public class TorneoWebController {
         return "redirect:/torneos";
     }
 
-    // ----------------------------- LISTA Y NUEVO -----------------------------
-
     @GetMapping
     public String listar(Model model) {
         model.addAttribute("torneos", torneoService.listar());
@@ -113,7 +111,7 @@ public class TorneoWebController {
     }
 
     /**
-     * A05: solo se aceptan los campos del formulario; cualquier otro campo
+     * solo se aceptan los campos del formulario; cualquier otro campo
      * enviado por el navegador se ignora (evita asignación masiva).
      */
     @InitBinder("torneoForm")
@@ -137,7 +135,7 @@ public class TorneoWebController {
     public String crear(@Valid @ModelAttribute("torneoForm") TorneoForm form,
             BindingResult resultado,
             RedirectAttributes redirect) {
-        // A05: se rechazan los datos que no cumplen las reglas de TorneoForm
+        // se rechazan los datos que no cumplen las reglas de TorneoForm
         if (resultado.hasErrors()) {
             redirect.addFlashAttribute("error", primerError(resultado));
             redirect.addFlashAttribute("torneoForm", form);
@@ -153,8 +151,6 @@ public class TorneoWebController {
             return "redirect:/torneos/nuevo";
         }
     }
-
-    // ----------------------------- DETALLE -----------------------------------
 
     @GetMapping("/{id}")
     public String detalle(@PathVariable Long id, Model model) {
@@ -197,7 +193,7 @@ public class TorneoWebController {
             @Valid @ModelAttribute("inscripcionForm") InscripcionTorneoForm form,
             BindingResult resultado,
             RedirectAttributes redirect) {
-        // A05: se rechazan los datos que no cumplen las reglas de InscripcionTorneoForm
+        // se rechazan los datos que no cumplen las reglas de InscripcionTorneoForm
         if (resultado.hasErrors()) {
             redirect.addFlashAttribute("error", primerError(resultado));
             redirect.addFlashAttribute("inscripcionForm", form);
@@ -235,8 +231,6 @@ public class TorneoWebController {
             return "redirect:/torneos/" + id;
         }
     }
-
-    // ----------------------------- MARCADOR ----------------------------------
 
     @GetMapping("/combates/{combateId}")
     public String marcador(@PathVariable Long combateId, Model model) {
@@ -291,8 +285,6 @@ public class TorneoWebController {
             return ResponseEntity.badRequest().body(cuerpo);
         }
     }
-
-    // ----------------------------- POOMSAE -----------------------------------
 
     @GetMapping("/{id}/poomsae")
     public String poomsae(@PathVariable Long id, Model model) {
@@ -352,8 +344,6 @@ public class TorneoWebController {
         }
     }
 
-    // ----------------------------- ROMPIMIENTO -------------------------------
-
     @PostMapping("/{id}/iniciar-rompimiento")
     public String iniciarRompimiento(@PathVariable Long id, RedirectAttributes redirect) {
         try {
@@ -408,8 +398,6 @@ public class TorneoWebController {
         }
     }
 
-    // ----------------------------- RESULTADOS --------------------------------
-
     @GetMapping("/{id}/resultados")
     public String resultados(@PathVariable Long id, Model model) {
         List<InscripcionTorneo> medallistas = new ArrayList<>();
@@ -448,8 +436,6 @@ public class TorneoWebController {
         model.addAttribute("inscripcion", inscripcion);
         return "torneos/constancia";
     }
-
-    // ----------------------------- RANKING -----------------------------------
 
     @GetMapping("/ranking")
     public String ranking(Model model) {

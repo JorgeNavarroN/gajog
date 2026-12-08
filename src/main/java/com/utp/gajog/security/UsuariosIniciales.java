@@ -17,7 +17,7 @@ import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
 /**
- * A07: crea los usuarios de prueba (admin, recepcion, instructor) con la
+ * crea los usuarios de prueba (admin, recepcion, instructor) con la
  * contraseña cifrada en BCrypt. La contraseña inicial NO está escrita en el
  * código: se lee de la propiedad gajog.seguridad.password-inicial.
  */

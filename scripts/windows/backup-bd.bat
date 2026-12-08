@@ -2,7 +2,7 @@
 REM =====================================================================
 REM  GAJOG TKD - BACKUP DE LA BASE DE DATOS MYSQL  (backup-bd.bat)
 REM
-REM  Usa mysqldump con las opciones vistas en clase:
+REM  Usa mysqldump:
 REM    mysqldump --opt --events --routines --triggers --default-character-set=utf8
 REM  Genera:  backups\bd\bd_taekwondo_db_AAAAMMDD_HHMMSS.sql.gz
 REM  Se programa cada 5 minutos con programar-backups.bat (Programador de tareas)

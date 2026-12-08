@@ -45,7 +45,6 @@ navegador ──► Spring Security (login, roles, CSRF, cabeceras)
 | Punto de la rúbrica | Documento |
 |---|---|
 | 1. Construcción del producto final | [docs/OBJETIVOS.md](docs/OBJETIVOS.md) |
-| 2. Pruebas de software y seguridad | [docs/PRUEBAS_Y_SEGURIDAD.md](docs/PRUEBAS_Y_SEGURIDAD.md) |
 | 3. Despliegue (WAR) | [docs/DESPLIEGUE.md](docs/DESPLIEGUE.md) |
 | 4. Monitoreo | [docs/MONITOREO.md](docs/MONITOREO.md) |
 | 5. Mantenimiento | [docs/MANTENIMIENTO.md](docs/MANTENIMIENTO.md) |

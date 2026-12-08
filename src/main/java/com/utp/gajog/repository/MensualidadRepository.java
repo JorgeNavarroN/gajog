@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Interface.java to edit this template
- */
 package com.utp.gajog.repository;
 
 import com.utp.gajog.enums.EstadoMensualidad;
@@ -42,8 +38,6 @@ public interface MensualidadRepository extends JpaRepository<Mensualidad, Long> 
             nativeQuery = true
     )
     Optional<Mensualidad> findByIdConBloqueo(@Param("id") Long id);
-
-    // --- Consultas agregadas para los módulos de Mensualidades y Asistencia ---
 
     /** Años distintos con mensualidades registradas, del más reciente al más antiguo. */
     @Query("SELECT DISTINCT m.anio FROM Mensualidad m ORDER BY m.anio DESC")

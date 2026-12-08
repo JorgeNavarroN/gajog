@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package com.utp.gajog.model;
 
 import jakarta.persistence.*;
@@ -42,7 +38,7 @@ public class Grupo {
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "instructor_id", nullable = false)
     private Instructor instructor;
-    
+
     @Column(name = "fecha_inicio")
     private LocalDate fechaInicio;
 

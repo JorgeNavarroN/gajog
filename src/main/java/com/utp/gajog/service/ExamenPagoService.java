@@ -95,10 +95,7 @@ public class ExamenPagoService {
         this.matriculaRepository = matriculaRepository;
         this.asistenciaRepository = asistenciaRepository;
     }
-
-    // ------------------------------------------------------------------
     // Consultas
-    // ------------------------------------------------------------------
     /** Monto del examen: tarifa EXAMEN vigente hoy o S/ 80.00 por defecto. */
     @Transactional(readOnly = true)
     public BigDecimal tarifaExamen() {
@@ -181,10 +178,6 @@ public class ExamenPagoService {
                 .stream()
                 .findFirst();
     }
-
-    // ------------------------------------------------------------------
-
-    // ------------------------------------------------------------------
     /**
      * Devuelve el examen PENDIENTE del alumno o crea uno nuevo apuntando
      * al siguiente cinturón de la escala.
@@ -223,10 +216,6 @@ public class ExamenPagoService {
                 + " fecha=" + fecha);
         return guardado;
     }
-
-    // ------------------------------------------------------------------
-
-    // ------------------------------------------------------------------
 
     @Transactional
     public Pago registrarPagoExamen(
@@ -273,10 +262,7 @@ public class ExamenPagoService {
                 + " fechaPago=" + fechaPago);
         return guardado;
     }
-
-    // ------------------------------------------------------------------
     // Validaciones internas
-    // ------------------------------------------------------------------
     private Alumno obtenerAlumnoApto(Long alumnoId) {
         if (alumnoId == null) {
             throw new IllegalArgumentException("Selecciona un alumno.");

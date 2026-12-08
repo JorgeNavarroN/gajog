@@ -1,8 +1,6 @@
 plugins {
 	id 'java'
-	// Despliegue: genera el archivo WAR para Tomcat (bootWar)
 	id 'war'
-	// Pruebas: reporte de cobertura de código
 	id 'jacoco'
 	id 'org.springframework.boot' version '4.1.1'
 	id 'io.spring.dependency-management' version '1.1.7'
@@ -31,18 +29,13 @@ dependencies {
 	implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
 	implementation 'org.springframework.boot:spring-boot-starter-thymeleaf'
 	implementation 'org.springframework.boot:spring-boot-starter-webmvc'
-	// Seguridad: login, roles, CSRF y cabeceras (controles A01, A02, A07)
 	implementation 'org.springframework.boot:spring-boot-starter-security'
-	// Validación de formularios (control A05)
 	implementation 'org.springframework.boot:spring-boot-starter-validation'
-	// Monitoreo: salud del sistema y métricas (Actuator + Micrometer + Prometheus)
 	implementation 'org.springframework.boot:spring-boot-starter-actuator'
 	runtimeOnly 'io.micrometer:micrometer-registry-prometheus'
 	runtimeOnly 'com.mysql:mysql-connector-j'
 	// Perfil demo: base de datos H2 en un archivo local (sin instalar MySQL)
 	runtimeOnly 'com.h2database:h2'
-	// Despliegue: Tomcat lo pone el servidor. Solo se marcan como "provided" los
-	// jars de Tomcat (sin sus dependencias), así Spring sigue dentro del WAR.
 	providedRuntime('org.apache.tomcat.embed:tomcat-embed-core') { transitive = false }
 	providedRuntime('org.apache.tomcat.embed:tomcat-embed-el') { transitive = false }
 	providedRuntime('org.apache.tomcat.embed:tomcat-embed-websocket') { transitive = false }
@@ -52,10 +45,6 @@ dependencies {
 	testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
 	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
-
-// ---------------------------------------------------------------------------
-// Despliegue: el WAR se llama gajog.war, así Tomcat lo publica en /gajog
-// ---------------------------------------------------------------------------
 tasks.named('bootWar') {
 	archiveFileName = 'gajog.war'
 	// Nunca empaquetar las credenciales locales dentro del WAR (A02)
@@ -66,10 +55,6 @@ tasks.named('bootWar') {
 tasks.named('war') {
 	enabled = false
 }
-
-// ---------------------------------------------------------------------------
-// Pruebas: JUnit 5 + reporte de cobertura JaCoCo en build/reports/jacoco
-// ---------------------------------------------------------------------------
 jacoco {
 	// 0.8.15 reconoce las clases compiladas con Java 25, 26 y 27
 	toolVersion = '0.8.15'
