@@ -122,7 +122,7 @@
                     <p class="descripcion">
                         Automático todos los días a las 02:00 · se guardan
                         <strong th:text="${diasRetencion}">7</strong> días en
-                        <code th:text="${carpetaRespaldos}">backups</code>
+                        <code th:text="${carpetaRespaldos}">Respaldos</code>
                     </p>
                     <p class="descripcion" th:if="${ultimoRespaldo != null}">
                         Último: <strong th:text="${ultimoRespaldo.exitoso()} ? 'Correcto' : 'Fallido'">-</strong>

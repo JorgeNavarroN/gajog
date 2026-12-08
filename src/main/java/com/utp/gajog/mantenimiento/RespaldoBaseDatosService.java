@@ -35,7 +35,7 @@ import org.springframework.stereotype.Service;
 /**
  * MANTENIMIENTO: respaldo de la base de datos desde la propia aplicación.
  *
- * <p>Genera un archivo {@code backups/gajog_AAAAMMDD_HHMMSS.sql.gz} con la
+ * <p>Genera un archivo {@code Respaldos/gajog_AAAAMMDD_HHMMSS.sql.gz} con la
  * estructura (CREATE TABLE) y los datos (INSERT) de todas las tablas. Funciona
  * con MySQL y con TiDB Cloud sin instalar programas extra. Después borra los
  * respaldos más antiguos que la retención configurada.
@@ -60,7 +60,7 @@ public class RespaldoBaseDatosService {
     private final AtomicReference<ResultadoRespaldo> ultimo = new AtomicReference<>();
 
     public RespaldoBaseDatosService(DataSource dataSource, MeterRegistry registro,
-            @Value("${gajog.respaldo.carpeta:backups}") String carpeta,
+            @Value("${gajog.respaldo.carpeta:Respaldos}") String carpeta,
             @Value("${gajog.respaldo.dias-retencion:7}") int diasRetencion) {
         this.dataSource = dataSource;
         this.registro = registro;

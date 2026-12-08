@@ -21,9 +21,9 @@ La base utiliza `DB_URL`, `DB_USERNAME` y `DB_PASSWORD`. También puede leer
 `-Configuracion` permite indicar otro archivo de conexión y `-Mysqldump` la ruta
 de `mysqldump.exe` cuando no está en PATH ni en las carpetas habituales de MySQL.
 
-Los respaldos de la base se guardan en `backups/manual_*.sql.zip` y se conservan
+Los respaldos de la base se guardan en `Respaldos/manual_*.sql.zip` y se conservan
 un día por defecto, configurable con `-DiasRetencion`. El proyecto se guarda en
-`backups/proyecto/gajog_*.zip`, conservando los últimos 24 archivos. El ZIP del
+`Respaldos/gajog_*.zip`, conservando los últimos 24 archivos. El ZIP del
 proyecto excluye credenciales locales, repositorio Git y carpetas generadas.
 Los dos scripts registran sus resultados en `logs/mantenimiento.log`.
 
@@ -41,7 +41,7 @@ consulta en el Programador de tareas de Windows.
 ## Restaurar la base
 
 ```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File ".\scripts\BACKUP BD.ps1" -Restaurar ".\backups\manual_FECHA.sql.zip"
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File ".\scripts\BACKUP BD.ps1" -Restaurar ".\Respaldos\manual_FECHA.sql.zip"
 ```
 
 La restauración solicita escribir `SI` antes de reemplazar datos. Acepta SQL,

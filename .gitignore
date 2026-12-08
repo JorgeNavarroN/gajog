@@ -61,3 +61,6 @@ arrancar.sh
 data/
 zap.sh
 subir.sh
+
+/Respaldos/*
+!/Respaldos/.gitkeep
