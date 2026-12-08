@@ -40,8 +40,9 @@ class ExamenIntegridadTest {
         criterios = mock(CriterioExamenRepository.class);
         detalles = mock(DetalleExamenRepository.class);
         pagos = mock(ExamenPagoService.class);
+        AlumnoRepository alumnos = mock(AlumnoRepository.class);
         servicio = new ExamenEvaluacionService(examenes, criterios, detalles,
-                mock(HistorialCinturonesRepository.class), mock(AlumnoRepository.class),
+                mock(HistorialCinturonesRepository.class), alumnos,
                 pagos, new BigDecimal("70"));
 
         Alumno alumno = new Alumno();
@@ -60,6 +61,8 @@ class ExamenIntegridadTest {
         tecnica.setId(1L);
 
         when(examenes.findByIdConBloqueo(1L)).thenReturn(Optional.of(examen));
+        when(examenes.findAlumnoIdById(1L)).thenReturn(Optional.of(5L));
+        when(alumnos.findByIdConBloqueo(5L)).thenReturn(Optional.of(alumno));
         when(pagos.tienePagoRegistrado(1L)).thenReturn(true);
         when(criterios.findAllByOrderByIdAsc()).thenReturn(List.of(tecnica));
     }

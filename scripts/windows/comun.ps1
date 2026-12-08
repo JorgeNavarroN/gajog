@@ -1,4 +1,4 @@
-﻿# =====================================================================
+# =====================================================================
 # GAJOG TKD - Funciones comunes de los scripts de mantenimiento
 # (se carga con:  . "$PSScriptRoot\comun.ps1")
 # =====================================================================
@@ -51,6 +51,7 @@ function Buscar-ProgramaMySQL([string]$Nombre) {
     $candidatos = @(
         "C:\Program Files\MySQL\MySQL Server *\bin\$Nombre.exe",
         "C:\Program Files\MySQL\MySQL Workbench *\$Nombre.exe",
+        "C:\xampp2\mysql\bin\$Nombre.exe",
         "C:\xampp\mysql\bin\$Nombre.exe"
     )
     foreach ($c in $candidatos) {

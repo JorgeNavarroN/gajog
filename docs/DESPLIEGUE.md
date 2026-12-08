@@ -22,7 +22,6 @@ los enlaces funcionan aunque el sistema esté en `/gajog` y no en `/`.
 Con Gradle (requiere el JDK 25 para ejecutar Gradle):
 
 ```bash
-export JAVA_HOME="/c/Program Files/Eclipse Adoptium/jdk-25.0.5.8-hotspot"   # Git Bash
 ./gradlew clean test bootWar
 # Resultado: build/libs/gajog.war
 ```
@@ -31,7 +30,7 @@ Con Maven:
 
 ```bash
 ./mvnw clean package          # Git Bash / Linux
-mvnw.cmd clean package        # CMD / PowerShell
+.\mvnw.cmd clean package      # PowerShell
 # Resultado: target/gajog.war
 ```
 

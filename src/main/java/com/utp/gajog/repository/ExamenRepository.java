@@ -18,6 +18,9 @@ public interface ExamenRepository extends JpaRepository<Examen, Long> {
     Optional<Examen> findFirstByAlumno_IdAndResultadoOrderByIdDesc(
             Long alumnoId, ResultadoExamen resultado);
 
+    @Query(value = "SELECT alumno_id FROM examenes WHERE id = :id", nativeQuery = true)
+    Optional<Long> findAlumnoIdById(@Param("id") Long id);
+
     @EntityGraph(attributePaths = {"cinturonObjetivo"})
     List<Examen> findByAlumno_IdOrderByIdDesc(Long alumnoId);
 

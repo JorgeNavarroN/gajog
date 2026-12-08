@@ -22,7 +22,6 @@ public class Instructor {
     public Instructor() {
     }
 
-    // Generar getters y setters
     public Long getId() {
         return id;
     }

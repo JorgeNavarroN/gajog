@@ -268,7 +268,8 @@ public class ExamenPagoService {
             throw new IllegalArgumentException("Selecciona un alumno.");
         }
 
-        Alumno alumno = alumnoRepository.findById(alumnoId)
+        // Serializa la creación del primer examen y su cobro para este alumno.
+        Alumno alumno = alumnoRepository.findByIdConBloqueo(alumnoId)
                 .orElseThrow(() -> new IllegalArgumentException(
                 "El alumno seleccionado no existe."));
 

@@ -32,4 +32,13 @@ class ConfiguracionSeguraTest {
     void elArchivoLocalConCredencialesNoSeSubeAGitHub() throws Exception {
         assertTrue(leer(".gitignore").contains("application-local.properties"));
     }
+
+    @Test
+    void elPerfilCompartidoNoCreaUsuariosConUnaContrasenaPredeterminada() throws Exception {
+        String compartido = leer("src/main/resources/application-compartido.properties");
+        assertTrue(compartido.contains("gajog.datos-prueba.enabled=false"));
+        assertTrue(compartido.contains("gajog.seguridad.password-inicial=${GAJOG_PASSWORD_INICIAL:}"));
+        assertTrue(leer("src/main/resources/application.properties")
+                .contains("gajog.seguridad.password-inicial=${GAJOG_PASSWORD_INICIAL:}"));
+    }
 }

@@ -11,7 +11,7 @@ Proyecto del curso **Integrador I: Sistemas Software** (UTP).
 
 ## Tecnologías
 
-Java 25/27 · Spring Boot 4.1 (Web MVC, Data JPA, Security, Validation, Actuator) ·
+Java 25 · Spring Boot 4.1 (Web MVC, Data JPA, Security, Validation, Actuator) ·
 Thymeleaf · MySQL / TiDB Cloud · Apache POI · JUnit 5 + Mockito + JaCoCo ·
 Gradle y Maven · Apache Tomcat 11 · Logback · Micrometer / Prometheus.
 
@@ -31,23 +31,23 @@ navegador ──► Spring Security (login, roles, CSRF, cabeceras)
 
 1. Copiar `src/main/resources/application-example.properties` como
    `application-local.properties` y completar los datos de la base (no se sube a GitHub).
-2. En Git Bash:
+2. Para crear usuarios de prueba en una base de desarrollo, define `GAJOG_PASSWORD_INICIAL` con una contraseña de al menos 8 caracteres. El perfil `compartido` utiliza usuarios existentes.
+3. Configurar `JAVA_HOME` con el JDK 25 instalado y ejecutar en Git Bash:
 
    ```bash
-   export JAVA_HOME="/c/Program Files/Eclipse Adoptium/jdk-25.0.5.8-hotspot"
    ./gradlew bootRun
    ```
 
-3. Abrir <http://localhost:8080>. Usuarios de prueba: `admin`, `recepcion`, `instructor`.
+4. Abrir <http://localhost:8080>. Usuarios de prueba: `admin`, `recepcion`, `instructor`.
 
 ## Documentación de la entrega final
 
 | Punto de la rúbrica | Documento |
 |---|---|
-| 1. Construcción del producto final | [docs/OBJETIVOS.md](docs/OBJETIVOS.md) |
-| 3. Despliegue (WAR) | [docs/DESPLIEGUE.md](docs/DESPLIEGUE.md) |
-| 4. Monitoreo | [docs/MONITOREO.md](docs/MONITOREO.md) |
-| 5. Mantenimiento | [docs/MANTENIMIENTO.md](docs/MANTENIMIENTO.md) |
+| Construcción del producto final | [docs/OBJETIVOS.md](docs/OBJETIVOS.md) |
+| Despliegue (WAR) | [docs/DESPLIEGUE.md](docs/DESPLIEGUE.md) |
+| Monitoreo | [docs/MONITOREO.md](docs/MONITOREO.md) |
+| Mantenimiento | [docs/MANTENIMIENTO.md](docs/MANTENIMIENTO.md) |
 
 Comandos rápidos:
 

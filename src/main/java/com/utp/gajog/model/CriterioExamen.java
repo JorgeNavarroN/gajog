@@ -23,7 +23,6 @@ public class CriterioExamen {
     public CriterioExamen() {
     }
 
-    // Generar getters y setters
     public Long getId() {
         return id;
     }

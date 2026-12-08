@@ -46,7 +46,6 @@ public class Mensualidad {
     public Mensualidad() {
     }
 
-    // Generar getters y setters
     public Long getId() {
         return id;
     }

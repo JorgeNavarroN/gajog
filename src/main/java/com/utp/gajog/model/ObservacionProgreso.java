@@ -36,7 +36,6 @@ public class ObservacionProgreso {
         }
     }
 
-    // Generar getters y setters
     public Long getId() {
         return id;
     }

@@ -30,7 +30,6 @@ public class HistorialCinturones {
     public HistorialCinturones() {
     }
 
-    // Generar getters y setters
     public Long getId() {
         return id;
     }
